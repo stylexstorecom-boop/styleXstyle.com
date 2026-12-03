@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE X STORE | Emerald Luxury</title>
+<meta name="description" content="Discover premium fashion at STYLE X STORE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#03130e;
+ --bg2:#061d15;
+ --panel:#09271c;
+ --panel2:#0d3324;
+ --green:#00e58a;
+ --green2:#00b96b;
+ --mint:#a4ffd5;
+ --gold:#c9aa65;
+ --white:#f3fff9;
+ --muted:#9ab8a8;
+ --border:rgba(89,255,176,.17);
+ --glow:0 0 25px rgba(0,229,138,.17);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Outfit',Arial,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 12% 10%,rgba(0,229,138,.12),transparent 35%),
+ radial-gradient(ellipse at 90% 38%,rgba(0,130,76,.12),transparent 34%),
+ radial-gradient(ellipse at 50% 100%,rgba(0,229,138,.08),transparent 40%);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+ background-image:radial-gradient(rgba(140,255,200,.5) .6px,transparent .6px);
+ background-size:28px 28px;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1200px,92%);margin:auto}
+.green-text{
+ color:var(--green);
+ text-shadow:0 0 12px rgba(0,229,138,.55),0 0 28px rgba(0,229,138,.25);
+}
+.gold-text{color:var(--gold)}
+.section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:38px}
+.eyebrow{
+ color:var(--green);font-size:11px;font-weight:800;
+ letter-spacing:4px;text-transform:uppercase;margin-bottom:13px;
+}
+.section-heading h2{
+ font-family:'Cinzel',serif;font-size:clamp(27px,4vw,43px);
+ letter-spacing:1px;
+}
+.section-heading p{color:var(--muted);margin-top:12px;font-size:14px}
+.neon-line{
+ width:75px;height:2px;margin:17px auto 0;
+ background:var(--green);box-shadow:0 0 12px var(--green);
+}
+.topbar{
+ background:#00d982;color:#032117;text-align:center;
+ padding:9px 12px;font-size:11px;font-weight:800;
+ letter-spacing:2px;
+}
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(3,19,14,.91);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ min-height:83px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{
+ width:43px;height:43px;border:1px solid var(--green);
+ border-radius:13px;display:grid;place-items:center;
+ color:var(--green);font-family:'Cinzel',serif;font-size:18px;
+ box-shadow:0 0 18px rgba(0,229,138,.2),inset 0 0 12px rgba(0,229,138,.1);
+}
+.logo-name{font-family:'Cinzel',serif;font-size:19px;font-weight:800;letter-spacing:1px}
+.logo-name span{color:var(--green);text-shadow:0 0 12px #00e58a}
+.logo small{display:block;color:var(--muted);font-size:8px;letter-spacing:4px;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:21px}
+.nav-links a{
+ color:#c1d8cb;font-size:12px;font-weight:600;
+ transition:.3s;position:relative;
+}
+.nav-links a:hover{color:var(--green);text-shadow:0 0 10px var(--green)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.nav-icon{
+ border:1px solid var(--border);background:rgba(255,255,255,.03);
+ color:white;padding:10px 12px;border-radius:10px;font-size:12px;
+ transition:.3s;
+}
+.nav-icon:hover{border-color:var(--green);color:var(--green);box-shadow:var(--glow)}
+.cart-count{
+ display:inline-grid;place-items:center;background:var(--green);
+ color:#032117;border-radius:50%;width:18px;height:18px;
+ font-size:10px;font-weight:900;margin-left:3px;
+}
+.menu-btn{display:none}
+.hero{padding:65px 0 75px;position:relative}
+.hero-grid{
+ display:grid;grid-template-columns:1.05fr .95fr;
+ align-items:center;gap:40px;
+}
+.hero-label{
+ display:inline-flex;align-items:center;gap:9px;
+ border:1px solid rgba(0,229,138,.35);
+ background:rgba(0,229,138,.07);color:var(--mint);
+ border-radius:30px;padding:9px 15px;font-size:10px;
+ letter-spacing:2px;font-weight:800;
+}
+.live-dot{
+ width:7px;height:7px;background:var(--green);
+ border-radius:50%;box-shadow:0 0 12px var(--green);
+ animation:pulse 1.5s infinite;
+}
+.hero h1{
+ font-family:'Cinzel',serif;
+ font-size:clamp(39px,6vw,76px);
+ line-height:1.12;margin:25px 0 20px;
+ letter-spacing:-1px;
+}
+.hero h1 span{
+ color:var(--green);
+ text-shadow:0 0 15px rgba(0,229,138,.45),0 0 40px rgba(0,229,138,.18);
+}
+.hero-desc{color:#a7c4b4;line-height:1.9;max-width:510px;font-size:14px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ border-radius:10px;padding:14px 22px;font-size:12px;
+ font-weight:800;letter-spacing:1px;transition:.3s;
+}
+.btn-primary{
+ background:linear-gradient(120deg,#00e58a,#00a967);
+ color:#022016;border:1px solid #48ffb3;
+ box-shadow:0 0 22px rgba(0,229,138,.22);
+}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 0 32px rgba(0,229,138,.45)}
+.btn-outline{
+ border:1px solid rgba(201,170,101,.65);color:var(--gold);
+ background:rgba(201,170,101,.04);
+}
+.btn-outline:hover{background:var(--gold);color:#07180f}
+.hero-stats{display:flex;gap:30px;margin-top:42px;flex-wrap:wrap}
+.stat strong{display:block;font-family:'Cinzel',serif;font-size:22px;color:var(--green)}
+.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.hero-visual{position:relative;min-height:470px;display:grid;place-items:center}
+.hero-orbit{
+ width:min(420px,90%);aspect-ratio:1;border-radius:50%;
+ border:1px solid rgba(0,229,138,.25);
+ box-shadow:0 0 45px rgba(0,229,138,.1),inset 0 0 45px rgba(0,229,138,.08);
+ display:grid;place-items:center;position:relative;
+}
+.hero-orbit:before,.hero-orbit:after{
+ content:"";position:absolute;border-radius:50%;
+ border:1px solid rgba(0,229,138,.17);
+}
+.hero-orbit:before{inset:25px}
+.hero-orbit:after{inset:55px}
+.hero-photo{
+ position:relative;z-index:2;width:76%;height:350px;
+ border-radius:180px 180px 35px 35px;overflow:hidden;
+ border:1px solid rgba(0,229,138,.5);
+ box-shadow:0 0 35px rgba(0,229,138,.23);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.float-tag{
+ position:absolute;z-index:3;padding:13px 17px;
+ background:rgba(5,35,24,.9);border:1px solid var(--border);
+ border-radius:13px;backdrop-filter:blur(12px);
+ box-shadow:var(--glow);font-size:11px;
+}
+.float-tag strong{color:var(--green);display:block;font-size:14px}
+.tag-one{top:70px;right:-5px}
+.tag-two{bottom:65px;left:-10px}
+.hero-glow{
+ position:absolute;width:280px;height:280px;border-radius:50%;
+ background:rgba(0,229,138,.12);filter:blur(80px);
+}
+.marquee{
+ border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+ overflow:hidden;background:rgba(0,229,138,.035);padding:17px 0;
+}
+.marquee-track{
+ display:flex;gap:55px;width:max-content;
+ animation:marquee 25s linear infinite;
+ color:#b9d6c6;font-size:11px;font-weight:800;letter-spacing:3px;
+}
+.marquee-track span{white-space:nowrap}
+.marquee-track b{color:var(--green)}
+.benefits{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.benefit{
+ padding:22px 17px;border:1px solid var(--border);
+ background:linear-gradient(145deg,rgba(13,51,36,.7),rgba(4,24,16,.7));
+ border-radius:15px;transition:.3s;
+}
+.benefit:hover{transform:translateY(-5px);border-color:rgba(0,229,138,.55);box-shadow:var(--glow)}
+.benefit-icon{font-size:25px;margin-bottom:13px}
+.benefit h3{font-size:13px;margin-bottom:6px}
+.benefit p{color:var(--muted);font-size:11px;line-height:1.6}
+.category-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.category-card{
+ height:260px;position:relative;overflow:hidden;
+ border-radius:17px;border:1px solid var(--border);
+ background:var(--panel);isolation:isolate;
+}
+.category-card img{
+ width:100%;height:100%;object-fit:cover;
+ transition:transform .7s;opacity:.78;
+}
+.category-card:after{
+ content:"";position:absolute;inset:0;z-index:1;
+ background:linear-gradient(0deg,rgba(1,15,9,.98),transparent 75%);
+}
+.category-card:hover img{transform:scale(1.1);opacity:1}
+.category-info{position:absolute;z-index:2;bottom:20px;left:18px}
+.category-info small{color:var(--green);font-size:9px;letter-spacing:2px}
+.category-info h3{font-family:'Cinzel',serif;font-size:21px;margin:5px 0}
+.category-info span{font-size:11px;color:#c0d8c9}
+.category-card:hover{border-color:var(--green);box-shadow:var(--glow)}
+.toolbar{
+ display:flex;justify-content:space-between;gap:12px;
+ flex-wrap:wrap;margin-bottom:24px;
+}
+.search-box{
+ flex:1;min-width:220px;display:flex;align-items:center;
+ border:1px solid var(--border);background:#071d14;
+ border-radius:10px;padding:0 14px;
+}
+.search-box input{
+ width:100%;background:transparent;border:0;outline:0;
+ color:white;padding:13px;font-size:12px;
+}
+.toolbar select{
+ background:#09271c;color:white;border:1px solid var(--border);
+ padding:12px;border-radius:10px;outline:0;
+}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product-card{
+ background:linear-gradient(145deg,#0b2c1e,#06180f);
+ border:1px solid var(--border);border-radius:15px;
+ overflow:hidden;position:relative;transition:.35s;
+}
+.product-card:hover{
+ transform:translateY(-7px);border-color:rgba(0,229,138,.55);
+ box-shadow:0 12px 35px rgba(0,229,138,.11);
+}
+.product-image{height:225px;position:relative;overflow:hidden;background:#10291d}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product-card:hover .product-image img{transform:scale(1.07)}
+.product-tag{
+ position:absolute;top:12px;left:12px;
+ background:var(--green);color:#032016;
+ padding:6px 9px;border-radius:5px;font-size:9px;font-weight:900;
+}
+.product-info{padding:16px}
+.product-info small{color:var(--green);font-size:9px;letter-spacing:1px}
+.product-info h3{font-size:14px;margin:7px 0}
+.product-price{font-size:16px;color:var(--mint);font-weight:800}
+.product-price del{color:#6c8c7a;font-size:11px;margin-left:7px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.add-cart{
+ border:1px solid rgba(0,229,138,.5);background:rgba(0,229,138,.08);
+ color:var(--green);padding:9px 12px;border-radius:8px;font-size:10px;
+ font-weight:800;transition:.3s;
+}
+.add-cart:hover{background:var(--green);color:#032016}
+.empty-products{
+ grid-column:1/-1;text-align:center;padding:40px;
+ border:1px dashed var(--border);border-radius:12px;color:var(--muted);
+}
+.promo{
+ position:relative;overflow:hidden;border:1px solid rgba(0,229,138,.3);
+ border-radius:23px;padding:55px;
+ background:linear-gradient(110deg,#0c3a27,#04180f);
+ box-shadow:inset 0 0 45px rgba(0,229,138,.05);
+}
+.promo:after{
+ content:"";position:absolute;width:260px;height:260px;
+ border-radius:50%;right:7%;top:-100px;
+ border:1px solid rgba(0,229,138,.3);
+ box-shadow:0 0 0 25px rgba(0,229,138,.04),0 0 0 55px rgba(0,229,138,.03);
+}
+.promo-content{position:relative;z-index:2;max-width:600px}
+.promo h2{font-family:'Cinzel',serif;font-size:clamp(27px,4vw,43px);margin:12px 0}
+.promo p{color:#b0cdbd;line-height:1.8;font-size:13px;margin-bottom:24px}
+.world-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.world-card{
+ display:flex;align-items:center;gap:20px;padding:20px;
+ background:linear-gradient(135deg,#0c3021,#06190f);
+ border:1px solid var(--border);border-radius:16px;transition:.3s;
+}
+.world-card:hover{border-color:var(--green);box-shadow:var(--glow);transform:translateY(-4px)}
+.world-card img{
+ width:125px;height:125px;object-fit:cover;border-radius:13px;
+ border:1px solid rgba(0,229,138,.3);
+}
+.world-card h3{font-family:'Cinzel',serif;font-size:18px}
+.world-card p{font-size:11px;color:var(--muted);margin:8px 0 13px;line-height:1.6}
+.small-link{font-size:10px;color:var(--green);font-weight:800;letter-spacing:1px}
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.game-card{
+ border:1px solid var(--border);border-radius:18px;padding:27px;
+ background:linear-gradient(140deg,#0d3927,#06190f);
+ position:relative;overflow:hidden;transition:.3s;
+}
+.game-card:hover{border-color:var(--green);box-shadow:var(--glow);transform:translateY(-5px)}
+.game-card .game-icon{font-size:35px;margin-bottom:17px}
+.game-card h3{font-family:'Cinzel',serif;font-size:22px}
+.game-card p{color:var(--muted);font-size:12px;line-height:1.7;margin:10px 0 19px}
+footer{
+ background:#020d08;border-top:1px solid var(--border);
+ padding:55px 0 20px;
+}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+.footer-about p{font-size:12px;line-height:1.8;color:var(--muted);margin-top:16px;max-width:300px}
+.footer-col h4{font-family:'Cinzel',serif;color:var(--green);font-size:14px;margin-bottom:17px}
+.footer-col a{display:block;color:#9db8a8;font-size:11px;margin:11px 0;transition:.3s}
+.footer-col a:hover{color:var(--green);padding-left:4px}
+.copyright{
+ border-top:1px solid var(--border);margin-top:35px;padding-top:18px;
+ display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ color:#779486;font-size:10px;
+}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--green)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:1000px){
+ .nav-links{gap:12px}
+ .nav-links a{font-size:11px}
+ .products-grid{grid-template-columns:repeat(3,1fr)}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .nav{min-height:70px}
+ .menu-btn{display:block}
+ .nav-links{
+ display:none;position:absolute;top:70px;left:0;right:0;
+ background:#04170f;padding:22px 5%;
+ border-bottom:1px solid var(--border);
+ flex-direction:column;align-items:flex-start;gap:18px;
+ }
+ .nav-links.open{display:flex}
+ .nav-actions .nav-icon{padding:9px;font-size:10px}
+ .hero{padding:45px 0}
+ .hero-grid{grid-template-columns:1fr}
+ .hero-visual{min-height:360px}
+ .hero-photo{height:285px}
+ .hero-orbit{width:340px}
+ .tag-one{right:0}
+ .tag-two{left:0}
+ .benefits{grid-template-columns:repeat(2,1fr)}
+ .products-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .product-image{height:190px}
+ .world-grid,.games-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+ .promo{padding:35px 25px}
+}
+@media(max-width:430px){
+ .logo-name{font-size:15px}
+ .logo-mark{width:37px;height:37px}
+ .nav-actions{gap:5px}
+ .nav-actions .nav-icon{padding:8px}
+ .hero h1{font-size:39px}
+ .hero-stats{gap:18px}
+ .category-card{height:210px}
+ .category-info h3{font-size:17px}
+ .products-grid{gap:9px}
+ .product-image{height:155px}
+ .product-info{padding:11px}
+ .product-info h3{font-size:12px}
+ .product-price{font-size:14px}
+ .add-cart{padding:8px;font-size:9px}
+ .world-card{padding:13px;gap:12px}
+ .world-card img{width:95px;height:105px}
+ .footer-grid{gap:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">✦ THE NEW ERA OF FASHION — DISCOVER YOUR LUXURY ✦</div>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">
+   <div class="logo-mark">X</div>
+   <div>
+    <div class="logo-name">STYLE <span>X</span> STORE</div>
+    <small>WEAR YOUR IDENTITY</small>
+   </div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">HOME</a>
+   <a href="men.html">MEN</a>
+   <a href="women.html">WOMEN</a>
+   <a href="boys.html">BOYS</a>
+   <a href="girls.html">GIRLS</a>
+   <a href="men-shoes.html">MEN SHOES</a>
+   <a href="women-shoes.html">WOMEN SHOES</a>
+  </nav>
+
+  <div class="nav-actions">
+   <a class="nav-icon" href="wishlist.html">♡</a>
+   <a class="nav-icon" href="cart.html">CART <span class="cart-count" id="cartCount">0</span></a>
+   <a class="nav-icon" href="login.html">LOGIN</a>
+   <button class="nav-icon menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="hero-content">
+   <div class="hero-label"><span class="live-dot"></span> PREMIUM COLLECTION 2026</div>
+   <h1>DEFINE YOUR<br><span>OWN STYLE.</span></h1>
+   <p class="hero-desc">
+    Step into a world where fashion meets confidence. Discover
+    premium outfits, modern footwear and exclusive collections
+    designed to make every moment unforgettable.
+   </p>
+   <div class="hero-buttons">
+    <a href="#collections" class="btn btn-primary">EXPLORE COLLECTION ↗</a>
+    <a href="#featured" class="btn btn-outline">SHOP NOW</a>
+   </div>
+   <div class="hero-stats">
+    <div class="stat"><strong>01</strong><span>YOUR STYLE</span></div>
+    <div class="stat"><strong>∞</strong><span>YOUR CHOICE</span></div>
+    <div class="stat"><strong>100%</strong><span>CONFIDENCE</span></div>
+   </div>
+  </div>
+
+  <div class="hero-visual">
+   <div class="hero-glow"></div>
+   <div class="hero-orbit">
+    <div class="hero-photo">
+     <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Premium fashion model">
+    </div>
+   </div>
+   <div class="float-tag tag-one"><strong>NEW ARRIVALS</strong>Fresh fashion energy</div>
+   <div class="float-tag tag-two"><strong>STYLE X</strong>Luxury in every detail</div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>✦ <b>STYLE X STORE</b> — PREMIUM FASHION</span>
+  <span>✦ NEW ARRIVALS</span><span>✦ ELEVATE YOUR STYLE</span>
+  <span>✦ <b>STYLE X STORE</b> — PREMIUM FASHION</span>
+  <span>✦ NEW ARRIVALS</span><span>✦ ELEVATE YOUR STYLE</span>
+ </div>
+</div>
+
+<section class="section">
+ <div class="container">
+  <div class="benefits reveal">
+   <div class="benefit"><div class="benefit-icon">✧</div><h3>Premium Quality</h3><p>Fashion selected with attention to detail.</p></div>
+   <div class="benefit"><div class="benefit-icon">◇</div><h3>Modern Designs</h3><p>Discover fresh looks and timeless styles.</p></div>
+   <div class="benefit"><div class="benefit-icon">♧</div><h3>Easy Shopping</h3><p>A smooth and simple shopping experience.</p></div>
+   <div class="benefit"><div class="benefit-icon">✦</div><h3>Unique Identity</h3><p>Wear what makes you feel confident.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="collections">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">EXPLORE YOUR WORLD</div>
+   <h2>THE <span class="green-text">COLLECTIONS</span></h2>
+   <p>Find the look that speaks your language.</p>
+   <div class="neon-line"></div>
+  </div>
+  <div class="category-grid">
+   <a href="men.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=700&q=80" alt="Men fashion">
+    <div class="category-info"><small>CONFIDENT LOOKS</small><h3>MEN</h3><span>Explore Collection ↗</span></div>
+   </a>
+   <a href="women.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Women fashion">
+    <div class="category-info"><small>TIMELESS ELEGANCE</small><h3>WOMEN</h3><span>Explore Collection ↗</span></div>
+   </a>
+   <a href="boys.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80" alt="Boys fashion">
+    <div class="category-info"><small>FRESH ENERGY</small><h3>BOYS</h3><span>Explore Collection ↗</span></div>
+   </a>
+   <a href="girls.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80" alt="Girls fashion">
+    <div class="category-info"><small>BEAUTIFUL STYLE</small><h3>GIRLS</h3><span>Explore Collection ↗</span></div>
+   </a>
+   <a href="men-shoes.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Men shoes">
+    <div class="category-info"><small>STEP UP</small><h3>MEN SHOES</h3><span>Explore Collection ↗</span></div>
+   </a>
+   <a href="women-shoes.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80" alt="Women shoes">
+    <div class="category-info"><small>WALK IN STYLE</small><h3>WOMEN SHOES</h3><span>Explore Collection ↗</span></div>
+   </a>
+   <a href="wishlist.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80" alt="Fashion collection">
+    <div class="category-info"><small>YOUR FAVOURITES</small><h3>WISHLIST</h3><span>View Favourites ↗</span></div>
+   </a>
+   <a href="cart.html" class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80" alt="Shopping store">
+    <div class="category-info"><small>READY TO SHOP</small><h3>YOUR CART</h3><span>View Your Cart ↗</span></div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="featured">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">HANDPICKED FOR YOU</div>
+   <h2>FEATURED <span class="green-text">PRODUCTS</span></h2>
+   <p>Explore the latest styles from our store.</p>
+   <div class="neon-line"></div>
+  </div>
+
+  <div class="toolbar reveal">
+   <div class="search-box">
+    <span>⌕</span>
+    <input type="search" id="productSearch" placeholder="Search your favourite products...">
+   </div>
+   <select id="productSort">
+    <option value="default">Sort: Featured</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+    <option value="name">Name: A to Z</option>
+   </select>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+   <div class="empty-products">Loading premium products...</div>
+  </div>
+  <div style="text-align:center;margin-top:30px">
+   <a href="men.html" class="btn btn-outline">VIEW ALL COLLECTIONS ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="promo reveal">
+   <div class="promo-content">
+    <div class="eyebrow">THE STYLE X EXPERIENCE</div>
+    <h2>MAKE YOUR<br><span class="green-text">STATEMENT.</span></h2>
+    <p>Fashion is more than what you wear. It is the confidence you carry, the attitude you show and the identity you create.</p>
+    <a href="men.html" class="btn btn-primary">DISCOVER YOUR STYLE ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">MORE THAN FASHION</div>
+   <h2>THE <span class="green-text">CARTOON WORLD</span></h2>
+   <p>Take a break and enjoy our entertainment zone.</p>
+   <div class="neon-line"></div>
+  </div>
+  <div class="world-grid">
+   <div class="world-card reveal">
+    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=400&q=80" alt="Fun entertainment">
+    <div><h3>MOTU PATLU</h3><p>Enter a fun world of adventures and entertainment.</p><a href="game.html" class="small-link">PLAY NOW ↗</a></div>
+   </div>
+   <div class="world-card reveal">
+    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Classic games">
+    <div><h3>TOM & JERRY</h3><p>Enjoy games, challenges and playful moments.</p><a href="game.html" class="small-link">EXPLORE ↗</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">PLAY • CHALLENGE • WIN</div>
+   <h2>GAMING <span class="green-text">ZONE</span></h2>
+   <p>Enjoy some fun beyond the fashion world.</p>
+   <div class="neon-line"></div>
+  </div>
+  <div class="games-grid">
+   <div class="game-card reveal">
+    <div class="game-icon">🚴</div>
+    <div class="eyebrow">ADVENTURE GAME</div>
+    <h3>MOTU PATLU CYCLE RUN</h3>
+    <p>Ride, dodge obstacles, collect rewards and challenge your highest score.</p>
+    <a href="game.html" class="btn btn-primary">PLAY GAME ↗</a>
+   </div>
+   <div class="game-card reveal">
+    <div class="game-icon">🎲</div>
+    <div class="eyebrow">STRATEGY GAME</div>
+    <h3>LUDO TRAP CHALLENGE</h3>
+    <p>Roll the dice, move your tokens and stay alert for hidden traps.</p>
+    <a href="battle.html" class="btn btn-outline">PLAY LUDO ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-about">
+    <a href="index.html" class="logo">
+     <div class="logo-mark">X</div>
+     <div><div class="logo-name">STYLE <span>X</span> STORE</div><small>WEAR YOUR IDENTITY</small></div>
+    </a>
+    <p>Discover your identity through fashion. Explore premium collections, modern styles and a shopping experience made for you.</p>
+   </div>
+   <div class="footer-col">
+    <h4>QUICK LINKS</h4>
+    <a href="index.html">Home</a>
+    <a href="men.html">Men Collection</a>
+    <a href="women.html">Women Collection</a>
+    <a href="boys.html">Boys Collection</a>
+    <a href="girls.html">Girls Collection</a>
+   </div>
+   <div class="footer-col">
+    <h4>MY ACCOUNT</h4>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+    <a href="profile.html">My Profile</a>
+    <a href="my-orders.html">My Orders</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="cart.html">Shopping Cart</a>
+   </div>
+   <div class="footer-col">
+    <h4>MORE</h4>
+    <a href="men-shoes.html">Men Shoes</a>
+    <a href="women-shoes.html">Women Shoes</a>
+    <a href="game.html">Gaming Zone</a>
+    <a href="battle.html">Ludo Challenge</a>
+    <a href="admin.html">Admin Panel</a>
+   </div>
+  </div>
+  <div class="copyright">
+   <span>© 2026 STYLE X STORE. ALL RIGHTS RESERVED.</span>
+   <span>CRAFTED WITH ✦ STYLE & CONFIDENCE</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+/* MOBILE MENU */
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+ navLinks.classList.toggle('open');
+});
+
+/* CART COUNT */
+function updateCartCount(){
+ try{
+  const cart=JSON.parse(localStorage.getItem('styleCart'))||[];
+  const count=cart.reduce((sum,item)=>sum+(Number(item.quantity)||1),0);
+  document.getElementById('cartCount').textContent=count;
+ }catch(e){
+  document.getElementById('cartCount').textContent='0';
+ }
+}
+updateCartCount();
+
+/* SAMPLE PRODUCTS */
+const sampleProducts=[
+ {id:'sx-101',name:'Premium Green Jacket',price:4500,category:'Men',image:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80'},
+ {id:'sx-102',name:'Luxury Women Outfit',price:5200,category:'Women',image:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80'},
+ {id:'sx-103',name:'Classic Sneakers',price:3800,category:'Shoes',image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80'},
+ {id:'sx-104',name:'Elegant Fashion Dress',price:4900,category:'Women',image:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80'}
+];
+
+let allProducts=[];
+function loadProducts(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('styleProducts'))||[];
+  allProducts=[...saved,...sampleProducts.filter(s=>!saved.some(p=>String(p.id)===s.id))];
+ }catch(e){
+  allProducts=[...sampleProducts];
+ }
+ renderProducts(allProducts);
+}
+
+function renderProducts(products){
+ const grid=document.getElementById('productsGrid');
+ if(!products.length){
+  grid.innerHTML='<div class="empty-products">No products found. Please try another search.</div>';
+  return;
+ }
+ grid.innerHTML=products.slice(0,12).map((p,index)=>{
+  const name=p.name||p.title||'Premium Product';
+  const price=Number(p.price)||0;
+  const image=p.image||p.imageUrl||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80';
+  const category=p.category||'STYLE X COLLECTION';
+  const id=p.id||('sx-product-'+index);
+  return `
+   <article class="product-card">
+    <div class="product-image">
+     <img src="${escapeHTML(image)}" alt="${escapeHTML(name)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80'">
+     <span class="product-tag">PREMIUM</span>
+    </div>
+    <div class="product-info">
+     <small>${escapeHTML(category)}</small>
+     <h3>${escapeHTML(name)}</h3>
+     <div class="product-price">Rs. ${price.toLocaleString('en-PK')}</div>
+     <div class="product-bottom">
+      <a class="small-link" href="product.html?id=${encodeURIComponent(id)}">VIEW DETAILS ↗</a>
+      <button class="add-cart" onclick="addToCart('${escapeJS(id)}')">+ CART</button>
+     </div>
+    </div>
+   </article>`;
+ }).join('');
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[char]));
+}
+function escapeJS(value){
+ return String(value).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/</g,'\\x3c');
+}
+
+/* ADD TO CART */
+function addToCart(id){
+ const product=allProducts.find(p=>String(p.id)===String(id));
+ if(!product){alert('Product not found.');return;}
+ let cart=[];
+ try{cart=JSON.parse(localStorage.getItem('styleCart'))||[];}catch(e){}
+ const existing=cart.find(item=>String(item.id)===String(id));
+ if(existing){
+  existing.quantity=(Number(existing.quantity)||1)+1;
+ }else{
+  cart.push({
+   id:product.id,
+   name:product.name||product.title||'Premium Product',
+   price:Number(product.price)||0,
+   image:product.image||product.imageUrl||'',
+   quantity:1
+  });
+ }
+ localStorage.setItem('styleCart',JSON.stringify(cart));
+ updateCartCount();
+ alert('Product added to your cart!');
+}
+
+/* SEARCH AND SORT */
+const searchInput=document.getElementById('productSearch');
+const sortSelect=document.getElementById('productSort');
+
+function filterAndSort(){
+ let list=[...allProducts];
+ const query=searchInput.value.trim().toLowerCase();
+ if(query){
+  list=list.filter(p=>
+   String(p.name||p.title||'').toLowerCase().includes(query)||
+   String(p.category||'').toLowerCase().includes(query)
+  );
+ }
+ if(sortSelect.value==='low')list.sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0));
+ if(sortSelect.value==='high')list.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));
+ if(sortSelect.value==='name')list.sort((a,b)=>String(a.name||a.title||'').localeCompare(String(b.name||b.title||'')));
+ renderProducts(list);
+}
+searchInput.addEventListener('input',filterAndSort);
+sortSelect.addEventListener('change',filterAndSort);
+loadProducts();
+
+/* SCROLL REVEAL */
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+</script>
+
+</body>
+</html>

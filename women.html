@@ -1,0 +1,1397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Collection | STYLE X STORE</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#050b08;
+    --panel:#0c1911;
+    --panel2:#102319;
+    --green:#52ff91;
+    --green2:#1d6048;
+    --gold:#c5a15c;
+    --white:#fff;
+    --text:#e9f3ec;
+    --muted:#9bad9f;
+    --border:#234332;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+
+.topbar{
+    background:var(--green);
+    color:#041109;
+    text-align:center;
+    padding:10px 12px;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+header{
+    background:#08120c;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 4px 22px rgba(0,0,0,.25);
+}
+
+.header-main{
+    max-width:1450px;
+    margin:auto;
+    padding:17px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:white;
+    white-space:nowrap;
+}
+
+.logo span{color:var(--green)}
+
+.actions{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.actions a:hover{color:var(--green)}
+
+.cart-count{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:19px;
+    height:19px;
+    background:var(--green);
+    color:#041109;
+    font-size:10px;
+    border-radius:50px;
+    padding:2px 5px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:32px;
+    padding:13px 10px;
+    border-top:1px solid #192b20;
+    overflow-x:auto;
+    scrollbar-width:none;
+}
+
+nav::-webkit-scrollbar{display:none}
+
+nav a{
+    white-space:nowrap;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#b6c8bb;
+    transition:.25s;
+}
+
+nav a:hover,nav a.active{color:var(--green)}
+
+/* HERO */
+
+.hero{
+    min-height:490px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:
+    linear-gradient(90deg,rgba(4,17,10,.97) 0%,rgba(8,42,25,.87) 48%,rgba(8,42,25,.22) 100%),
+    url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800')
+    center/cover no-repeat;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:15px;
+    border:1px solid rgba(82,255,145,.25);
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:1450px;
+    width:100%;
+    margin:auto;
+    padding:75px 8%;
+}
+
+.hero-small{
+    color:var(--green);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(43px,7vw,78px);
+    line-height:1.08;
+    max-width:650px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--green);
+    font-style:italic;
+}
+
+.hero p{
+    color:#d4e4d9;
+    font-size:14px;
+    line-height:1.9;
+    max-width:470px;
+    margin-bottom:28px;
+}
+
+.hero-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--green);
+    color:#041109;
+    padding:15px 28px;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    border:1px solid var(--green);
+    border-radius:5px;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    background:#b2ffca;
+    transform:translateY(-3px);
+}
+
+.decor-strip{
+    background:#0d2115;
+    color:var(--green);
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:35px;
+    padding:17px 10px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.decor-strip span{white-space:nowrap}
+
+/* MAIN SECTION */
+
+.container{
+    max-width:1450px;
+    margin:auto;
+    padding:70px 5%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.heading .eyebrow{
+    color:var(--green);
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+.heading h2{
+    font-family:'Playfair Display',serif;
+    color:white;
+    font-size:clamp(30px,4vw,44px);
+    margin-bottom:12px;
+}
+
+.heading h2 span{
+    color:var(--green);
+    font-style:italic;
+}
+
+.heading p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.heading .flower-line{
+    color:var(--green);
+    font-size:20px;
+    margin-top:13px;
+    letter-spacing:8px;
+}
+
+/* FILTERS */
+
+.category-row{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.category-chip{
+    border:1px solid var(--border);
+    color:#c8d8ce;
+    background:var(--panel);
+    padding:10px 19px;
+    border-radius:30px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.category-chip:hover,.category-chip.active{
+    background:var(--green);
+    border-color:var(--green);
+    color:#041109;
+}
+
+.filters{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom:22px;
+    padding:16px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.filters input,.filters select{
+    background:#07110b;
+    color:white;
+    border:1px solid #31533d;
+    padding:13px 15px;
+    border-radius:6px;
+    outline:none;
+    font-size:12px;
+}
+
+.filters input{
+    flex:1;
+    min-width:200px;
+}
+
+.filters input:focus,.filters select:focus{
+    border-color:var(--green);
+}
+
+.filters select{
+    min-width:190px;
+    cursor:pointer;
+}
+
+.filters select option{
+    background:#0c1911;
+    color:white;
+}
+
+.result-count{
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+    margin:0 0 18px 3px;
+}
+
+/* PRODUCT GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+}
+
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    transition:.3s;
+    position:relative;
+    min-width:0;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:#4a9a66;
+    box-shadow:0 14px 30px rgba(0,0,0,.3);
+}
+
+.photo{
+    height:285px;
+    position:relative;
+    overflow:hidden;
+    background:#102319;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .5s;
+}
+
+.card:hover .photo img{transform:scale(1.06)}
+
+.tag{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:var(--green);
+    color:#041109;
+    padding:7px 10px;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1px;
+    border-radius:3px;
+    z-index:2;
+}
+
+.tag.out{
+    background:#6d2727;
+    color:white;
+}
+
+.photo-count{
+    position:absolute;
+    bottom:10px;
+    right:10px;
+    background:#041109dd;
+    color:var(--green);
+    padding:6px 9px;
+    font-size:10px;
+    border-radius:4px;
+    z-index:2;
+}
+
+.info{padding:16px}
+
+.info h3{
+    font-family:'Playfair Display',serif;
+    color:white;
+    font-size:16px;
+    margin-bottom:7px;
+    line-height:1.4;
+}
+
+.info p{
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:12px;
+    line-height:1.5;
+}
+
+.price{
+    color:var(--green);
+    font-size:18px;
+    font-weight:900;
+    margin-bottom:12px;
+}
+
+.stock-text{
+    color:#9ab5a1;
+    font-size:10px;
+    margin-bottom:12px;
+}
+
+.view{
+    display:block;
+    text-align:center;
+    padding:12px;
+    background:var(--green);
+    color:#041109;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.2px;
+    border:1px solid var(--green);
+    border-radius:5px;
+    transition:.25s;
+}
+
+.view:hover{
+    background:transparent;
+    color:var(--green);
+}
+
+/* LOADING AND EMPTY */
+
+.status-message{
+    grid-column:1/-1;
+    text-align:center;
+    padding:55px 15px;
+    background:var(--panel);
+    border:1px dashed #31533d;
+    border-radius:10px;
+    color:var(--green);
+    line-height:1.8;
+}
+
+.status-message h3{
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+    margin-bottom:8px;
+}
+
+.status-message p{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.retry-btn{
+    margin-top:15px;
+    padding:10px 20px;
+    background:var(--green);
+    color:#041109;
+    border:0;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* PROMO */
+
+.promo{
+    background:
+    linear-gradient(110deg,rgba(4,24,13,.97),rgba(18,74,43,.9)),
+    url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400')
+    center/cover;
+    padding:65px 20px;
+    text-align:center;
+    color:white;
+}
+
+.promo h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,4vw,42px);
+    margin-bottom:12px;
+}
+
+.promo p{
+    color:#d4e4d9;
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#08120c;
+    color:#e5eee5;
+    padding:45px 5% 20px;
+    border-top:1px solid var(--border);
+}
+
+.footer-inner{
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
+}
+
+.footer-brand{
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    font-weight:800;
+    margin-bottom:13px;
+}
+
+.footer-brand span{color:var(--green)}
+
+.footer-about{
+    max-width:390px;
+    color:#a9c0b0;
+    font-size:12px;
+    line-height:1.9;
+}
+
+.footer-col h3{
+    color:var(--green);
+    font-size:13px;
+    letter-spacing:1px;
+    margin-bottom:17px;
+}
+
+.footer-col a{
+    display:block;
+    color:#b9cbbf;
+    font-size:12px;
+    margin-bottom:12px;
+}
+
+.footer-col a:hover{color:var(--green)}
+
+.copyright{
+    max-width:1400px;
+    margin:35px auto 0;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    font-size:11px;
+    color:#82978a;
+}
+
+.scroll-top{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:43px;
+    height:43px;
+    border:0;
+    border-radius:50%;
+    background:var(--green);
+    color:#041109;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:90;
+    display:none;
+}
+
+.scroll-top.show{display:block}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .photo{height:260px}
+}
+
+@media(max-width:750px){
+    .header-main{padding:14px 4%}
+    .logo{font-size:22px}
+    .actions{gap:12px;font-size:11px}
+    nav{justify-content:flex-start;gap:23px;padding:13px 15px}
+    .hero{min-height:420px;background-position:60% center}
+    .hero-content{padding:60px 7%}
+    .container{padding:50px 4%}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .photo{height:220px}
+    .info{padding:12px}
+    .info h3{font-size:14px}
+    .price{font-size:16px}
+    .filters{padding:12px}
+    .footer-inner{grid-template-columns:1fr 1fr}
+    .footer-about-column{grid-column:1/-1}
+}
+
+@media(max-width:430px){
+    .topbar{font-size:9px;letter-spacing:1px}
+    .header-main{gap:8px}
+    .logo{font-size:18px;letter-spacing:0}
+    .actions{gap:9px;font-size:10px}
+    nav{gap:19px}
+    nav a{font-size:10px}
+    .hero{min-height:370px}
+    .hero h1{font-size:43px}
+    .hero p{font-size:13px}
+    .hero-small{font-size:10px;letter-spacing:2px}
+    .decor-strip{gap:13px;font-size:9px;padding:14px 8px}
+    .container{padding:42px 12px}
+    .photo{height:180px}
+    .info{padding:10px}
+    .info h3{font-size:13px}
+    .info p{font-size:10px}
+    .price{font-size:15px}
+    .view{padding:10px 5px;font-size:9px}
+    .filters input,.filters select{width:100%;min-width:0}
+    .category-chip{padding:9px 14px;font-size:9px}
+    .footer-inner{grid-template-columns:1fr 1fr;gap:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+✿ STYLE X STORE | ELEGANCE IN EVERY DETAIL ✿
+</div>
+
+<header>
+    <div class="header-main">
+
+        <a href="index.html" class="logo">
+            STYLE <span>X</span> STORE
+        </a>
+
+        <div class="actions">
+            <a href="login.html" id="loginLink">Login</a>
+            <a href="wishlist.html">♡ Wishlist</a>
+            <a href="cart.html">
+                🛒 Cart <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
+
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="men.html">MEN</a>
+        <a href="women.html" class="active">WOMEN</a>
+        <a href="boys.html">BOYS</a>
+        <a href="girls.html">GIRLS</a>
+        <a href="men-shoes.html">MEN SHOES</a>
+        <a href="women-shoes.html">WOMEN SHOES</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-small">✿ THE ART OF FEMININE ELEGANCE ✿</div>
+
+        <h1>
+            WOMEN'S<br>
+            <span>COLLECTION</span>
+        </h1>
+
+        <p>
+            Discover timeless beauty, graceful outfits and
+            sophisticated fashion. Designed to make every
+            moment feel special.
+        </p>
+
+        <a href="#products" class="hero-btn">
+            EXPLORE COLLECTION →
+        </a>
+
+    </div>
+</section>
+
+<div class="decor-strip">
+    <span>✿ PREMIUM STYLE</span>
+    <span>✧ ELEGANT COLLECTION</span>
+    <span>❀ BEAUTY & GRACE</span>
+    <span>✧ STYLE X STORE</span>
+</div>
+
+<main class="container" id="products">
+
+    <div class="heading">
+        <div class="eyebrow">A COLLECTION MADE FOR YOU</div>
+
+        <h2>WOMEN'S <span>FASHION</span></h2>
+
+        <p>
+            Find your perfect look with our beautiful fashion collection.
+        </p>
+
+        <div class="flower-line">✿ ❀ ✿</div>
+    </div>
+
+    <div class="category-row">
+        <button class="category-chip active" data-filter="all">ALL PRODUCTS</button>
+        <button class="category-chip" data-filter="clothing">CLOTHING</button>
+        <button class="category-chip" data-filter="footwear">FOOTWEAR</button>
+        <button class="category-chip" data-filter="accessories">ACCESSORIES</button>
+    </div>
+
+    <div class="filters">
+
+        <input
+            type="search"
+            id="search"
+            placeholder="Search women's collection..."
+        >
+
+        <select id="sort">
+            <option value="default">Sort By: Featured</option>
+            <option value="low">Lowest Price</option>
+            <option value="high">Highest Price</option>
+            <option value="discount">Biggest Discount</option>
+            <option value="popular">Most Wanted</option>
+        </select>
+
+    </div>
+
+    <div class="result-count" id="resultCount">
+        Loading products...
+    </div>
+
+    <div class="grid" id="productGrid">
+
+        <div class="status-message" id="statusMessage">
+            <h3>Loading Women's Collection...</h3>
+            <p>Please wait while we load products.</p>
+        </div>
+
+    </div>
+
+</main>
+
+<section class="promo">
+    <h2>Elegance Never Goes Out of Style</h2>
+
+    <p>
+        Discover your style. Celebrate your beauty.
+        Make every outfit unforgettable.
+    </p>
+
+    <a href="#products" class="hero-btn">SHOP THE COLLECTION →</a>
+</section>
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div class="footer-about-column">
+            <div class="footer-brand">STYLE <span>X</span> STORE</div>
+
+            <p class="footer-about">
+                Welcome to STYLE X STORE. Discover beautiful fashion,
+                elegant outfits and premium collections for every style.
+                Your style, your identity.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h3>QUICK LINKS</h3>
+            <a href="index.html">Home</a>
+            <a href="men.html">Men Collection</a>
+            <a href="women.html">Women Collection</a>
+            <a href="boys.html">Boys Collection</a>
+            <a href="girls.html">Girls Collection</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>MY ACCOUNT</h3>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="profile.html">My Profile</a>
+            <a href="my-orders.html">My Orders</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Shopping Cart</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 STYLE X STORE | All Rights Reserved
+    </div>
+
+</footer>
+
+<button class="scroll-top" id="scrollTop" title="Back to top">↑</button>
+
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- PROJECT JS FILES -->
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+
+
+<script>
+
+/* =====================================
+   STYLE X STORE - WOMEN PRODUCTS
+   SUPABASE + LOCAL STORAGE
+===================================== */
+
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const grid = document.getElementById("productGrid");
+const resultCount = document.getElementById("resultCount");
+const statusMessage = document.getElementById("statusMessage");
+
+let allWomenProducts = [];
+let activeCategory = "all";
+
+
+/* LOGIN / PROFILE */
+
+function updateLoginLink(){
+
+    const loginLink = document.getElementById("loginLink");
+
+    let loggedIn = false;
+
+    try{
+        loggedIn = localStorage.getItem("styleLoggedIn") === "true";
+    }catch(error){}
+
+    if(loggedIn){
+        loginLink.textContent = "My Profile";
+        loginLink.href = "profile.html";
+    }else{
+        loginLink.textContent = "Login";
+        loginLink.href = "login.html";
+    }
+}
+
+
+/* CART COUNT */
+
+function updateCartCount(){
+
+    let cart = [];
+
+    try{
+        cart = JSON.parse(localStorage.getItem("styleCart") || "[]");
+    }catch(error){
+        cart = [];
+    }
+
+    let total = 0;
+
+    if(Array.isArray(cart)){
+        cart.forEach(item => {
+            total += Number(item.quantity || item.qty || 1);
+        });
+    }
+
+    document.getElementById("cartCount").textContent = total;
+}
+
+
+/* NORMALIZE CATEGORY */
+
+function normalizeCategory(value){
+
+    return String(value || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[_-]+/g," ")
+        .replace(/\s+/g," ");
+}
+
+
+/* CHECK WOMEN CATEGORY */
+
+function isWomenProduct(product){
+
+    const category = normalizeCategory(product.category);
+
+    return [
+        "women",
+        "woman",
+        "womens",
+        "women clothing",
+        "women fashion",
+        "female"
+    ].includes(category);
+}
+
+
+/* GET PRODUCT IMAGE */
+
+function getMainProductImage(product){
+
+    let image = product.image || "";
+
+    if(!image && Array.isArray(product.images) && product.images.length){
+
+        const first = product.images[0];
+
+        if(typeof first === "string"){
+            image = first;
+        }else if(first && typeof first === "object"){
+            image = first.url || first.image || first.src || first.path || "";
+        }
+    }
+
+    if(!image && typeof product.images === "string"){
+
+        try{
+            const parsed = JSON.parse(product.images);
+
+            if(Array.isArray(parsed) && parsed.length){
+
+                const first = parsed[0];
+
+                image = typeof first === "string"
+                    ? first
+                    : first.url || first.image || first.src || first.path || "";
+            }
+
+        }catch(error){
+            image = product.images;
+        }
+    }
+
+    return image;
+}
+
+
+/* COUNT PRODUCT IMAGES */
+
+function getImageCount(product){
+
+    let images = [];
+
+    if(Array.isArray(product.images)){
+        images = product.images;
+    }
+    else if(typeof product.images === "string"){
+
+        try{
+            const parsed = JSON.parse(product.images);
+
+            images = Array.isArray(parsed) ? parsed : [product.images];
+
+        }catch(error){
+            images = [product.images];
+        }
+    }
+
+    const mainImage = getMainProductImage(product);
+
+    if(mainImage && !images.some(item => {
+        return typeof item === "string"
+            ? item === mainImage
+            : item && (item.url || item.image || item.src || item.path) === mainImage;
+    })){
+        images.unshift(mainImage);
+    }
+
+    return images.length;
+}
+
+
+/* GET PRODUCT TYPE FOR FILTER */
+
+function getProductType(product){
+
+    const category = normalizeCategory(product.subcategory || product.type || product.productType || "");
+
+    const name = normalizeCategory(product.name);
+
+    const combined = category + " " + name;
+
+    if(/shoe|shoes|footwear|sandal|heels|sneaker|slipper/.test(combined)){
+        return "footwear";
+    }
+
+    if(/bag|handbag|watch|jewelry|jewellery|accessory|accessories|belt|wallet|scarf/.test(combined)){
+        return "accessories";
+    }
+
+    return "clothing";
+}
+
+
+/* LOAD PRODUCTS FROM SUPABASE */
+
+async function getProductsFromSource(){
+
+    // Supabase is the primary source.
+    if(typeof getSupabaseProducts === "function"){
+
+        try{
+
+            const result = await getSupabaseProducts();
+
+            if(Array.isArray(result)){
+                return result;
+            }
+
+            console.warn("Supabase returned unexpected product data.");
+
+        }catch(error){
+
+            console.error("Supabase product loading error:",error);
+        }
+    }
+
+    // Fallback to localStorage.
+    try{
+
+        const saved = JSON.parse(
+            localStorage.getItem("styleProducts") || "[]"
+        );
+
+        if(Array.isArray(saved)){
+            return saved;
+        }
+
+    }catch(error){
+
+        console.error("Local product loading error:",error);
+    }
+
+    return [];
+}
+
+
+/* CREATE PRODUCT CARD */
+
+function createProductCard(product){
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const name = String(product.name || "Women's Product");
+    const price = Number(product.price) || 0;
+    const stock = Number(product.stock) || 0;
+    const image = getMainProductImage(product);
+    const imageCount = getImageCount(product);
+    const id = product.id;
+
+    card.dataset.name = name.toLowerCase();
+    card.dataset.type = getProductType(product);
+    card.dataset.price = price;
+    card.dataset.discount = Number(product.discount || 0);
+    card.dataset.sales = Number(product.sales || product.sold || 0);
+
+    const productURL = "product.html?id=" + encodeURIComponent(id);
+
+    const imageLink = document.createElement("a");
+    imageLink.href = productURL;
+
+    const photo = document.createElement("div");
+    photo.className = "photo";
+
+    const tag = document.createElement("span");
+    tag.className = stock > 0 ? "tag" : "tag out";
+    tag.textContent = stock > 0 ? "WOMEN COLLECTION" : "OUT OF STOCK";
+    photo.appendChild(tag);
+
+    const img = document.createElement("img");
+    img.src = image || "https://placehold.co/600x700/102319/52ff91?text=STYLE+X+STORE";
+    img.alt = name;
+    img.loading = "lazy";
+    img.onerror = function(){
+        this.src = "https://placehold.co/600x700/102319/52ff91?text=Image+Unavailable";
+    };
+
+    photo.appendChild(img);
+
+    if(imageCount > 1){
+
+        const count = document.createElement("span");
+        count.className = "photo-count";
+        count.textContent = "▧ " + imageCount + " Photos";
+
+        photo.appendChild(count);
+    }
+
+    imageLink.appendChild(photo);
+
+    const info = document.createElement("div");
+    info.className = "info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+
+    const description = document.createElement("p");
+    description.textContent =
+        product.description || "Women's Collection";
+
+    const priceBox = document.createElement("div");
+    priceBox.className = "price";
+    priceBox.textContent = "Rs. " + price.toLocaleString("en-PK");
+
+    const stockText = document.createElement("div");
+    stockText.className = "stock-text";
+    stockText.textContent = stock > 0
+        ? "Available Stock: " + stock
+        : "Currently unavailable";
+
+    const view = document.createElement("a");
+    view.className = "view";
+    view.href = productURL;
+    view.textContent = "VIEW PRODUCT";
+
+    info.appendChild(heading);
+    info.appendChild(description);
+    info.appendChild(priceBox);
+    info.appendChild(stockText);
+    info.appendChild(view);
+
+    card.appendChild(imageLink);
+    card.appendChild(info);
+
+    return card;
+}
+
+
+/* DISPLAY PRODUCTS */
+
+function renderProducts(){
+
+    grid.innerHTML = "";
+
+    if(allWomenProducts.length === 0){
+
+        showEmptyMessage(
+            "No Women's Products Yet",
+            "Add a product with the Women category from your Admin Panel."
+        );
+
+        resultCount.textContent = "Showing 0 products";
+
+        return;
+    }
+
+    allWomenProducts.forEach(product => {
+        grid.appendChild(createProductCard(product));
+    });
+
+    updateProducts();
+}
+
+
+/* SHOW EMPTY / ERROR MESSAGE */
+
+function showEmptyMessage(title,message){
+
+    grid.innerHTML = "";
+
+    const box = document.createElement("div");
+    box.className = "status-message";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+
+    box.appendChild(heading);
+    box.appendChild(paragraph);
+
+    grid.appendChild(box);
+}
+
+
+/* SEARCH + SORT + CATEGORY FILTER */
+
+function updateProducts(){
+
+    const cards = Array.from(grid.querySelectorAll(".card"));
+
+    const query = search.value.toLowerCase().trim();
+
+    let visibleCards = [];
+
+    cards.forEach(card => {
+
+        const name = card.dataset.name || "";
+        const type = card.dataset.type || "";
+
+        const matchesSearch = name.includes(query);
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            type === activeCategory;
+
+        const visible = matchesSearch && matchesCategory;
+
+        card.style.display = visible ? "" : "none";
+
+        if(visible){
+            visibleCards.push(card);
+        }
+    });
+
+    visibleCards.sort((a,b) => {
+
+        const priceA = Number(a.dataset.price || 0);
+        const priceB = Number(b.dataset.price || 0);
+
+        if(sort.value === "low"){
+            return priceA - priceB;
+        }
+
+        if(sort.value === "high"){
+            return priceB - priceA;
+        }
+
+        if(sort.value === "discount"){
+            return Number(b.dataset.discount || 0) -
+                   Number(a.dataset.discount || 0);
+        }
+
+        if(sort.value === "popular"){
+            return Number(b.dataset.sales || 0) -
+                   Number(a.dataset.sales || 0);
+        }
+
+        return 0;
+    });
+
+    visibleCards.forEach(card => grid.appendChild(card));
+
+    resultCount.textContent =
+        "Showing " + visibleCards.length + " of " +
+        allWomenProducts.length + " product(s)";
+
+    const oldMessage = grid.querySelector(".status-message");
+
+    if(visibleCards.length === 0){
+
+        if(!oldMessage){
+
+            const box = document.createElement("div");
+            box.className = "status-message";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "No Products Found";
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent =
+                "Try another search or choose a different category.";
+
+            box.appendChild(heading);
+            box.appendChild(paragraph);
+
+            grid.appendChild(box);
+        }
+
+    }else if(oldMessage){
+        oldMessage.remove();
+    }
+}
+
+
+/* CATEGORY BUTTONS */
+
+document.querySelectorAll(".category-chip").forEach(button => {
+
+    button.addEventListener("click",() => {
+
+        document.querySelectorAll(".category-chip").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        activeCategory = button.dataset.filter;
+
+        updateProducts();
+    });
+});
+
+
+/* SEARCH AND SORT EVENTS */
+
+search.addEventListener("input",updateProducts);
+sort.addEventListener("change",updateProducts);
+
+
+/* LOAD WOMEN PRODUCTS */
+
+async function loadWomenProducts(){
+
+    statusMessage.style.display = "block";
+
+    statusMessage.innerHTML =
+        "<h3>Loading Women's Collection...</h3>" +
+        "<p>Connecting to STYLE X STORE products...</p>";
+
+    try{
+
+        const products = await getProductsFromSource();
+
+        allWomenProducts = products.filter(product => {
+            return isWomenProduct(product);
+        });
+
+        renderProducts();
+
+    }catch(error){
+
+        console.error("Women page error:",error);
+
+        showEmptyMessage(
+            "Unable to Load Products",
+            "Please check your internet connection and Supabase setup."
+        );
+
+        resultCount.textContent = "Products could not be loaded";
+    }
+}
+
+
+/* SCROLL TO TOP */
+
+const scrollTop = document.getElementById("scrollTop");
+
+window.addEventListener("scroll",() => {
+    scrollTop.classList.toggle("show",window.scrollY > 350);
+});
+
+scrollTop.addEventListener("click",() => {
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+});
+
+
+/* UPDATE CART AND LOGIN IF OTHER TAB CHANGES */
+
+window.addEventListener("storage",() => {
+    updateCartCount();
+    updateLoginLink();
+});
+
+
+/* START */
+
+updateLoginLink();
+updateCartCount();
+loadWomenProducts();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE X STORE | Ludo Game</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:15px;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+button,select{font:inherit}
+button{cursor:pointer;border:0}
+.top{
+ max-width:1100px;
+ margin:auto;
+ text-align:center;
+}
+h1{
+ color:#f3c65e;
+ margin:8px 0;
+ letter-spacing:2px;
+}
+.subtitle{color:#aebbd0;font-size:13px}
+.setup{
+ max-width:700px;
+ margin:18px auto;
+ padding:16px;
+ background:#121e31;
+ border:1px solid #344866;
+ border-radius:15px;
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+}
+.setup label{font-size:13px;color:#d9e3f3}
+.setup select{
+ background:#071323;
+ color:white;
+ border:1px solid #526783;
+ border-radius:8px;
+ padding:10px;
+}
+.primary{
+ background:#e6b94e;
+ color:#111;
+ font-weight:bold;
+ padding:11px 18px;
+ border-radius:9px;
+}
+.scoreboard{
+ max-width:900px;
+ margin:15px auto;
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:9px;
+}
+.player{
+ min-width:0;
+ padding:10px 7px;
+ border:2px solid #526783;
+ background:#142238;
+ border-radius:12px;
+ text-align:center;
+ transition:.2s;
+}
+.player.active{
+ border:3px solid #ffe18b;
+ box-shadow:0 0 15px #ffe18b66;
+ transform:translateY(-2px);
+}
+.player-name{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:6px;
+ font-weight:bold;
+ font-size:14px;
+}
+.dot{
+ width:12px;height:12px;
+ border-radius:50%;
+ display:inline-block;
+}
+.player small{
+ display:block;
+ color:#b8c7dc;
+ margin-top:6px;
+ font-size:10px;
+}
+.player-turn-controls{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:7px;
+ margin-top:10px;
+ padding:9px 4px;
+ border-radius:10px;
+ background:#071323;
+ min-height:105px;
+}
+.turn-label{
+ color:#ffe18b;
+ font-size:10px;
+ font-weight:bold;
+}
+.dice{
+ width:48px;
+ height:48px;
+ background:white;
+ color:#111;
+ border-radius:10px;
+ display:grid;
+ place-items:center;
+ font-size:31px;
+ box-shadow:0 3px 8px #0007;
+}
+.roll-btn{
+ width:100%;
+ padding:10px 4px;
+ background:#e6b94e;
+ color:#111;
+ border-radius:7px;
+ font-weight:bold;
+ font-size:12px;
+}
+.roll-btn:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+.npc-label{
+ color:#a9e8ff;
+ font-size:11px;
+ font-weight:bold;
+}
+.game-layout{
+ max-width:900px;
+ margin:auto;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:12px;
+}
+.board-wrap{
+ width:min(94vw,720px);
+ aspect-ratio:1;
+ background:#f5f0dc;
+ border:7px solid #d3ad5d;
+ border-radius:8px;
+ box-shadow:0 12px 35px #0009;
+ overflow:hidden;
+}
+canvas{
+ width:100%;
+ height:100%;
+ display:block;
+ touch-action:manipulation;
+}
+.bottom-controls{
+ width:min(94vw,720px);
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.bottom-controls button{
+ padding:11px 20px;
+ border-radius:9px;
+ font-weight:bold;
+}
+.new-btn{background:#263e5e;color:white;border:1px solid #6c83a2}
+.message{
+ width:min(94vw,720px);
+ min-height:45px;
+ background:#142238;
+ border:1px solid #344866;
+ border-radius:10px;
+ padding:12px;
+ text-align:center;
+ color:#f6d77e;
+ font-size:14px;
+}
+.rules{
+ max-width:720px;
+ margin:18px auto;
+ background:#101b2c;
+ border:1px solid #2b3d59;
+ border-radius:12px;
+ padding:13px;
+ color:#c4d0e2;
+ font-size:12px;
+ line-height:1.7;
+}
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#000b;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:10;
+ padding:20px;
+}
+.modal{
+ width:min(360px,100%);
+ padding:25px;
+ text-align:center;
+ border-radius:16px;
+ background:#17263c;
+ border:2px solid #e6b94e;
+}
+.modal h2{color:#f3c65e}
+.modal button{
+ background:#e6b94e;
+ padding:12px 20px;
+ border-radius:8px;
+ font-weight:bold;
+}
+@media(max-width:520px){
+ body{padding:8px}
+ .scoreboard{gap:5px}
+ .player{padding:7px 3px}
+ .player-name{font-size:11px;gap:3px}
+ .player small{font-size:9px}
+ .player-turn-controls{padding:6px 3px;min-height:95px}
+ .dice{width:38px;height:38px;font-size:25px}
+ .roll-btn{font-size:10px;padding:9px 2px}
+ .turn-label{font-size:9px}
+ .board-wrap{border-width:4px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+ <h1>🎲 STYLE X LUDO</h1>
+ <div class="subtitle">Classic Ludo · Computer Players · Hidden Traps</div>
+</div>
+
+<div class="setup">
+ <label>
+  Human Players
+  <select id="humanCount">
+   <option value="1">1 Human</option>
+   <option value="2">2 Humans</option>
+   <option value="3">3 Humans</option>
+   <option value="4">4 Humans</option>
+  </select>
+ </label>
+
+ <label>
+  NPC Players
+  <select id="npcCount">
+   <option value="3">3 NPC</option>
+   <option value="2">2 NPC</option>
+   <option value="1">1 NPC</option>
+   <option value="0">0 NPC</option>
+  </select>
+ </label>
+
+ <button class="primary" id="startBtn">START GAME</button>
+</div>
+
+<div class="scoreboard" id="scoreboard"></div>
+
+<div class="game-layout">
+ <div class="message" id="message">Game start karne ke liye START GAME dabayein.</div>
+
+ <div class="board-wrap">
+  <canvas id="board" width="750" height="750"></canvas>
+ </div>
+
+ <div class="bottom-controls">
+  <button class="new-btn" id="newBtn">🔄 NEW GAME</button>
+ </div>
+</div>
+
+<div class="rules">
+ <b>Game Rules:</b><br>
+ 1. Goti ghar se bahar nikalne ke liye 6 chahiye.<br>
+ 2. Har player ki 4 gotiyan hain.<br>
+ 3. Opponent ki goti kaatne par woh wapas ghar jayegi.<br>
+ 4. Kuch raste mein hidden traps hain. Trap par aane se goti ghar wapas jayegi.<br>
+ 5. Apni chaaron gotiyan finish karne wala player winner hoga.<br>
+ 6. 6 aane par extra turn milega.
+</div>
+
+<div class="overlay" id="overlay">
+ <div class="modal">
+  <h2 id="winnerTitle">🏆 WINNER!</h2>
+  <p id="winnerText"></p>
+  <button id="playAgain">PLAY AGAIN</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const canvas=$("board");
+const ctx=canvas.getContext("2d");
+
+const SIZE=750;
+const CELL=50;
+const STEP_SPEED=145;
+
+const COLORS=[
+ {name:"RED",color:"#ed3434",light:"#ffb1a9",start:0},
+ {name:"GREEN",color:"#19a85a",light:"#a9f2c3",start:13},
+ {name:"YELLOW",color:"#f1c62e",light:"#fff0a0",start:26},
+ {name:"BLUE",color:"#287be8",light:"#b0d4ff",start:39}
+];
+
+const TRACK=[
+ [6,1],[6,2],[6,3],[6,4],[6,5],
+ [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+ [0,7],[0,8],
+ [1,8],[2,8],[3,8],[4,8],[5,8],
+ [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+ [7,14],[8,14],
+ [8,13],[8,12],[8,11],[8,10],[8,9],
+ [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+ [14,7],[14,6],
+ [13,6],[12,6],[11,6],[10,6],[9,6],
+ [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+ [7,0],[6,0]
+];
+
+const HOME_LANES=[
+ [[7,1],[7,2],[7,3],[7,4],[7,5]],
+ [[1,7],[2,7],[3,7],[4,7],[5,7]],
+ [[7,13],[7,12],[7,11],[7,10],[7,9]],
+ [[13,7],[12,7],[11,7],[10,7],[9,7]]
+];
+
+const SAFE_CELLS=[0,8,13,21,26,34,39,47];
+
+let players=[];
+let tokens=[];
+let traps=[];
+let turn=0;
+let dice=0;
+let diceFace="🎲";
+let rolled=false;
+let rolling=false;
+let moving=false;
+let finished=false;
+let timer=null;
+let npcTimer=null;
+let diceTimer=null;
+let humanPlayers=1;
+let npcPlayers=3;
+let lastDice=0;
+
+const DICE_FACES=["","⚀","⚁","⚂","⚃","⚄","⚅"];
+
+function setMessage(text){
+ $("message").textContent=text;
+}
+
+function setDiceFace(value){
+ diceFace=value;
+ const el=$("dice");
+ if(el) el.textContent=value;
+}
+
+function setRollDisabled(){
+ const btn=$("rollBtn");
+ if(btn){
+  btn.disabled=
+   rolling||rolled||moving||finished||
+   players[turn]?.type==="npc";
+ }
+}
+
+function playerCount(){
+ return players.length;
+}
+
+function getPlayerName(index){
+ return players[index]?.name||COLORS[index].name;
+}
+
+function makePlayers(humans,npcs){
+ players=[];
+ let total=humans+npcs;
+ for(let i=0;i<total;i++){
+  players.push({
+   colorIndex:i,
+   name:COLORS[i].name,
+   color:COLORS[i].color,
+   type:i<humans?"human":"npc"
+  });
+ }
+}
+
+function createTokens(){
+ tokens=[];
+ for(let p=0;p<players.length;p++){
+  tokens[p]=[];
+  for(let i=0;i<4;i++){
+   tokens[p].push({
+    id:i,
+    player:p,
+    progress:-1
+   });
+  }
+ }
+}
+
+function updateScoreboard(){
+ $("scoreboard").innerHTML=players.map((p,index)=>{
+  let homeCount=tokens[index].filter(t=>t.progress===57).length;
+  let active=index===turn&&!finished;
+
+  return `
+   <div class="player ${active?"active":""}"
+        style="border-color:${active?"#ffe18b":p.color}">
+    <div class="player-name">
+     <span class="dot" style="background:${p.color}"></span>
+     ${p.name}
+    </div>
+    <small>
+     ${p.type==="npc"?"🤖 COMPUTER":"👤 HUMAN"}
+     · ${homeCount}/4 HOME
+    </small>
+
+    ${active?`
+     <div class="player-turn-controls" id="activeTurnSlot">
+      <div class="turn-label">
+       ${p.type==="npc"?"🤖 COMPUTER TURN":"🎮 YOUR TURN"}
+      </div>
+     </div>
+    `:""}
+   </div>
+  `;
+ }).join("");
+
+ const slot=$("activeTurnSlot");
+ if(slot){
+  const diceEl=document.createElement("div");
+  diceEl.className="dice";
+  diceEl.id="dice";
+  diceEl.textContent=diceFace;
+  slot.appendChild(diceEl);
+
+  if(players[turn].type==="human"){
+   const button=document.createElement("button");
+   button.className="roll-btn";
+   button.id="rollBtn";
+   button.textContent="🎲 ROLL DICE";
+   button.disabled=rolling||rolled||moving||finished;
+   slot.appendChild(button);
+  }else{
+   const npc=document.createElement("div");
+   npc.className="npc-label";
+   npc.textContent="AUTO ROLLING...";
+   slot.appendChild(npc);
+  }
+ }
+}
+
+function cellCenter(row,col){
+ return {
+  x:col*CELL+CELL/2,
+  y:row*CELL+CELL/2
+ };
+}
+
+function drawCell(row,col,color="#fff"){
+ ctx.fillStyle=color;
+ ctx.fillRect(col*CELL,row*CELL,CELL,CELL);
+ ctx.strokeStyle="#aeb5bd";
+ ctx.lineWidth=1;
+ ctx.strokeRect(col*CELL,row*CELL,CELL,CELL);
+}
+
+function drawBase(x,y,color,name){
+ const px=x*CELL;
+ const py=y*CELL;
+
+ ctx.fillStyle=color;
+ ctx.fillRect(px,py,CELL*6,CELL*6);
+
+ ctx.strokeStyle="#202a37";
+ ctx.lineWidth=3;
+ ctx.strokeRect(px+2,py+2,CELL*6-4,CELL*6-4);
+
+ ctx.fillStyle="#fff";
+ ctx.fillRect(px+CELL,py+CELL,CELL*4,CELL*4);
+
+ ctx.strokeStyle=color;
+ ctx.lineWidth=3;
+ ctx.strokeRect(px+CELL,py+CELL,CELL*4,CELL*4);
+
+ ctx.fillStyle=color;
+ ctx.font="bold 17px Arial";
+ ctx.textAlign="center";
+ ctx.fillText(name,px+CELL*3,py+CELL*.75);
+
+ const positions=[
+  [1.9,1.9],[4.1,1.9],[1.9,4.1],[4.1,4.1]
+ ];
+ positions.forEach(([cx,cy])=>{
+  const x0=px+cx*CELL;
+  const y0=py+cy*CELL;
+  ctx.beginPath();
+  ctx.arc(x0,y0,16,0,Math.PI*2);
+  ctx.fillStyle=color;
+  ctx.fill();
+  ctx.strokeStyle="#333";
+  ctx.lineWidth=2;
+  ctx.stroke();
+ });
+}
+
+function drawTrack(){
+ for(let i=0;i<TRACK.length;i++){
+  const [r,c]=TRACK[i];
+  let color="#fff";
+  for(let p=0;p<players.length;p++){
+   if(i===COLORS[p].start) color=COLORS[p].color;
+  }
+  if(SAFE_CELLS.includes(i)) color="#dce9f5";
+  drawCell(r,c,color);
+
+  if(SAFE_CELLS.includes(i)){
+   const {x,y}=cellCenter(r,c);
+   ctx.fillStyle="#526a86";
+   ctx.font="bold 20px Arial";
+   ctx.textAlign="center";
+   ctx.fillText("★",x,y+7);
+  }
+ }
+}
+
+function drawHomeLanes(){
+ for(let p=0;p<4;p++){
+  HOME_LANES[p].forEach(([r,c],i)=>{
+   drawCell(r,c,COLORS[p].color);
+   const {x,y}=cellCenter(r,c);
+   ctx.fillStyle="#fff";
+   ctx.font="bold 12px Arial";
+   ctx.textAlign="center";
+   ctx.fillText(String(i+1),x,y+4);
+  });
+ }
+}
+
+function drawCenter(){
+ const x=6*CELL;
+ const y=6*CELL;
+ const w=3*CELL;
+
+ ctx.fillStyle="#fff";
+ ctx.fillRect(x,y,w,w);
+ ctx.strokeStyle="#26384b";
+ ctx.lineWidth=2;
+ ctx.strokeRect(x,y,w,w);
+
+ const cx=x+w/2;
+ const cy=y+w/2;
+
+ ctx.beginPath();
+ ctx.moveTo(x,y);
+ ctx.lineTo(x+w,y);
+ ctx.lineTo(cx,cy);
+ ctx.closePath();
+ ctx.fillStyle=COLORS[0].color;
+ ctx.fill();
+
+ ctx.beginPath();
+ ctx.moveTo(x+w,y);
+ ctx.lineTo(x+w,y+w);
+ ctx.lineTo(cx,cy);
+ ctx.closePath();
+ ctx.fillStyle=COLORS[1].color;
+ ctx.fill();
+
+ ctx.beginPath();
+ ctx.moveTo(x+w,y+w);
+ ctx.lineTo(x,y+w);
+ ctx.lineTo(cx,cy);
+ ctx.closePath();
+ ctx.fillStyle=COLORS[2].color;
+ ctx.fill();
+
+ ctx.beginPath();
+ ctx.moveTo(x,y+w);
+ ctx.lineTo(x,y);
+ ctx.lineTo(cx,cy);
+ ctx.closePath();
+ ctx.fillStyle=COLORS[3].color;
+ ctx.fill();
+
+ ctx.strokeStyle="#fff";
+ ctx.lineWidth=2;
+ ctx.beginPath();
+ ctx.moveTo(x,y);ctx.lineTo(x+w,y+w);
+ ctx.moveTo(x+w,y);ctx.lineTo(x,y+w);
+ ctx.stroke();
+}
+
+function drawBoard(){
+ ctx.clearRect(0,0,SIZE,SIZE);
+ ctx.fillStyle="#f5f0dc";
+ ctx.fillRect(0,0,SIZE,SIZE);
+
+ // Full grid
+ for(let r=0;r<15;r++){
+  for(let c=0;c<15;c++){
+   drawCell(r,c,"#fffdf5");
+  }
+ }
+
+ // Player bases
+ drawBase(0,0,COLORS[0].color,"RED");
+ drawBase(9,0,COLORS[3].color,"BLUE");
+ drawBase(0,9,COLORS[1].color,"GREEN");
+ drawBase(9,9,COLORS[2].color,"YELLOW");
+
+ drawTrack();
+ drawHomeLanes();
+ drawCenter();
+ drawTokens();
+}
+
+function yardPositions(p,id){
+ const baseX=[0,9,9,0][p];
+ const baseY=[0,0,9,9][p];
+ const spots=[
+  [1.9,1.9],[4.1,1.9],[1.9,4.1],[4.1,4.1]
+ ];
+ const [cx,cy]=spots[id];
+ return {
+  x:(baseX+cx)*CELL,
+  y:(baseY+cy)*CELL
+ };
+}
+
+function tokenPosition(token){
+ const p=token.player;
+ const progress=token.progress;
+
+ if(progress===-1){
+  return yardPositions(p,token.id);
+ }
+ if(progress===57){
+  return {x:375,y:375};
+ }
+ if(progress<=51){
+  const index=(COLORS[p].start+progress)%52;
+  const [r,c]=TRACK[index];
+  return cellCenter(r,c);
+ }
+ const laneIndex=progress-52;
+ const [r,c]=HOME_LANES[p][laneIndex];
+ return cellCenter(r,c);
+}
+
+function getMovableTokens(p=turn){
+ if(!rolled||finished||moving) return [];
+ return tokens[p].filter(token=>{
+  if(token.progress===57) return false;
+  if(token.progress===-1) return dice===6;
+  return token.progress+dice<=57;
+ });
+}
+
+function drawTokens(){
+ const all=[];
+ tokens.forEach((group,p)=>{
+  group.forEach(token=>{
+   if(token.progress!==57){
+    all.push(token);
+   }
+  });
+ });
+
+ const positions={};
+
+ all.forEach(token=>{
+  const pos=tokenPosition(token);
+  const key=Math.round(pos.x)+":"+Math.round(pos.y);
+  if(!positions[key]) positions[key]=[];
+  positions[key].push(token);
+ });
+
+ all.forEach(token=>{
+  const group=positions[
+   Math.round(tokenPosition(token).x)+":"+
+   Math.round(tokenPosition(token).y)
+  ];
+  const index=group.indexOf(token);
+  const base=tokenPosition(token);
+  let offset=0;
+  if(group.length>1){
+   const angle=(Math.PI*2*index)/group.length;
+   offset=10;
+   base.x+=Math.cos(angle)*offset;
+   base.y+=Math.sin(angle)*offset;
+  }
+
+  const active=token.player===turn;
+  const movable=active&&getMovableTokens().includes(token);
+
+  if(movable){
+   ctx.beginPath();
+   ctx.arc(base.x,base.y,22,0,Math.PI*2);
+   ctx.fillStyle="#ffe27c88";
+   ctx.fill();
+  }
+
+  ctx.beginPath();
+  ctx.arc(base.x,base.y,15,0,Math.PI*2);
+  ctx.fillStyle=COLORS[token.player].color;
+  ctx.fill();
+  ctx.strokeStyle="#202020";
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(base.x-4,base.y-5,4,0,Math.PI*2);
+  ctx.fillStyle="#ffffff99";
+  ctx.fill();
+
+  ctx.fillStyle="#fff";
+  ctx.font="bold 11px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(String(token.id+1),base.x,base.y+4);
+ });
+}
+
+function getTrackIndex(token){
+ if(token.progress<0||token.progress>51) return -1;
+ return (COLORS[token.player].start+token.progress)%52;
+}
+
+function setupTraps(){
+ traps=[];
+ const choices=[];
+ for(let i=0;i<52;i++){
+  if(!SAFE_CELLS.includes(i)&&
+     !COLORS.some(c=>c.start===i)){
+   choices.push(i);
+  }
+ }
+ for(let i=choices.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [choices[i],choices[j]]=[choices[j],choices[i]];
+ }
+ traps=choices.slice(0,9);
+}
+
+function startGame(){
+ let humans=Number($("humanCount").value);
+ let npcs=Number($("npcCount").value);
+
+ if(humans+npcs<2||humans+npcs>4){
+  alert("Total players 2 se 4 hone chahiye.");
+  return;
+ }
+
+ humanPlayers=humans;
+ npcPlayers=npcs;
+
+ clearTimeout(timer);
+ clearTimeout(npcTimer);
+ clearInterval(diceTimer);
+
+ makePlayers(humans,npcs);
+ createTokens();
+
+ turn=0;
+ dice=0;
+ lastDice=0;
+ rolled=false;
+ rolling=false;
+ moving=false;
+ finished=false;
+
+ setDiceFace("🎲");
+ setupTraps();
+ $("overlay").style.display="none";
+
+ updateScoreboard();
+ drawBoard();
+ setMessage("RED ki baari! Dice roll karein.");
+
+ if(players[turn].type==="npc"){
+  scheduleNPC();
+ }
+}
+
+function rollDice(){
+ if(finished||rolling||rolled||moving) return;
+ if(players[turn].type==="npc") return;
+
+ doRoll(false);
+}
+
+function doRoll(isNPC){
+ if(finished||rolling||rolled||moving) return;
+
+ rolling=true;
+ setRollDisabled();
+
+ let count=0;
+ clearInterval(diceTimer);
+
+ diceTimer=setInterval(()=>{
+  const random=Math.floor(Math.random()*6)+1;
+  setDiceFace(DICE_FACES[random]);
+  count++;
+
+  if(count>=7){
+   clearInterval(diceTimer);
+   dice=Math.floor(Math.random()*6)+1;
+   lastDice=dice;
+   rolling=false;
+   rolled=true;
+   setDiceFace(DICE_FACES[dice]);
+   updateScoreboard();
+   drawBoard();
+
+   const movable=getMovableTokens();
+
+   if(movable.length===0){
+    setMessage(players[turn].name+" ko "+dice+" mila, koi move nahi.");
+    setTimeout(()=>{
+     if(dice===6){
+      rolled=false;
+      setMessage("6 mila! "+players[turn].name+" dobara khelega.");
+      updateScoreboard();
+      drawBoard();
+      if(players[turn].type==="npc") scheduleNPC();
+     }else{
+      nextTurn();
+     }
+    },650);
+   }else{
+    setMessage(players[turn].name+" ko "+dice+" mila! Apni chamakti goti select karein.");
+    if(isNPC){
+     npcChooseMove();
+    }
+   }
+  }
+ },65);
+}
+
+function nextTurn(){
+ if(finished) return;
+
+ rolled=false;
+ rolling=false;
+ moving=false;
+ dice=0;
+ setDiceFace("🎲");
+
+ turn=(turn+1)%players.length;
+
+ updateScoreboard();
+ drawBoard();
+
+ setMessage(players[turn].name+" ki baari.");
+
+ if(players[turn].type==="npc"){
+  scheduleNPC();
+ }
+}
+
+function afterMove(){
+ moving=false;
+
+ if(checkWinner()) return;
+
+ if(lastDice===6){
+  rolled=false;
+  dice=0;
+  setDiceFace("🎲");
+  updateScoreboard();
+  drawBoard();
+  setMessage("6 mila! "+players[turn].name+" ko extra turn.");
+  if(players[turn].type==="npc") scheduleNPC();
+ }else{
+  nextTurn();
+ }
+}
+
+function finishTokenMove(token){
+ moving=false;
+
+ if(token.progress>=0&&token.progress<=51){
+  const index=getTrackIndex(token);
+
+  if(traps.includes(index)){
+   traps=traps.filter(t=>t!==index);
+   token.progress=-1;
+   setMessage("💥 HIDDEN TRAP! "+players[token.player].name+" ki goti ghar wapas!");
+   drawBoard();
+   setTimeout(afterMove,550);
+   return;
+  }
+
+  if(!SAFE_CELLS.includes(index)){
+   players.forEach((p,pIndex)=>{
+    if(pIndex===token.player) return;
+    tokens[pIndex].forEach(enemy=>{
+     if(enemy.progress<0||enemy.progress>51) return;
+     if(getTrackIndex(enemy)===index){
+      enemy.progress=-1;
+      setMessage("⚔️ "+players[token.player].name+
+       " ne "+players[pIndex].name+" ki goti kaat di!");
+     }
+    });
+   });
+  }
+ }
+
+ if(token.progress===57){
+  setMessage("🏠 "+players[token.player].name+" ki goti finish!");
+ }else if(token.progress>=52){
+  setMessage("Goti home lane mein aage badh rahi hai!");
+ }
+
+ drawBoard();
+ setTimeout(afterMove,300);
+}
+
+function animateTokenStep(token,target){
+ if(finished) return;
+
+ if(token.progress>=target){
+  finishTokenMove(token);
+  return;
+ }
+
+ token.progress++;
+ drawBoard();
+
+ timer=setTimeout(()=>{
+  animateTokenStep(token,target);
+ },STEP_SPEED);
+}
+
+function moveToken(token){
+ if(!token||finished||moving||!rolled) return;
+ if(token.player!==turn) return;
+ if(!getMovableTokens().includes(token)) return;
+
+ moving=true;
+ setRollDisabled();
+
+ const original=token.progress;
+ const target=original===-1?0:original+dice;
+
+ if(original===-1){
+  token.progress=0;
+  drawBoard();
+  setMessage(players[turn].name+" ki goti board par aa gayi!");
+  timer=setTimeout(()=>{
+   finishTokenMove(token);
+  },STEP_SPEED);
+  return;
+ }
+
+ setMessage(players[turn].name+" ki goti chal rahi hai...");
+ animateTokenStep(token,target);
+}
+
+function getTokenAt(x,y){
+ let best=null;
+ let bestDistance=Infinity;
+
+ tokens.forEach((group,p)=>{
+  group.forEach(token=>{
+   if(token.progress===57) return;
+   if(p!==turn) return;
+
+   const pos=tokenPosition(token);
+   const distance=Math.hypot(pos.x-x,pos.y-y);
+
+   if(distance<bestDistance){
+    bestDistance=distance;
+    best=token;
+   }
+  });
+ });
+
+ return bestDistance<29?best:null;
+}
+
+function handleBoardClick(event){
+ if(finished||moving||rolling||!rolled) return;
+ if(players[turn].type==="npc") return;
+
+ const rect=canvas.getBoundingClientRect();
+ const x=(event.clientX-rect.left)*(SIZE/rect.width);
+ const y=(event.clientY-rect.top)*(SIZE/rect.height);
+
+ const token=getTokenAt(x,y);
+ if(token){
+  moveToken(token);
+ }
+}
+
+function npcChooseMove(){
+ if(finished||players[turn].type!=="npc") return;
+
+ const available=getMovableTokens();
+ if(!available.length) return;
+
+ let best=available[0];
+ let bestScore=-Infinity;
+
+ available.forEach(token=>{
+  let score=0;
+
+  if(token.progress===-1){
+   score=20;
+  }else{
+   const target=token.progress+dice;
+
+   if(target===57) score=1000;
+   else if(target>=52) score=80+target;
+   else score=target;
+
+   if(target<=51){
+    const index=(COLORS[turn].start+target)%52;
+
+    if(!SAFE_CELLS.includes(index)){
+     players.forEach((p,pIndex)=>{
+      if(pIndex===turn) return;
+      if(tokens[pIndex].some(enemy=>
+       enemy.progress>=0&&enemy.progress<=51&&
+       getTrackIndex(enemy)===index
+      )){
+       score+=150;
+      }
+     });
+    }
+
+    if(traps.includes(index)) score-=120;
+   }
+  }
+
+  score+=Math.random()*5;
+
+  if(score>bestScore){
+   bestScore=score;
+   best=token;
+  }
+ });
+
+ setMessage("🤖 "+players[turn].name+" apni goti choose kar raha hai...");
+ setTimeout(()=>{
+  if(!finished&&players[turn].type==="npc"&&rolled){
+   moveToken(best);
+  }
+ },350);
+}
+
+function scheduleNPC(){
+ clearTimeout(npcTimer);
+ if(finished||players[turn]?.type!=="npc") return;
+
+ npcTimer=setTimeout(()=>{
+  if(finished||players[turn]?.type!=="npc") return;
+  if(!rolled){
+   doRoll(true);
+  }else{
+   npcChooseMove();
+  }
+ },650);
+}
+
+function checkWinner(){
+ const winner=tokens[turn].every(token=>token.progress===57);
+ if(!winner) return false;
+
+ finished=true;
+ clearTimeout(timer);
+ clearTimeout(npcTimer);
+ clearInterval(diceTimer);
+
+ updateScoreboard();
+ drawBoard();
+
+ $("winnerTitle").textContent="🏆 "+players[turn].name+" WINS!";
+ $("winnerText").textContent=
+  players[turn].name+" ne apni chaaron gotiyan finish kar di hain!";
+ $("overlay").style.display="flex";
+
+ setMessage("🏆 "+players[turn].name+" winner hai!");
+ return true;
+}
+
+function resetGame(){
+ startGame();
+}
+
+$("startBtn").addEventListener("click",startGame);
+$("newBtn").addEventListener("click",resetGame);
+$("playAgain").addEventListener("click",()=>{
+ $("overlay").style.display="none";
+ resetGame();
+});
+
+$("scoreboard").addEventListener("click",event=>{
+ if(event.target.closest("#rollBtn")){
+  rollDice();
+ }
+});
+
+canvas.addEventListener("click",handleBoardClick);
+
+canvas.addEventListener("touchstart",event=>{
+ if(event.touches.length!==1) return;
+ const touch=event.touches[0];
+ const rect=canvas.getBoundingClientRect();
+ const x=(touch.clientX-rect.left)*(SIZE/rect.width);
+ const y=(touch.clientY-rect.top)*(SIZE/rect.height);
+
+ if(finished||moving||rolling||!rolled||
+    players[turn]?.type==="npc") return;
+
+ const token=getTokenAt(x,y);
+ if(token){
+  event.preventDefault();
+  moveToken(token);
+ }
+},{passive:false});
+
+// Initial board display
+drawBoard();
+</script>
+</body>
+</html>

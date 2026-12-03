@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+    --bg:#050b08;
+    --panel:#0c1911;
+    --panel2:#102319;
+    --green:#52ff91;
+    --green-dark:#163d27;
+    --text:#fff;
+    --muted:#a9b8ad;
+    --border:#234332;
+    --danger:#ff6262;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+.topbar{
+    background:var(--green);
+    color:#041109;
+    text-align:center;
+    padding:10px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+header{
+    background:#08120c;
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span,.green{color:var(--green)}
+
+.header-links{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    font-size:14px;
+}
+
+.header-links a:hover{color:var(--green)}
+
+nav{
+    background:#09140d;
+    padding:14px 5%;
+    display:flex;
+    gap:23px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+}
+
+nav a{color:#d4e0d7;font-size:14px}
+nav a:hover{color:var(--green)}
+
+.container{
+    padding:40px 5%;
+    max-width:1300px;
+    margin:auto;
+}
+
+.product-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:45px;
+}
+
+.gallery{min-width:0}
+
+.main-image{
+    height:500px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    position:relative;
+    cursor:zoom-in;
+}
+
+.main-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+
+.zoom-hint{
+    position:absolute;
+    bottom:12px;
+    right:12px;
+    background:#06140dcc;
+    color:var(--green);
+    padding:9px 12px;
+    border-radius:6px;
+    font-size:12px;
+}
+
+.thumbnails{
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+    overflow-x:auto;
+    padding-bottom:8px;
+}
+
+.thumb{
+    flex:0 0 82px;
+    width:82px;
+    height:82px;
+    border:2px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    cursor:pointer;
+    background:var(--panel);
+}
+
+.thumb.active{border-color:var(--green)}
+
+.thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.photo-count{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:8px;
+}
+
+.details{padding:5px 0}
+
+.eyebrow{
+    color:var(--green);
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1px;
+    margin-bottom:13px;
+}
+
+.details h1{
+    font-size:32px;
+    line-height:1.3;
+    margin-bottom:14px;
+}
+
+.rating{
+    color:#b9ff74;
+    margin-bottom:18px;
+    font-size:14px;
+}
+
+.rating span{color:var(--muted)}
+
+.price{
+    font-size:30px;
+    color:var(--green);
+    font-weight:bold;
+}
+
+.stock-label{
+    display:inline-block;
+    background:#123b24;
+    color:var(--green);
+    padding:7px 10px;
+    border-radius:5px;
+    font-size:12px;
+    margin-left:8px;
+}
+
+.description{
+    color:var(--muted);
+    line-height:1.8;
+    margin:22px 0;
+    font-size:15px;
+    white-space:pre-wrap;
+}
+
+.option-title{
+    font-weight:bold;
+    margin:22px 0 11px;
+}
+
+.sizes,.colors{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.size,.color{
+    border:1px solid #3a5745;
+    background:var(--panel);
+    color:white;
+    padding:11px 17px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.size.selected,.color.selected{
+    border-color:var(--green);
+    color:var(--green);
+    background:#123b24;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:27px;
+}
+
+.quantity button{
+    background:var(--panel2);
+    color:white;
+    border:1px solid var(--border);
+    padding:10px 17px;
+    cursor:pointer;
+    font-size:18px;
+    border-radius:5px;
+}
+
+.quantity button:hover{
+    border-color:var(--green);
+    color:var(--green);
+}
+
+.quantity span{font-size:18px;min-width:20px;text-align:center}
+
+.actions{
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.actions button{
+    flex:1;
+    min-width:145px;
+    padding:16px;
+    border:0;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.cart-btn{background:var(--green);color:#041109}
+.buy-btn{background:#e8f5ec;color:#07130b}
+
+.actions button:hover{transform:translateY(-2px);opacity:.9}
+
+.delivery{
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:18px;
+    border-radius:9px;
+    margin-top:25px;
+    color:#c5d5ca;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.delivery strong{color:var(--green)}
+
+.description-box{
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:25px;
+    border-radius:10px;
+    margin-top:45px;
+}
+
+.description-box h2{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.description-box p{
+    color:var(--muted);
+    line-height:1.8;
+    white-space:pre-wrap;
+}
+
+.message{
+    display:none;
+    padding:15px;
+    background:#291515;
+    border:1px solid #703535;
+    color:#ffaaaa;
+    border-radius:8px;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+footer{
+    background:#08120c;
+    text-align:center;
+    padding:25px;
+    color:#829287;
+    margin-top:35px;
+    border-top:1px solid var(--border);
+}
+
+/* FULL SCREEN GALLERY */
+
+.gallery-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(0,0,0,.96);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.gallery-modal.open{display:flex}
+
+.modal-image{
+    max-width:90%;
+    max-height:82vh;
+    object-fit:contain;
+    border-radius:8px;
+}
+
+.modal-close{
+    position:absolute;
+    top:18px;
+    right:25px;
+    border:0;
+    background:#17271c;
+    color:white;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    font-size:27px;
+    cursor:pointer;
+}
+
+.gallery-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:48px;
+    height:48px;
+    border:1px solid #45634e;
+    background:#102319;
+    color:var(--green);
+    font-size:25px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.gallery-prev{left:20px}
+.gallery-next{right:20px}
+
+.modal-counter{
+    position:absolute;
+    bottom:22px;
+    color:white;
+    background:#15251a;
+    padding:9px 17px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.loading{
+    text-align:center;
+    color:var(--green);
+    padding:50px 15px;
+    font-size:18px;
+}
+
+@media(max-width:750px){
+    .container{padding:25px 4%}
+    .product-layout{grid-template-columns:1fr;gap:28px}
+    .main-image{height:370px}
+    .details h1{font-size:26px}
+    .price{font-size:26px}
+    header{padding:16px 4%}
+    nav{gap:15px;padding:13px 4%}
+    .header-links{gap:12px}
+    .gallery-arrow{width:40px;height:40px}
+    .gallery-prev{left:8px}
+    .gallery-next{right:8px}
+    .modal-image{max-width:95%;max-height:75vh}
+}
+
+@media(max-width:400px){
+    .main-image{height:310px}
+    .logo{font-size:21px}
+    .actions button{min-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+WELCOME TO STYLE X STORE — PREMIUM SHOPPING EXPERIENCE
+</div>
+
+<header>
+    <a href="index.html" class="logo">STYLE <span>X</span> STORE</a>
+
+    <div class="header-links">
+        <a href="index.html">← Continue Shopping</a>
+        <a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="men.html">Men</a>
+    <a href="women.html">Women</a>
+    <a href="boys.html">Boys</a>
+    <a href="girls.html">Girls</a>
+    <a href="men-shoes.html">Men Shoes</a>
+    <a href="women-shoes.html">Women Shoes</a>
+</nav>
+
+<main class="container">
+
+<div id="pageMessage" class="message"></div>
+<div id="loadingMessage" class="loading">Loading Product...</div>
+
+<div id="productContent" style="display:none">
+
+    <div class="product-layout">
+
+        <div class="gallery">
+
+            <div class="main-image" onclick="openGallery()">
+                <img id="mainImage" src="" alt="Product image">
+                <div class="zoom-hint">⌕ Click to view all photos</div>
+            </div>
+
+            <div class="thumbnails" id="thumbnails"></div>
+            <div class="photo-count" id="photoCount"></div>
+
+        </div>
+
+        <div class="details">
+
+            <p class="eyebrow">STYLE X STORE / PRODUCT</p>
+
+            <h1 id="productName">Product Name</h1>
+
+            <div class="rating">
+                ★★★★★ <span>Customer Reviews</span>
+            </div>
+
+            <div>
+                <span class="price" id="productPrice"></span>
+                <span class="stock-label" id="stockLabel"></span>
+            </div>
+
+            <p class="description" id="productDescription"></p>
+
+            <div class="option-title" id="sizeTitle">Select Size:</div>
+            <div class="sizes" id="sizeOptions"></div>
+
+            <div class="option-title" id="colorTitle">Select Color:</div>
+            <div class="colors" id="colorOptions"></div>
+
+            <div class="quantity">
+                <strong>Quantity:</strong>
+                <button type="button" onclick="changeQuantity(-1)">−</button>
+                <span id="quantity">1</span>
+                <button type="button" onclick="changeQuantity(1)">+</button>
+            </div>
+
+            <div class="actions">
+                <button class="cart-btn" id="cartButton" onclick="addToCart()">
+                    ADD TO CART
+                </button>
+
+                <button class="buy-btn" id="buyButton" onclick="buyNow()">
+                    BUY NOW
+                </button>
+            </div>
+
+            <div class="delivery" id="deliveryInfo">
+                <strong>🚚 Delivery Information</strong><br>
+                Cash on Delivery Available<br>
+                Delivery charges will be shown at checkout<br>
+                Easy customer support
+            </div>
+
+        </div>
+    </div>
+
+    <div class="description-box">
+        <h2>Product Details</h2>
+        <p id="longDescription"></p>
+    </div>
+
+</div>
+</main>
+
+<footer>
+© 2026 STYLE X STORE. All Rights Reserved.
+</footer>
+
+<!-- FULL SCREEN PHOTO GALLERY -->
+
+<div class="gallery-modal" id="galleryModal" onclick="modalBackgroundClick(event)">
+
+    <button class="modal-close" onclick="closeGallery()" aria-label="Close gallery">
+        ×
+    </button>
+
+    <button class="gallery-arrow gallery-prev" onclick="changeGalleryImage(-1)" aria-label="Previous image">
+        ‹
+    </button>
+
+    <img class="modal-image" id="modalImage" src="" alt="Product photo">
+
+    <button class="gallery-arrow gallery-next" onclick="changeGalleryImage(1)" aria-label="Next image">
+        ›
+    </button>
+
+    <div class="modal-counter" id="modalCounter">1 / 1</div>
+
+</div>
+
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- PROJECT JS FILES -->
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+
+
+<script>
+let quantity = 1;
+let selectedSize = "";
+let selectedColor = "";
+let currentProduct = null;
+let productImages = [];
+let currentImageIndex = 0;
+
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
+
+
+// SAFE TEXT
+function safeText(value){
+    return String(value ?? "");
+}
+
+
+// IMAGE URL NORMALIZER
+function normalizeImage(image){
+
+    if(!image) return "";
+
+    if(typeof image === "string"){
+        return image.trim();
+    }
+
+    if(typeof image === "object"){
+        return image.url || image.image || image.src || image.path || "";
+    }
+
+    return "";
+}
+
+
+// GET ALL PRODUCT IMAGES
+function getProductImages(product){
+
+    let images = [];
+
+    if(Array.isArray(product.images)){
+        images = product.images;
+    }
+    else if(typeof product.images === "string"){
+
+        try{
+            const parsed = JSON.parse(product.images);
+
+            if(Array.isArray(parsed)){
+                images = parsed;
+            }
+            else{
+                images = [product.images];
+            }
+
+        }catch(error){
+            images = [product.images];
+        }
+    }
+
+    images = images.map(normalizeImage).filter(Boolean);
+
+    const mainImage = normalizeImage(product.image);
+
+    if(mainImage && !images.includes(mainImage)){
+        images.unshift(mainImage);
+    }
+
+    return [...new Set(images)];
+}
+
+
+// LOAD PRODUCT DATA
+async function getProducts(){
+
+    // First try the Supabase products function
+    if(typeof getSupabaseProducts === "function"){
+
+        try{
+            const result = await getSupabaseProducts();
+
+            if(Array.isArray(result) && result.length > 0){
+                return result;
+            }
+
+        }catch(error){
+            console.warn("Supabase product loading error:",error);
+        }
+    }
+
+    // Fallback to localStorage
+    try{
+
+        const saved = JSON.parse(
+            localStorage.getItem("styleProducts") || "[]"
+        );
+
+        if(Array.isArray(saved)){
+            return saved;
+        }
+
+    }catch(error){
+        console.warn("Local product loading error:",error);
+    }
+
+    return [];
+}
+
+
+// SHOW ERROR
+function showError(message){
+
+    document.getElementById("loadingMessage").style.display = "none";
+
+    const box = document.getElementById("pageMessage");
+
+    box.textContent = message;
+    box.style.display = "block";
+}
+
+
+// RENDER PRODUCT OPTIONS
+function renderProductOptions(){
+
+    const sizes = Array.isArray(currentProduct.sizes)
+        ? currentProduct.sizes : [];
+
+    const colors = Array.isArray(currentProduct.colors)
+        ? currentProduct.colors : [];
+
+    const sizeTitle = document.getElementById("sizeTitle");
+    const sizeOptions = document.getElementById("sizeOptions");
+
+    const colorTitle = document.getElementById("colorTitle");
+    const colorOptions = document.getElementById("colorOptions");
+
+    sizeOptions.innerHTML = "";
+    colorOptions.innerHTML = "";
+
+    if(sizes.length > 0){
+
+        sizeTitle.style.display = "block";
+        sizeOptions.style.display = "flex";
+
+        sizes.forEach(size => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "size";
+            button.textContent = size;
+
+            button.onclick = function(){
+                selectSize(this);
+            };
+
+            sizeOptions.appendChild(button);
+        });
+
+    }else{
+
+        sizeTitle.style.display = "none";
+        sizeOptions.style.display = "none";
+        selectedSize = "";
+    }
+
+
+    if(colors.length > 0){
+
+        colorTitle.style.display = "block";
+        colorOptions.style.display = "flex";
+
+        colors.forEach(color => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "color";
+            button.textContent = color;
+            button.setAttribute("aria-label",color);
+
+            button.onclick = function(){
+                selectColor(this);
+            };
+
+            colorOptions.appendChild(button);
+        });
+
+    }else{
+
+        colorTitle.style.display = "none";
+        colorOptions.style.display = "none";
+        selectedColor = "";
+    }
+}
+
+
+// RENDER ALL IMAGES
+function renderImages(){
+
+    const mainImage = document.getElementById("mainImage");
+    const thumbnails = document.getElementById("thumbnails");
+
+    thumbnails.innerHTML = "";
+
+    if(productImages.length === 0){
+
+        mainImage.src = "https://placehold.co/800x800/102319/52ff91?text=STYLE+X+STORE";
+        document.getElementById("photoCount").textContent = "No product photos available";
+        return;
+    }
+
+    currentImageIndex = 0;
+
+    mainImage.src = productImages[0];
+    mainImage.alt = currentProduct.name;
+
+    productImages.forEach((image,index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "thumb" + (index === 0 ? " active" : "");
+        button.setAttribute("aria-label","View product photo " + (index + 1));
+
+        const img = document.createElement("img");
+
+        img.src = image;
+        img.alt = "Product view " + (index + 1);
+        img.loading = "lazy";
+
+        button.appendChild(img);
+
+        button.onclick = function(){
+            selectProductImage(index);
+        };
+
+        thumbnails.appendChild(button);
+    });
+
+    document.getElementById("photoCount").textContent =
+        productImages.length + " product photo(s) — click any photo to view full screen";
+}
+
+
+// CHANGE MAIN PRODUCT IMAGE
+function selectProductImage(index){
+
+    if(!productImages[index]) return;
+
+    currentImageIndex = index;
+
+    document.getElementById("mainImage").src = productImages[index];
+
+    document.querySelectorAll(".thumb").forEach((thumb,i) => {
+        thumb.classList.toggle("active",i === index);
+    });
+}
+
+
+// OPEN FULL SCREEN GALLERY
+function openGallery(){
+
+    if(productImages.length === 0) return;
+
+    document.getElementById("galleryModal").classList.add("open");
+
+    document.body.style.overflow = "hidden";
+
+    updateGallery();
+}
+
+
+// CLOSE GALLERY
+function closeGallery(){
+
+    document.getElementById("galleryModal").classList.remove("open");
+
+    document.body.style.overflow = "";
+}
+
+
+// CLICK OUTSIDE IMAGE TO CLOSE
+function modalBackgroundClick(event){
+
+    if(event.target.id === "galleryModal"){
+        closeGallery();
+    }
+}
+
+
+// UPDATE GALLERY IMAGE
+function updateGallery(){
+
+    document.getElementById("modalImage").src =
+        productImages[currentImageIndex];
+
+    document.getElementById("modalCounter").textContent =
+        (currentImageIndex + 1) + " / " + productImages.length;
+
+    document.getElementById("mainImage").src =
+        productImages[currentImageIndex];
+
+    document.querySelectorAll(".thumb").forEach((thumb,i) => {
+        thumb.classList.toggle("active",i === currentImageIndex);
+    });
+}
+
+
+// NEXT / PREVIOUS IMAGE
+function changeGalleryImage(direction){
+
+    if(productImages.length === 0) return;
+
+    currentImageIndex += direction;
+
+    if(currentImageIndex < 0){
+        currentImageIndex = productImages.length - 1;
+    }
+
+    if(currentImageIndex >= productImages.length){
+        currentImageIndex = 0;
+    }
+
+    updateGallery();
+}
+
+
+// KEYBOARD GALLERY CONTROLS
+document.addEventListener("keydown",function(event){
+
+    const modal = document.getElementById("galleryModal");
+
+    if(!modal.classList.contains("open")) return;
+
+    if(event.key === "Escape"){
+        closeGallery();
+    }
+
+    if(event.key === "ArrowRight"){
+        changeGalleryImage(1);
+    }
+
+    if(event.key === "ArrowLeft"){
+        changeGalleryImage(-1);
+    }
+});
+
+
+// SELECT SIZE
+function selectSize(element){
+
+    document.querySelectorAll(".size").forEach(button => {
+        button.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    selectedSize = element.textContent.trim();
+}
+
+
+// SELECT COLOR
+function selectColor(element){
+
+    document.querySelectorAll(".color").forEach(button => {
+        button.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    selectedColor = element.textContent.trim();
+}
+
+
+// CHANGE QUANTITY
+function changeQuantity(amount){
+
+    if(!currentProduct) return;
+
+    const stock = Number(currentProduct.stock) || 0;
+
+    if(stock <= 0) return;
+
+    quantity = Math.max(1,quantity + amount);
+    quantity = Math.min(quantity,stock);
+
+    document.getElementById("quantity").textContent = quantity;
+}
+
+
+// GET CART
+function getCart(){
+
+    try{
+
+        const cart = JSON.parse(
+            localStorage.getItem("styleCart") || "[]"
+        );
+
+        return Array.isArray(cart) ? cart : [];
+
+    }catch(error){
+
+        return [];
+    }
+}
+
+
+// UPDATE CART COUNT
+function updateCartCount(){
+
+    const cart = getCart();
+
+    const total = cart.reduce((sum,item) => {
+        return sum + (Number(item.quantity) || 0);
+    },0);
+
+    document.getElementById("cartCount").textContent = total;
+}
+
+
+// GET SELECTED PRODUCT
+function getProduct(){
+
+    return {
+
+        id:currentProduct.id,
+
+        name:currentProduct.name,
+
+        price:Number(currentProduct.price),
+
+        image:productImages[0] || normalizeImage(currentProduct.image),
+
+        images:productImages,
+
+        size:selectedSize,
+
+        color:selectedColor,
+
+        quantity:quantity
+    };
+}
+
+
+// ADD TO CART
+function addToCart(){
+
+    if(!currentProduct){
+        alert("Product not found!");
+        return false;
+    }
+
+    const stock = Number(currentProduct.stock) || 0;
+
+    if(stock <= 0){
+        alert("Sorry, this product is out of stock.");
+        return false;
+    }
+
+    const availableSizes = Array.isArray(currentProduct.sizes)
+        ? currentProduct.sizes : [];
+
+    const availableColors = Array.isArray(currentProduct.colors)
+        ? currentProduct.colors : [];
+
+    if(availableSizes.length > 0 && !selectedSize){
+        alert("Please select a size first.");
+        return false;
+    }
+
+    if(availableColors.length > 0 && !selectedColor){
+        alert("Please select a color first.");
+        return false;
+    }
+
+    const cart = getCart();
+    const product = getProduct();
+
+    const existing = cart.find(item =>
+        String(item.id) === String(product.id) &&
+        item.size === product.size &&
+        item.color === product.color
+    );
+
+    const alreadyInCart = existing
+        ? Number(existing.quantity) || 0
+        : 0;
+
+    if(alreadyInCart + quantity > stock){
+        alert("Available stock is only " + stock);
+        return false;
+    }
+
+    if(existing){
+
+        existing.quantity = alreadyInCart + quantity;
+
+    }else{
+
+        cart.push(product);
+    }
+
+    localStorage.setItem("styleCart",JSON.stringify(cart));
+
+    updateCartCount();
+
+    alert("Product added to your cart!");
+
+    return true;
+}
+
+
+// BUY NOW
+function buyNow(){
+
+    if(addToCart()){
+        window.location.href = "checkout.html";
+    }
+}
+
+
+// LOAD PRODUCT
+async function loadProduct(){
+
+    if(!productId){
+
+        showError("Product ID missing. Please open this page from a product card.");
+
+        return;
+    }
+
+    const products = await getProducts();
+
+    currentProduct = products.find(product =>
+        String(product.id) === String(productId)
+    );
+
+    if(!currentProduct){
+
+        showError(
+            "Product not found. Please check that the product is saved in Supabase or localStorage."
+        );
+
+        return;
+    }
+
+    document.title = safeText(currentProduct.name) + " | STYLE X STORE";
+
+    document.getElementById("productName").textContent =
+        safeText(currentProduct.name);
+
+    document.getElementById("productPrice").textContent =
+        "Rs. " + Number(currentProduct.price || 0).toLocaleString("en-PK");
+
+    document.getElementById("productDescription").textContent =
+        currentProduct.description ||
+        "Premium quality product from STYLE X STORE.";
+
+    document.getElementById("longDescription").textContent =
+        currentProduct.description ||
+        "Thank you for shopping with STYLE X STORE.";
+
+    // LOAD ALL PRODUCT PHOTOS
+    productImages = getProductImages(currentProduct);
+
+    renderImages();
+
+    // LOAD SIZE AND COLOR OPTIONS
+    renderProductOptions();
+
+    // STOCK INFORMATION
+    const stock = Number(currentProduct.stock) || 0;
+
+    document.getElementById("stockLabel").textContent =
+        stock > 0 ? stock + " Available" : "Out of Stock";
+
+    document.getElementById("deliveryInfo").innerHTML =
+        "<strong>🚚 Delivery Information</strong><br>" +
+        "Cash on Delivery Available<br>" +
+        "Available Stock: " + stock + "<br>" +
+        "Delivery charges will be shown at checkout";
+
+    if(stock <= 0){
+
+        document.getElementById("cartButton").disabled = true;
+        document.getElementById("buyButton").disabled = true;
+
+        document.getElementById("cartButton").textContent = "OUT OF STOCK";
+        document.getElementById("cartButton").style.opacity = ".5";
+        document.getElementById("buyButton").style.opacity = ".5";
+    }
+
+    document.getElementById("loadingMessage").style.display = "none";
+    document.getElementById("productContent").style.display = "block";
+
+    updateCartCount();
+}
+
+
+// START
+loadProduct();
+updateCartCount();
+
+</script>
+
+</body>
+</html>

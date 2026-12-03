@@ -1,0 +1,1074 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | STYLE X STORE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --panel:#111111;
+  --panel2:#171717;
+  --gold:#d6ad60;
+  --gold2:#f1d49a;
+  --muted:#999;
+  --line:rgba(214,173,96,.19);
+  --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',Arial,sans-serif;
+  min-height:100vh;
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+.topbar{
+  background:#0d0d0d;
+  border-bottom:1px solid var(--line);
+  padding:17px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(15px);
+}
+
+.logo{
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--gold);
+}
+
+.logo span{color:white}
+
+.header-link{
+  color:#ccc;
+  font-size:13px;
+  transition:.3s;
+}
+
+.header-link:hover{color:var(--gold)}
+
+.page{
+  max-width:1150px;
+  margin:0 auto;
+  padding:45px 22px 70px;
+}
+
+.page-heading{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:5px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.page-heading h1{
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+.page-heading p{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:10px;
+}
+
+.profile-layout{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:22px;
+  align-items:start;
+}
+
+.panel{
+  background:linear-gradient(145deg,#171717,#0e0e0e);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 15px 45px rgba(0,0,0,.3);
+}
+
+.profile-card{
+  padding:30px 23px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.profile-card:before{
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  background:rgba(214,173,96,.08);
+  filter:blur(70px);
+  top:-100px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.avatar{
+  position:relative;
+  width:105px;
+  height:105px;
+  margin:0 auto 19px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:43px;
+  color:#111;
+  background:linear-gradient(135deg,#f6dda8,#b88b3c);
+  border:4px solid #242019;
+  box-shadow:0 0 0 2px var(--gold);
+}
+
+.profile-card h2{
+  font-family:'Playfair Display',serif;
+  color:var(--gold2);
+  font-size:25px;
+  font-weight:600;
+  position:relative;
+}
+
+.member-label{
+  display:inline-block;
+  color:var(--gold);
+  background:rgba(214,173,96,.09);
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:10px;
+}
+
+.profile-info{
+  margin-top:28px;
+  text-align:left;
+}
+
+.info-item{
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.info-item:last-child{border-bottom:0}
+
+.info-item small{
+  display:block;
+  color:#888;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+.info-item strong{
+  font-size:13px;
+  color:#eee;
+  word-break:break-word;
+  font-weight:500;
+}
+
+.action-buttons{
+  display:grid;
+  gap:10px;
+  margin-top:23px;
+}
+
+.btn{
+  padding:13px 16px;
+  border-radius:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  transition:.3s;
+  cursor:pointer;
+  border:1px solid var(--gold);
+}
+
+.btn-gold{
+  background:linear-gradient(135deg,#f0d49b,#c19548);
+  color:#111;
+}
+
+.btn-gold:hover{
+  box-shadow:0 7px 25px rgba(214,173,96,.22);
+  transform:translateY(-2px);
+}
+
+.btn-outline{
+  background:transparent;
+  color:var(--gold);
+}
+
+.btn-outline:hover{
+  background:rgba(214,173,96,.1);
+}
+
+.logout{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border-radius:8px;
+  background:rgba(150,40,40,.12);
+  color:#ff8585;
+  border:1px solid rgba(255,100,100,.22);
+  cursor:pointer;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.logout:hover{background:rgba(150,40,40,.25)}
+
+.right-content{min-width:0}
+
+.welcome-banner{
+  padding:27px;
+  margin-bottom:20px;
+  border-radius:16px;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(214,173,96,.15),transparent 40%),
+    linear-gradient(120deg,#1b1812,#101010);
+  border:1px solid var(--line);
+}
+
+.welcome-banner .eyebrow{margin-bottom:9px}
+
+.welcome-banner h2{
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  color:#f0d49b;
+}
+
+.welcome-banner p{
+  color:#aaa;
+  font-size:13px;
+  margin-top:9px;
+  line-height:1.7;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-bottom:27px;
+}
+
+.stat-card{
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px 14px;
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(214,173,96,.55);
+}
+
+.stat-icon{
+  font-size:20px;
+  margin-bottom:13px;
+}
+
+.stat-card h3{
+  font-size:24px;
+  color:var(--gold2);
+  margin-bottom:6px;
+  word-break:break-word;
+}
+
+.stat-card p{
+  font-size:10px;
+  color:#999;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:17px;
+  flex-wrap:wrap;
+}
+
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  color:#f0d49b;
+}
+
+.section-heading a{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+}
+
+.order-card{
+  background:linear-gradient(145deg,#171717,#101010);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:21px;
+  margin-bottom:15px;
+  transition:.3s;
+}
+
+.order-card:hover{
+  border-color:rgba(214,173,96,.45);
+}
+
+.order-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.order-id{
+  color:var(--gold2);
+  font-size:13px;
+  font-weight:700;
+  word-break:break-word;
+}
+
+.order-date{
+  color:#888;
+  font-size:11px;
+  margin-top:7px;
+}
+
+.status{
+  display:inline-block;
+  border-radius:30px;
+  padding:7px 12px;
+  background:rgba(214,173,96,.1);
+  border:1px solid var(--line);
+  color:var(--gold2);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+.order-details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:16px;
+}
+
+.detail-box{
+  padding:12px;
+  background:#0a0a0a;
+  border:1px solid #262626;
+  border-radius:8px;
+  min-width:0;
+}
+
+.detail-box small{
+  display:block;
+  color:#888;
+  font-size:10px;
+  letter-spacing:.7px;
+  margin-bottom:7px;
+}
+
+.detail-box strong{
+  color:#eee;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.6;
+  word-break:break-word;
+}
+
+.products-area{
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:17px;
+  padding-top:15px;
+}
+
+.products-area h4{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+.product-line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  color:#ccc;
+  font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.product-line strong{color:#eee}
+
+.order-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+
+.order-total{
+  color:var(--gold2);
+  font-size:19px;
+  font-weight:700;
+}
+
+.order-actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.small-btn{
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  border-radius:6px;
+  padding:9px 12px;
+  font-size:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.small-btn:hover{background:rgba(214,173,96,.1)}
+
+.small-btn.danger{
+  border-color:#873d3d;
+  color:#ff9292;
+}
+
+.empty-orders{
+  background:#141414;
+  border:1px dashed rgba(214,173,96,.3);
+  border-radius:13px;
+  padding:40px 20px;
+  text-align:center;
+}
+
+.empty-orders .empty-icon{font-size:35px;margin-bottom:13px}
+.empty-orders h3{color:var(--gold2);font-family:'Playfair Display',serif}
+.empty-orders p{color:#999;font-size:13px;margin:10px 0 20px}
+
+.loading{
+  text-align:center;
+  padding:35px;
+  color:var(--gold);
+}
+
+#notLoggedIn{
+  display:none;
+  max-width:500px;
+  margin:80px auto;
+  padding:45px 25px;
+  background:#151515;
+  border:1px solid var(--line);
+  border-radius:16px;
+  text-align:center;
+}
+
+#notLoggedIn h2{
+  font-family:'Playfair Display',serif;
+  color:var(--gold2);
+}
+
+#notLoggedIn p{color:#999;margin:14px 0 22px}
+
+.footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#666;
+  font-size:11px;
+  border-top:1px solid #222;
+}
+
+@media(max-width:850px){
+  .profile-layout{grid-template-columns:1fr}
+  .profile-card{max-width:100%}
+  .profile-info{max-width:500px;margin-left:auto;margin-right:auto}
+}
+
+@media(max-width:600px){
+  .topbar{padding:16px 5%}
+  .logo{font-size:18px}
+  .page{padding:30px 13px 45px}
+  .page-heading h1{font-size:32px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-card:last-child{grid-column:span 2}
+  .stat-card{padding:17px 12px}
+  .stat-card h3{font-size:21px}
+  .welcome-banner{padding:22px}
+  .welcome-banner h2{font-size:23px}
+  .order-card{padding:16px}
+  .order-details{grid-template-columns:1fr}
+  .section-heading h2{font-size:21px}
+}
+
+@media(max-width:380px){
+  .stats{grid-template-columns:1fr}
+  .stat-card:last-child{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="logo">STYLE <span>X</span> STORE</a>
+  <a href="index.html" class="header-link">← BACK TO SHOP</a>
+</header>
+
+<main class="page">
+
+  <div class="page-heading">
+    <div class="eyebrow">YOUR PERSONAL SPACE</div>
+    <h1>MY PROFILE</h1>
+    <p>Manage your account and explore your shopping history.</p>
+  </div>
+
+  <div id="profileContent" style="display:none">
+
+    <div class="profile-layout">
+
+      <aside class="panel profile-card">
+
+        <div class="avatar" id="avatar">U</div>
+
+        <h2 id="displayName">Customer</h2>
+        <div class="member-label">STYLE X MEMBER</div>
+
+        <div class="profile-info">
+
+          <div class="info-item">
+            <small>Full Name</small>
+            <strong id="name">-</strong>
+          </div>
+
+          <div class="info-item">
+            <small>Email Address</small>
+            <strong id="email">-</strong>
+          </div>
+
+        </div>
+
+        <div class="action-buttons">
+          <a href="my-orders.html" class="btn btn-gold">MY ORDERS</a>
+          <a href="wishlist.html" class="btn btn-outline">MY WISHLIST</a>
+        </div>
+
+        <button class="logout" onclick="logout()">LOGOUT</button>
+
+      </aside>
+
+      <section class="right-content">
+
+        <div class="welcome-banner">
+          <div class="eyebrow">WELCOME BACK</div>
+          <h2 id="welcomeName">Dear Customer</h2>
+          <p>Your style journey continues here. Check your orders, track your purchases and enjoy shopping with STYLE X STORE.</p>
+        </div>
+
+        <div class="stats">
+
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <h3 id="totalOrders">0</h3>
+            <p>TOTAL ORDERS</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <h3 id="totalSpent">Rs. 0</h3>
+            <p>TOTAL PURCHASES</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">✓</div>
+            <h3 id="deliveredOrders">0</h3>
+            <p>DELIVERED ORDERS</p>
+          </div>
+
+        </div>
+
+        <div class="section-heading">
+          <h2>Order History</h2>
+          <a href="my-orders.html">VIEW ALL ORDERS →</a>
+        </div>
+
+        <div id="ordersList">
+          <div class="loading">Loading your orders...</div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+  <div id="notLoggedIn">
+    <h2>You are not logged in!</h2>
+    <p>Please login to view your profile and shopping history.</p>
+    <a href="login.html" class="btn btn-gold">LOGIN NOW</a>
+  </div>
+
+</main>
+
+<footer class="footer">
+  © 2026 STYLE X STORE — FASHION WITH STYLE
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/checkout.js"></script>
+
+<script>
+
+function readJSON(key,fallback){
+  try{
+    const value=JSON.parse(localStorage.getItem(key)||"null");
+    return value===null?fallback:value;
+  }catch(error){
+    return fallback;
+  }
+}
+
+function getLoggedInCustomer(){
+
+  let loggedIn=null;
+
+  if(typeof getStoreData==="function" &&
+     typeof STORAGE_KEYS!=="undefined"){
+    loggedIn=getStoreData(STORAGE_KEYS.loggedIn,null);
+  }
+
+  if(!loggedIn) loggedIn=readJSON("styleLoggedIn",null);
+
+  if(typeof loggedIn==="string") return {email:loggedIn};
+
+  if(loggedIn && typeof loggedIn==="object") return loggedIn;
+
+  return null;
+}
+
+const user=getLoggedInCustomer();
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function formatPrice(amount){
+  return "Rs. "+Number(amount||0).toLocaleString("en-PK");
+}
+
+function formatDate(value){
+
+  if(!value) return "Date not available";
+
+  const date=new Date(value);
+
+  if(isNaN(date.getTime())) return String(value);
+
+  return date.toLocaleString("en-PK",{
+    day:"2-digit",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+function normalizeOrder(order){
+  if(typeof normalizeCheckoutOrder==="function"){
+    return normalizeCheckoutOrder(order);
+  }
+  return order;
+}
+
+function getOrderId(order,index){
+  return String(
+    order.id ||
+    order.orderId ||
+    order.orderNumber ||
+    order._id ||
+    ("ORDER-"+(index+1))
+  );
+}
+
+function getOrderEmail(order){
+  return String(
+    order.customerEmail ||
+    order.email ||
+    (order.customer && order.customer.email) ||
+    ""
+  ).trim().toLowerCase();
+}
+
+function getProducts(order){
+  return Array.isArray(order.items)?order.items:[];
+}
+
+function getProductName(item){
+  return item.name || item.productName || item.title || "Product";
+}
+
+function getProductQuantity(item){
+  return Number(item.quantity||item.qty||1);
+}
+
+function getProductPrice(item){
+  return Number(item.price||item.productPrice||0);
+}
+
+function getOrderTotal(order){
+
+  if(order.total!==undefined && order.total!==null){
+    return Number(order.total);
+  }
+
+  if(order.grandTotal!==undefined) return Number(order.grandTotal);
+
+  if(order.totalAmount!==undefined) return Number(order.totalAmount);
+
+  return getProducts(order).reduce((sum,item)=>{
+    return sum+getProductPrice(item)*getProductQuantity(item);
+  },0);
+}
+
+function getStatus(order){
+  return order.orderStatus || order.status || "Pending";
+}
+
+function getAddress(order){
+
+  const customer=order.customer||{};
+
+  const address=
+    order.deliveryAddress ||
+    order.address ||
+    customer.address ||
+    "";
+
+  const city=order.city||customer.city||"";
+  const phone=order.customerPhone||customer.phone||"";
+
+  if(typeof address==="string"){
+    return [address,city,phone].filter(Boolean).join(", ") ||
+      "Address not available";
+  }
+
+  if(typeof address==="object" && address!==null){
+    return [
+      address.fullName,
+      address.name,
+      address.address,
+      address.street,
+      address.city,
+      address.country
+    ].filter(Boolean).join(", ") || "Address not available";
+  }
+
+  return "Address not available";
+}
+
+function getHiddenOrders(){
+
+  const key="styleHiddenOrders_"+user.email.toLowerCase();
+
+  const hidden=readJSON(key,[]);
+
+  return Array.isArray(hidden)?hidden:[];
+}
+
+function saveHiddenOrders(ids){
+
+  const key="styleHiddenOrders_"+user.email.toLowerCase();
+
+  localStorage.setItem(key,JSON.stringify(ids));
+}
+
+function hideOrder(orderId){
+
+  if(!confirm("Hide this order from your profile? The original order will not be deleted.")){
+    return;
+  }
+
+  const hidden=getHiddenOrders();
+
+  if(!hidden.includes(orderId)){
+    hidden.push(orderId);
+    saveHiddenOrders(hidden);
+  }
+
+  renderOrders();
+}
+
+function updateStats(orders){
+
+  document.getElementById("totalOrders").textContent=orders.length;
+
+  const total=orders.reduce((sum,order)=>{
+    return sum+getOrderTotal(order);
+  },0);
+
+  document.getElementById("totalSpent").textContent=formatPrice(total);
+
+  const delivered=orders.filter(order=>{
+    return getStatus(order).toLowerCase()==="delivered";
+  }).length;
+
+  document.getElementById("deliveredOrders").textContent=delivered;
+}
+
+function renderOrders(){
+
+  const container=document.getElementById("ordersList");
+  container.innerHTML="";
+
+  const hidden=getHiddenOrders();
+
+  const visible=(window.customerOrders||[])
+    .map((original,index)=>{
+      const order=normalizeOrder(original)||original;
+      return {order,id:getOrderId(order,index)};
+    })
+    .filter(item=>!hidden.includes(item.id))
+    .sort((a,b)=>{
+      return new Date(b.order.createdAt||b.order.date||0)-
+             new Date(a.order.createdAt||a.order.date||0);
+    });
+
+  updateStats(visible.map(item=>item.order));
+
+  if(!visible.length){
+
+    container.innerHTML=`
+      <div class="empty-orders">
+        <div class="empty-icon">🛍️</div>
+        <h3>Your Shopping Journey Starts Here</h3>
+        <p>You haven't placed any orders yet. Explore our latest collection.</p>
+        <a href="index.html" class="btn btn-gold">START SHOPPING</a>
+      </div>
+    `;
+    return;
+  }
+
+  visible.forEach(({order,id})=>{
+
+    const products=getProducts(order);
+
+    const productHTML=products.map(item=>`
+      <div class="product-line">
+        <span>${escapeHTML(getProductName(item))} × ${getProductQuantity(item)}</span>
+        <strong>${formatPrice(getProductPrice(item)*getProductQuantity(item))}</strong>
+      </div>
+    `).join("");
+
+    const fields=[
+      ["DELIVERY ADDRESS",getAddress(order)],
+      ["PAYMENT METHOD",order.paymentMethod||"Not available"],
+      ["PAYMENT STATUS",order.paymentStatus||"Not available"],
+      ["ORDER TOTAL",formatPrice(getOrderTotal(order))]
+    ];
+
+    const card=document.createElement("article");
+    card.className="order-card";
+
+    card.innerHTML=`
+      <div class="order-top">
+
+        <div>
+          <div class="order-id">ORDER #${escapeHTML(id)}</div>
+          <div class="order-date">
+            ${escapeHTML(formatDate(order.createdAt||order.date||order.orderDate))}
+          </div>
+        </div>
+
+        <span class="status">${escapeHTML(getStatus(order))}</span>
+
+      </div>
+
+      <div class="order-details">
+        ${fields.map(([label,value])=>`
+          <div class="detail-box">
+            <small>${escapeHTML(label)}</small>
+            <strong>${escapeHTML(value)}</strong>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="products-area">
+        <h4>YOUR PURCHASE</h4>
+        ${productHTML||'<p style="color:#999;font-size:12px">Product details unavailable.</p>'}
+      </div>
+
+      <div class="order-bottom">
+
+        <div class="order-total">
+          ${formatPrice(getOrderTotal(order))}
+        </div>
+
+        <div class="order-actions">
+          <a class="small-btn" href="order-details.html?id=${encodeURIComponent(id)}">
+            VIEW DETAILS
+          </a>
+          <button class="small-btn danger" type="button">
+            HIDE ORDER
+          </button>
+        </div>
+
+      </div>
+    `;
+
+    card.querySelector(".danger").addEventListener("click",()=>{
+      hideOrder(id);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+async function loadCustomerOrders(){
+
+  const email=String(user.email).trim().toLowerCase();
+
+  try{
+
+    let orders=[];
+
+    if(typeof getCustomerOrdersOnline==="function"){
+      const online=await getCustomerOrdersOnline(email);
+      if(Array.isArray(online)) orders=online;
+    }
+
+    if(!orders.length){
+
+      const local=readJSON("styleOrders",[]);
+
+      if(Array.isArray(local)){
+        orders=local.filter(order=>{
+          const normalized=normalizeOrder(order)||order;
+          return getOrderEmail(normalized)===email;
+        });
+      }
+    }
+
+    window.customerOrders=orders.filter(order=>{
+      const normalized=normalizeOrder(order)||order;
+      return getOrderEmail(normalized)===email;
+    });
+
+    renderOrders();
+
+  }catch(error){
+
+    console.error("Profile Error:",error);
+
+    window.customerOrders=[];
+
+    const local=readJSON("styleOrders",[]);
+
+    if(Array.isArray(local)){
+      window.customerOrders=local.filter(order=>{
+        const normalized=normalizeOrder(order)||order;
+        return getOrderEmail(normalized)===email;
+      });
+    }
+
+    renderOrders();
+  }
+}
+
+if(user && user.email){
+
+  document.getElementById("profileContent").style.display="block";
+
+  const customerName=
+    user.name ||
+    user.fullName ||
+    user.customerName ||
+    "Customer";
+
+  document.getElementById("displayName").textContent=customerName;
+  document.getElementById("welcomeName").textContent="Welcome, "+customerName;
+  document.getElementById("name").textContent=customerName;
+  document.getElementById("email").textContent=user.email;
+  document.getElementById("avatar").textContent=
+    customerName.charAt(0).toUpperCase();
+
+  loadCustomerOrders();
+
+}else{
+
+  document.getElementById("notLoggedIn").style.display="block";
+}
+
+function logout(){
+
+  if(!confirm("Are you sure you want to logout?")) return;
+
+  localStorage.removeItem("styleLoggedIn");
+
+  if(typeof STORAGE_KEYS!=="undefined" &&
+     STORAGE_KEYS.loggedIn &&
+     STORAGE_KEYS.loggedIn!=="styleLoggedIn"){
+    localStorage.removeItem(STORAGE_KEYS.loggedIn);
+  }
+
+  window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>

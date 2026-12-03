@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motu Patlu Road Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07121d;color:white;font-family:Arial,sans-serif}
+.game{min-height:100vh;padding:10px;display:flex;flex-direction:column;align-items:center}
+h1{margin:5px 0 12px;color:#ffcf4a;text-align:center;text-shadow:0 3px 10px #000}
+.stats{width:min(950px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.stat{background:linear-gradient(145deg,#29465c,#101e2c);border:1px solid #66869d;border-radius:11px;padding:9px 3px;text-align:center;box-shadow:0 4px 10px #0007}
+.stat small{display:block;color:#c7dfec;font-size:10px;margin-bottom:4px}
+.stat b{font-size:17px;color:#ffdf75}
+.meter{width:min(950px,100%);height:11px;background:#263746;border-radius:20px;overflow:hidden;margin-bottom:9px}
+#powerBar{height:100%;width:100%;background:linear-gradient(90deg,#f33,#ffe34b,#35e878)}
+.stage{width:min(950px,100%);position:relative;border:3px solid #8aa5b7;border-radius:15px;overflow:hidden;box-shadow:0 12px 35px #000b}
+canvas{width:100%;height:auto;display:block}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#07121ddd;z-index:5;padding:15px;text-align:center}
+.panel{background:linear-gradient(145deg,#24445a,#102130);border:2px solid #e8c45c;border-radius:19px;padding:22px;max-width:430px;width:100%;box-shadow:0 10px 35px #000}
+.panel h2{color:#ffda68}
+button{border:0;border-radius:11px;padding:11px 16px;font-weight:bold;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#ffdf65,#f39b22);color:#241500}
+.controls{width:min(950px,100%);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0}
+.control-group{display:flex;gap:8px}
+.control-btn{width:58px;height:52px;font-size:23px;background:linear-gradient(145deg,#315a76,#142d42);color:white;border:1px solid #8db4ce}
+.action-buttons{display:flex;gap:7px}
+#pauseBtn{background:#ffca4a}
+#homeBtn{background:#40c77c;color:#061b10}
+@media(max-width:520px){
+ .game{padding:5px}
+ h1{font-size:20px}
+ .stats{gap:3px}
+ .stat{padding:7px 2px}
+ .stat small{font-size:8px}
+ .stat b{font-size:14px}
+ .controls{flex-wrap:wrap}
+ .control-btn{width:50px;height:48px}
+ button{font-size:13px;padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="game">
+<h1>🚴 MOTU PATLU ROAD ADVENTURE</h1>
+
+<div class="stats">
+ <div class="stat"><small>POWER</small><b id="power">100%</b></div>
+ <div class="stat"><small>SCORE</small><b id="score">0</b></div>
+ <div class="stat"><small>🥟 SAMOSAS</small><b id="samosas">0</b></div>
+ <div class="stat"><small>⏱️ TIME</small><b id="time">00:00</b></div>
+ <div class="stat"><small>SPEED</small><b id="speed">1.0x</b></div>
+</div>
+
+<div class="meter"><div id="powerBar"></div></div>
+
+<div class="stage">
+<canvas id="gameCanvas" width="900" height="600"></canvas>
+
+<div class="overlay" id="startScreen">
+ <div class="panel">
+  <h2>🚴 MOTU PATLU ADVENTURE</h2>
+  <p>🥟 سموسے جمع کرو!</p>
+  <p>🚗 کاروں اور 💣 بموں سے بچو!</p>
+  <p>⬅️ ➡️ بٹن سے تین لین میں سائیکل چلاؤ۔</p>
+  <button id="startBtn">START GAME</button>
+ </div>
+</div>
+
+<div class="overlay" id="gameOver" style="display:none">
+ <div class="panel">
+  <h2>GAME OVER!</h2>
+  <p id="finalScore"></p>
+  <p id="finalTime"></p>
+  <p id="finalSamosas"></p>
+  <button id="restartBtn">PLAY AGAIN</button>
+  <button onclick="location.href='index.html'">🏠 HOME</button>
+ </div>
+</div>
+
+<div class="overlay" id="pauseScreen" style="display:none">
+ <div class="panel">
+  <h2>GAME PAUSED</h2>
+  <button id="resumeBtn">RESUME</button>
+ </div>
+</div>
+</div>
+
+<div class="controls">
+ <div class="control-group">
+  <button class="control-btn" id="leftBtn">⬅️</button>
+  <button class="control-btn" id="rightBtn">➡️</button>
+ </div>
+ <div class="action-buttons">
+  <button id="pauseBtn">Ⅱ PAUSE</button>
+  <button id="homeBtn" onclick="location.href='index.html'">🏠 HOME</button>
+ </div>
+</div>
+</div>
+
+<script>
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+const W=900,H=600;
+const $=id=>document.getElementById(id);
+
+let running=false,paused=false;
+let lane=1,targetX=450;
+let power=100,score=0,samosas=0,speed=1;
+let roadScroll=0,spawnTimer=0,elapsed=0,lastTime=0;
+let objects=[],particles=[];
+
+const lanePositions=[300,450,600];
+
+function reset(){
+ lane=1;targetX=450;
+ power=100;score=0;samosas=0;speed=1;
+ roadScroll=0;spawnTimer=0;elapsed=0;
+ objects=[];particles=[];
+ updateStats();
+}
+
+function updateStats(){
+ $("power").textContent=Math.max(0,Math.round(power))+"%";
+ $("score").textContent=score;
+ $("samosas").textContent=samosas;
+ $("speed").textContent=speed.toFixed(1)+"x";
+ let seconds=Math.floor(elapsed);
+ $("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ $("powerBar").style.width=Math.max(0,power)+"%";
+}
+
+function rounded(x,y,w,h,r,color){
+ ctx.fillStyle=color;
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+
+function drawTree(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.fillStyle="#68452a";ctx.fillRect(-7,0,14,48);
+ ctx.fillStyle="#116c36";
+ ctx.beginPath();ctx.arc(0,-15,31,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#269b4e";
+ ctx.beginPath();ctx.arc(-17,-28,20,0,Math.PI*2);
+ ctx.arc(17,-29,20,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+}
+
+function drawBackground(dt){
+ let sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,"#54bde9");sky.addColorStop(1,"#d6f1e8");
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+
+ for(let i=0;i<5;i++){
+  let x=(i*230+80)%W,y=45+(i%3)*45;
+  ctx.fillStyle="#ffffffbd";
+  ctx.beginPath();ctx.arc(x,y,25,0,7);
+  ctx.arc(x+25,y-9,31,0,7);
+  ctx.arc(x+53,y,23,0,7);ctx.fill();
+ }
+
+ ctx.fillStyle="#31934d";ctx.fillRect(0,180,W,420);
+ ctx.fillStyle="#267c43";
+ ctx.beginPath();ctx.moveTo(0,260);
+ for(let x=0;x<=W;x+=90)ctx.lineTo(x,220+Math.sin(x*.018)*38);
+ ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+
+ ctx.fillStyle="#777d82";
+ ctx.beginPath();ctx.moveTo(220,150);ctx.lineTo(680,150);
+ ctx.lineTo(850,600);ctx.lineTo(50,600);ctx.closePath();ctx.fill();
+
+ let road=ctx.createLinearGradient(0,150,0,H);
+ road.addColorStop(0,"#555b61");road.addColorStop(1,"#24282d");
+ ctx.fillStyle=road;
+ ctx.beginPath();ctx.moveTo(230,150);ctx.lineTo(670,150);
+ ctx.lineTo(830,600);ctx.lineTo(70,600);ctx.closePath();ctx.fill();
+
+ ctx.strokeStyle="#fff4d6";ctx.lineWidth=8;
+ ctx.beginPath();ctx.moveTo(230,150);ctx.lineTo(70,600);
+ ctx.moveTo(670,150);ctx.lineTo(830,600);ctx.stroke();
+
+ roadScroll=(roadScroll+dt*speed*80)%90;
+ ctx.strokeStyle="#f7f3d5";ctx.lineWidth=6;
+ ctx.setLineDash([35,28]);ctx.lineDashOffset=-roadScroll;
+ ctx.beginPath();
+ ctx.moveTo(377,150);ctx.lineTo(310,600);
+ ctx.moveTo(523,150);ctx.lineTo(590,600);
+ ctx.stroke();ctx.setLineDash([]);
+
+ for(let i=0;i<7;i++){
+  let y=((i*105+roadScroll*2)%700)-80;
+  let s=.35+y/600;
+  drawTree(150-y*.18,y,s);
+  drawTree(750+y*.18,y,s);
+ }
+}
+
+function laneX(l,y){
+ let t=(y-150)/450;
+ return [304,450,596][l]+([260,450,640][l]-[304,450,596][l])*t;
+}
+
+function drawSamosa(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.shadowColor="#0008";ctx.shadowBlur=10;ctx.shadowOffsetY=5;
+ let g=ctx.createLinearGradient(-22,-20,20,20);
+ g.addColorStop(0,"#fff0a0");g.addColorStop(.5,"#eaa02e");g.addColorStop(1,"#a94d0a");
+ ctx.fillStyle=g;ctx.beginPath();
+ ctx.moveTo(0,-23);ctx.lineTo(25,17);ctx.lineTo(-23,17);
+ ctx.closePath();ctx.fill();
+ ctx.strokeStyle="#ffdf8a";ctx.lineWidth=3;ctx.stroke();
+ ctx.restore();
+}
+
+function drawBomb(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.shadowColor="#0009";ctx.shadowBlur=10;
+ let g=ctx.createRadialGradient(-8,-10,2,0,0,26);
+ g.addColorStop(0,"#777");g.addColorStop(1,"#111");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,23,0,7);ctx.fill();
+ ctx.strokeStyle="#d9d9d9";ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(9,-18);ctx.lineTo(20,-31);ctx.stroke();
+ ctx.strokeStyle="#ffb72b";ctx.lineWidth=4;
+ ctx.beginPath();ctx.arc(22,-33,5,0,7);ctx.stroke();
+ ctx.fillStyle="#fff";ctx.font="bold 17px Arial";
+ ctx.textAlign="center";ctx.fillText("!",0,7);
+ ctx.restore();
+}
+
+function drawCoconut(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ let g=ctx.createRadialGradient(-8,-10,2,0,0,25);
+ g.addColorStop(0,"#b78b50");g.addColorStop(1,"#442719");
+ ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,23,25,0,0,7);ctx.fill();
+ ctx.restore();
+}
+
+function drawBall(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.fillStyle="#f5f5f5";ctx.beginPath();ctx.arc(0,0,20,0,7);ctx.fill();
+ ctx.fillStyle="#222";ctx.beginPath();
+ ctx.arc(0,-2,7,0,7);ctx.arc(-11,9,5,0,7);ctx.arc(11,9,5,0,7);ctx.fill();
+ ctx.restore();
+}
+
+function drawCar(x,y,s,color){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.shadowColor="#0009";ctx.shadowBlur=12;ctx.shadowOffsetY=7;
+ rounded(x-34,y-48,68,100,15,color);
+ rounded(x-25,y-32,50,32,9,"#a8e0f2");
+ rounded(x-25,y+8,50,23,7,"#263c4b");
+ ctx.shadowBlur=0;
+ rounded(x-39,y-32,9,23,3,"#111");
+ rounded(x+30,y-32,9,23,3,"#111");
+ rounded(x-39,y+25,9,23,3,"#111");
+ rounded(x+30,y+25,9,23,3,"#111");
+ ctx.fillStyle="#fff1a0";
+ ctx.fillRect(-27,-45,12,7);ctx.fillRect(15,-45,12,7);
+ ctx.fillStyle="#e22";ctx.fillRect(-27,43,12,6);ctx.fillRect(15,43,12,6);
+ ctx.restore();
+}
+
+function drawEnemy(x,y,s,type){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.fillStyle=type==="john"?"#6b1eaa":type==="one"?"#e53d31":type==="two"?"#2479d2":"#d98d42";
+ ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill();
+ ctx.fillStyle="white";ctx.font="bold 23px Arial";ctx.textAlign="center";
+ ctx.fillText(type==="john"?"😈":type==="one"?"1":type==="two"?"2":"👵",0,8);
+ ctx.restore();
+}
+
+function drawObjects(){
+ for(const ob of objects){
+  let s=.55+ob.y/1000;
+  if(ob.type==="samosa")drawSamosa(ob.x,ob.y,s);
+  if(ob.type==="bomb")drawBomb(ob.x,ob.y,s);
+  if(ob.type==="coconut")drawCoconut(ob.x,ob.y,s);
+  if(ob.type==="ball")drawBall(ob.x,ob.y,s);
+  if(ob.type==="car")drawCar(ob.x,ob.y,s,ob.color);
+  if(["john","one","two","grandma"].includes(ob.type))drawEnemy(ob.x,ob.y,s,ob.type);
+ }
+}
+
+function drawWheel(x,y,r){
+ let g=ctx.createRadialGradient(x-r*.3,y-r*.3,2,x,y,r);
+ g.addColorStop(0,"#777");g.addColorStop(.35,"#222");g.addColorStop(1,"#080808");
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+ ctx.strokeStyle="#b8c8d1";ctx.lineWidth=3;
+ ctx.beginPath();ctx.arc(x,y,r*.78,0,7);ctx.stroke();
+ ctx.strokeStyle="#929da3";ctx.lineWidth=1;
+ for(let i=0;i<8;i++){
+  let a=i*Math.PI/4;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*r*.76,y+Math.sin(a)*r*.76);ctx.stroke();
+ }
+}
+
+function drawPerson(x,y,kind){
+ ctx.save();
+ ctx.fillStyle="#0005";ctx.beginPath();ctx.ellipse(x+5,y+17,29,37,0,0,7);ctx.fill();
+ let body=ctx.createLinearGradient(x-24,y,x+24,y+50);
+ if(kind==="motu"){body.addColorStop(0,"#ffb32c");body.addColorStop(1,"#c94b0c")}
+ else{body.addColorStop(0,"#ffe35a");body.addColorStop(1,"#d49b16")}
+ ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(x,y+13,27,34,0,0,7);ctx.fill();
+ let skin=ctx.createRadialGradient(x-8,y-17,2,x,y-8,29);
+ skin.addColorStop(0,"#ffe0aa");skin.addColorStop(1,"#d58b50");
+ ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(x,y-14,25,27,0,0,7);ctx.fill();
+ ctx.fillStyle="#d99057";ctx.beginPath();ctx.arc(x-25,y-12,7,0,7);ctx.arc(x+25,y-12,7,0,7);ctx.fill();
+ ctx.fillStyle="#25160e";ctx.beginPath();ctx.arc(x,y-24,25,Math.PI,7);ctx.fill();
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(x-9,y-13,6,8,0,0,7);ctx.ellipse(x+9,y-13,6,8,0,0,7);ctx.fill();
+ ctx.fillStyle="#17120e";ctx.beginPath();ctx.arc(x-9,y-13,3,0,7);ctx.arc(x+9,y-13,3,0,7);ctx.fill();
+ ctx.fillStyle="#ad633d";ctx.beginPath();ctx.arc(x,y-3,4,0,7);ctx.fill();
+ if(kind==="motu"){
+  ctx.fillStyle="#24140c";ctx.beginPath();ctx.ellipse(x,y+5,13,5,0,0,7);ctx.fill();
+ }else{
+  ctx.strokeStyle="#7b3022";ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y+3,8,.15,Math.PI-.15);ctx.stroke();
+ }
+ ctx.fillStyle="#d99558";ctx.beginPath();ctx.arc(x-31,y+25,8,0,7);ctx.arc(x+31,y+25,8,0,7);ctx.fill();
+ ctx.restore();
+}
+
+function drawBicycle(){
+ let x=targetX,y=465;
+ ctx.fillStyle="#0006";ctx.beginPath();ctx.ellipse(x,y+55,78,18,0,0,7);ctx.fill();
+ drawWheel(x,y+40,31);drawWheel(x,y-65,31);
+ ctx.strokeStyle="#e9e9e9";ctx.lineWidth=8;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(x,y-65);ctx.lineTo(x-36,y+15);ctx.lineTo(x+35,y+15);ctx.lineTo(x,y-65);ctx.moveTo(x-36,y+15);ctx.lineTo(x,y-5);ctx.stroke();
+ ctx.strokeStyle="#df3333";ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(x,y-65);ctx.lineTo(x-36,y+15);ctx.lineTo(x+35,y+15);ctx.stroke();
+ ctx.strokeStyle="#16191c";ctx.lineWidth=9;
+ ctx.beginPath();ctx.moveTo(x-25,y-68);ctx.lineTo(x+25,y-68);ctx.stroke();
+ drawPerson(x,y-107,"motu");
+ drawPerson(x,y+8,"patlu");
+ rounded(x-19,y-79,38,10,5,"#171717");
+ rounded(x-19,y+35,38,10,5,"#171717");
+}
+
+function spawnObject(){
+ const types=[
+  "samosa","samosa","samosa","samosa",
+  "bomb","bomb","car","car","coconut","ball",
+  "john","one","two","grandma"
+ ];
+ const type=types[Math.floor(Math.random()*types.length)];
+ const l=Math.floor(Math.random()*3);
+ const colors=["#e23d36","#2779d2","#e8ad26","#32a66c"];
+ objects.push({
+  type,lane:l,x:laneX(l,150),y:135,
+  speed:165+Math.random()*85,
+  color:colors[Math.floor(Math.random()*colors.length)]
+ });
+}
+
+function particlesAt(x,y,color){
+ for(let i=0;i<12;i++)particles.push({
+  x,y,vx:(Math.random()-.5)*180,vy:(Math.random()-.5)*180,life:.6,color
+ });
+}
+
+function collect(){
+ for(let i=objects.length-1;i>=0;i--){
+  let ob=objects[i];
+  let px=laneX(lane,465),ox=laneX(ob.lane,ob.y);
+  if(Math.abs(ob.y-465)<48&&Math.abs(ox-px)<48){
+   if(ob.type==="samosa"){
+    power=Math.min(100,power+12);score+=20;samosas++;
+    speed=Math.min(3.5,speed+.08);
+    particlesAt(ox,ob.y,"#ffdc45");
+   }else if(ob.type==="ball"){
+    power=Math.min(100,power+15);score+=15;
+    particlesAt(ox,ob.y,"#fff");
+   }else{
+    power-=ob.type==="bomb"?25:ob.type==="car"?30:ob.type==="coconut"?18:22;
+    speed=Math.max(1,speed-.06);
+    particlesAt(ox,ob.y,"#ff5555");
+   }
+   objects.splice(i,1);updateStats();
+   if(power<=0)endGame();
+  }else if(ob.y>650)objects.splice(i,1);
+ }
+}
+
+function update(dt){
+ if(!running||paused)return;
+ elapsed+=dt;
+ score+=Math.floor(dt*5);
+ targetX+=(lanePositions[lane]-targetX)*Math.min(1,dt*12);
+ spawnTimer+=dt;
+ let interval=Math.max(.30,.72-(speed*.08));
+ if(spawnTimer>interval){
+  spawnTimer=0;spawnObject();
+ }
+ for(const ob of objects){
+  ob.y+=ob.speed*dt*(.8+speed*.2);
+  ob.x=laneX(ob.lane,ob.y);
+ }
+ collect();
+ for(let i=particles.length-1;i>=0;i--){
+  let p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
+  if(p.life<=0)particles.splice(i,1);
+ }
+ updateStats();
+}
+
+function drawParticles(){
+ for(const p of particles){
+  ctx.globalAlpha=Math.max(0,p.life/.6);
+  ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
+
+function draw(){
+ drawBackground(0);
+ drawObjects();
+ drawBicycle();
+ drawParticles();
+}
+
+function loop(t){
+ let dt=Math.min((t-lastTime)/1000||0,.04);
+ lastTime=t;update(dt);draw();
+ requestAnimationFrame(loop);
+}
+
+function left(){if(running&&!paused&&lane>0)lane--}
+function right(){if(running&&!paused&&lane<2)lane++}
+
+function startGame(){
+ reset();running=true;paused=false;
+ $("startScreen").style.display="none";
+ $("gameOver").style.display="none";
+ $("pauseScreen").style.display="none";
+ lastTime=performance.now();
+}
+
+function endGame(){
+ running=false;
+ $("finalScore").textContent="🏆 Score: "+score;
+ $("finalTime").textContent="⏱️ Time: "+$("time").textContent;
+ $("finalSamosas").textContent="🥟 Samosas: "+samosas;
+ $("gameOver").style.display="flex";
+}
+
+function pause(){
+ if(!running)return;
+ paused=!paused;
+ $("pauseScreen").style.display=paused?"flex":"none";
+}
+
+$("startBtn").onclick=startGame;
+$("restartBtn").onclick=startGame;
+$("leftBtn").onclick=left;
+$("rightBtn").onclick=right;
+$("pauseBtn").onclick=pause;
+$("resumeBtn").onclick=pause;
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")left();
+ if(e.key==="ArrowRight"||e.key==="d")right();
+ if(e.key==="Escape")pause();
+});
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

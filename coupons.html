@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupons | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050b08;color:white;font-family:Arial,sans-serif}
+header{
+  background:#08120c;border-bottom:1px solid #234332;
+  padding:18px 5%;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px
+}
+.logo{color:#52ff91;font-size:22px;font-weight:bold}
+header a{color:#52ff91;text-decoration:none}
+.container{width:92%;max-width:1150px;margin:30px auto}
+h1{color:#52ff91;margin-bottom:22px}
+.message{color:#a9b8ad;font-size:13px;margin-bottom:15px}
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:15px;margin-bottom:25px
+}
+.stat,.panel,.coupon-card{
+  background:#0c1911;border:1px solid #263b2d;
+  border-radius:10px
+}
+.stat{padding:20px}
+.stat h3{color:#a9b8ad;font-size:14px;margin-bottom:12px}
+.stat p{color:#52ff91;font-size:25px;font-weight:bold}
+.panel{padding:22px;margin-bottom:25px}
+.panel h2{color:#52ff91;margin-bottom:18px;font-size:20px}
+.form-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px
+}
+.field label{display:block;color:#a9b8ad;margin-bottom:8px;font-size:13px}
+input,select{
+  width:100%;padding:12px;background:#08120c;
+  border:1px solid #34533e;color:white;border-radius:6px;outline:none
+}
+input:focus,select:focus{border-color:#52ff91}
+button{
+  border:0;padding:11px 15px;border-radius:5px;
+  cursor:pointer;font-weight:bold
+}
+.green{background:#52ff91;color:#061009}
+.dark{background:#193323;color:white;border:1px solid #34533e}
+.danger{background:#9d2929;color:white}
+.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input{flex:1;min-width:200px}
+.coupon-card{padding:18px;margin-bottom:14px}
+.coupon-top{
+  display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:15px
+}
+.coupon-code{font-size:21px;color:#52ff91;font-weight:bold}
+.coupon-info{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;margin-bottom:15px
+}
+.info{
+  background:#08120c;padding:12px;border-radius:6px;
+  border:1px solid #1b3022
+}
+.info small{display:block;color:#8da394;margin-bottom:7px}
+.info strong{overflow-wrap:anywhere}
+.badge{
+  display:inline-block;padding:6px 10px;border-radius:20px;
+  font-size:12px;background:#174b2b;color:#8affaa
+}
+.badge.off{background:#542020;color:#ffaaaa}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty{
+  background:#08120c;padding:35px;text-align:center;
+  color:#a9b8ad;border-radius:8px
+}
+.note{color:#8da394;font-size:13px;margin-top:12px;line-height:1.5}
+@media(max-width:600px){
+  .container{width:94%;margin:20px auto}
+  .panel{padding:15px}
+  .coupon-card{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">STYLE X STORE</div>
+  <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+<h1>Coupon Management</h1>
+<p class="message" id="loadMessage">Loading coupons...</p>
+
+<div class="stats">
+  <div class="stat">
+    <h3>Total Coupons</h3>
+    <p id="totalCoupons">0</p>
+  </div>
+  <div class="stat">
+    <h3>Active Coupons</h3>
+    <p id="activeCoupons">0</p>
+  </div>
+  <div class="stat">
+    <h3>Inactive Coupons</h3>
+    <p id="inactiveCoupons">0</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 id="formTitle">Create New Coupon</h2>
+
+  <form id="couponForm">
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Coupon Code</label>
+        <input type="text" id="code"
+          placeholder="e.g. STYLE20" maxlength="30" required>
+      </div>
+
+      <div class="field">
+        <label>Discount Type</label>
+        <select id="type">
+          <option value="percentage">Percentage (%)</option>
+          <option value="fixed">Fixed Amount (Rs.)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Discount Value</label>
+        <input type="number" id="discount" min="0.01" step="0.01" required>
+      </div>
+
+      <div class="field">
+        <label>Minimum Order Amount (Rs.)</label>
+        <input type="number" id="minimum" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="field">
+        <label>Expiry Date</label>
+        <input type="date" id="expiry">
+      </div>
+
+      <div class="field">
+        <label>Coupon Status</label>
+        <select id="active">
+          <option value="true">Active</option>
+          <option value="false">Inactive</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="green" id="saveBtn">Save Coupon</button>
+      <button type="button" class="dark" onclick="resetForm()">Clear Form</button>
+    </div>
+  </form>
+
+  <p class="note">
+    Percentage discount 1 se 100 tak ho sakta hai. Fixed discount ki amount Rs. mein hogi.
+  </p>
+</div>
+
+<div class="panel">
+  <h2>All Coupons</h2>
+
+  <div class="toolbar">
+    <input type="text" id="search"
+      placeholder="Search coupon code..."
+      oninput="renderCoupons()">
+
+    <select id="filter" onchange="renderCoupons()">
+      <option value="all">All Coupons</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <div id="couponList"></div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+
+<script>
+if(sessionStorage.getItem("styleAdminLoggedIn") !== "true"){
+  window.location.replace("admin.html");
+}
+
+let allCoupons=[];
+let editingId=null;
+let onlineMode=false;
+
+function getClient(){
+  if(typeof supabaseClient!=="undefined" && supabaseClient){
+    return supabaseClient;
+  }
+  return window.supabaseClient || null;
+}
+
+function localCoupons(){
+  try{
+    return JSON.parse(localStorage.getItem("styleCoupons")) || [];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveLocalCoupons(coupons){
+  localStorage.setItem("styleCoupons",JSON.stringify(coupons));
+}
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function isExpired(coupon){
+  return !!coupon.expiry &&
+    coupon.expiry < new Date().toISOString().slice(0,10);
+}
+
+function isActive(coupon){
+  return coupon.active===true && !isExpired(coupon);
+}
+
+function normalizeCoupon(row){
+  return {
+    id:row.id,
+    code:row.code || "",
+    type:row.discount_type || row.type || "percentage",
+    discount:Number(row.discount_value ?? row.discount ?? 0),
+    minimum:Number(row.minimum_order ?? row.minimum ?? 0),
+    expiry:row.expiry_date || row.expiry || "",
+    active:row.is_active ?? row.active ?? false,
+    createdAt:row.created_at || row.createdAt || ""
+  };
+}
+
+function databaseCoupon(coupon){
+  return {
+    code:coupon.code,
+    discount_type:coupon.type,
+    discount_value:coupon.discount,
+    minimum_order:coupon.minimum,
+    expiry_date:coupon.expiry || null,
+    is_active:coupon.active
+  };
+}
+
+function resetForm(){
+  document.getElementById("couponForm").reset();
+  document.getElementById("minimum").value=0;
+  document.getElementById("active").value="true";
+  editingId=null;
+  document.getElementById("formTitle").textContent="Create New Coupon";
+  document.getElementById("saveBtn").textContent="Save Coupon";
+}
+
+document.getElementById("couponForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const code=document.getElementById("code").value.trim().toUpperCase();
+  const type=document.getElementById("type").value;
+  const discount=Number(document.getElementById("discount").value);
+  const minimum=Number(document.getElementById("minimum").value || 0);
+  const expiry=document.getElementById("expiry").value;
+  const active=document.getElementById("active").value==="true";
+
+  if(!/^[A-Z0-9_-]+$/.test(code)){
+    alert("Coupon code mein sirf letters, numbers, _ aur - use karo.");
+    return;
+  }
+
+  if(!Number.isFinite(discount) || discount<=0){
+    alert("Valid discount amount enter karo.");
+    return;
+  }
+
+  if(type==="percentage" && discount>100){
+    alert("Percentage discount 100 se zyada nahi ho sakta.");
+    return;
+  }
+
+  if(!Number.isFinite(minimum) || minimum<0){
+    alert("Minimum order amount valid enter karo.");
+    return;
+  }
+
+  if(expiry && expiry<new Date().toISOString().slice(0,10)){
+    alert("Expiry date aaj ya future ki honi chahiye.");
+    return;
+  }
+
+  const duplicate=allCoupons.some(c=>
+    c.code.toUpperCase()===code && String(c.id)!==String(editingId)
+  );
+
+  if(duplicate){
+    alert("Yeh coupon code pehle se mojood hai.");
+    return;
+  }
+
+  const coupon={code,type,discount,minimum,expiry,active};
+
+  const saveBtn=document.getElementById("saveBtn");
+  saveBtn.disabled=true;
+  saveBtn.textContent="Saving...";
+
+  try{
+    if(onlineMode){
+      const client=getClient();
+      if(!client)throw new Error("Supabase client not available.");
+
+      if(editingId!==null){
+        const {data,error}=await client
+          .from("coupons")
+          .update(databaseCoupon(coupon))
+          .eq("id",editingId)
+          .select()
+          .single();
+
+        if(error)throw error;
+
+        const index=allCoupons.findIndex(c=>String(c.id)===String(editingId));
+        if(index!==-1)allCoupons[index]=normalizeCoupon(data);
+
+      }else{
+        const {data,error}=await client
+          .from("coupons")
+          .insert([databaseCoupon(coupon)])
+          .select()
+          .single();
+
+        if(error)throw error;
+        allCoupons.unshift(normalizeCoupon(data));
+      }
+
+      document.getElementById("loadMessage").textContent="Coupons saved in Supabase.";
+    }else{
+      const coupons=localCoupons();
+
+      if(editingId!==null){
+        const index=coupons.findIndex(c=>String(c.id)===String(editingId));
+        if(index===-1)throw new Error("Coupon not found.");
+
+        coupons[index]={...coupons[index],...coupon};
+      }else{
+        coupons.push({
+          id:"CPN-"+Date.now(),
+          ...coupon,
+          createdAt:new Date().toISOString()
+        });
+      }
+
+      saveLocalCoupons(coupons);
+      allCoupons=coupons;
+      document.getElementById("loadMessage").textContent="Coupons saved locally. Supabase is not connected.";
+    }
+
+    resetForm();
+    renderCoupons();
+    alert("Coupon successfully saved!");
+
+  }catch(error){
+    console.error("Coupon save error:",error);
+    alert("Coupon save nahi hua. Console error check karo aur Supabase table/permissions verify karo.");
+  }finally{
+    saveBtn.disabled=false;
+    saveBtn.textContent=editingId!==null ? "Update Coupon" : "Save Coupon";
+  }
+});
+
+function updateStats(){
+  document.getElementById("totalCoupons").textContent=allCoupons.length;
+  document.getElementById("activeCoupons").textContent=
+    allCoupons.filter(isActive).length;
+  document.getElementById("inactiveCoupons").textContent=
+    allCoupons.filter(c=>!isActive(c)).length;
+}
+
+function renderCoupons(){
+  updateStats();
+
+  const search=document.getElementById("search").value.toLowerCase();
+  const filter=document.getElementById("filter").value;
+
+  const filtered=allCoupons.filter(c=>{
+    const matchesSearch=c.code.toLowerCase().includes(search);
+    const active=isActive(c);
+
+    const matchesFilter=filter==="all" ||
+      (filter==="active" && active) ||
+      (filter==="inactive" && !active);
+
+    return matchesSearch && matchesFilter;
+  });
+
+  const list=document.getElementById("couponList");
+
+  if(filtered.length===0){
+    list.innerHTML='<div class="empty">No coupons found.</div>';
+    return;
+  }
+
+  list.innerHTML=filtered.map(c=>{
+    const discountText=c.type==="percentage"
+      ? c.discount+"% OFF"
+      : "Rs. "+Number(c.discount).toLocaleString("en-PK")+" OFF";
+
+    const expired=isExpired(c);
+    const active=isActive(c);
+
+    return `
+      <div class="coupon-card">
+        <div class="coupon-top">
+          <div>
+            <div class="coupon-code">${safe(c.code)}</div>
+            <p style="color:#a9b8ad;margin-top:7px">${safe(discountText)}</p>
+          </div>
+          <span class="badge ${active ? "" : "off"}">
+            ${expired ? "Expired" : active ? "Active" : "Inactive"}
+          </span>
+        </div>
+
+        <div class="coupon-info">
+          <div class="info">
+            <small>Discount Type</small>
+            <strong>${c.type==="percentage" ? "Percentage" : "Fixed Amount"}</strong>
+          </div>
+          <div class="info">
+            <small>Minimum Order</small>
+            <strong>Rs. ${Number(c.minimum || 0).toLocaleString("en-PK")}</strong>
+          </div>
+          <div class="info">
+            <small>Expiry Date</small>
+            <strong>${safe(c.expiry || "No expiry")}</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="green" onclick="editCoupon('${safe(c.id)}')">Edit</button>
+          <button class="dark" onclick="toggleCoupon('${safe(c.id)}')">
+            ${c.active ? "Deactivate" : "Activate"}
+          </button>
+          <button class="dark" onclick="copyCode('${safe(c.code)}')">Copy Code</button>
+          <button class="danger" onclick="deleteCoupon('${safe(c.id)}')">Delete</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function editCoupon(id){
+  const coupon=allCoupons.find(c=>String(c.id)===String(id));
+  if(!coupon)return;
+
+  editingId=coupon.id;
+
+  document.getElementById("code").value=coupon.code;
+  document.getElementById("type").value=coupon.type;
+  document.getElementById("discount").value=coupon.discount;
+  document.getElementById("minimum").value=coupon.minimum || 0;
+  document.getElementById("expiry").value=coupon.expiry || "";
+  document.getElementById("active").value=String(coupon.active);
+
+  document.getElementById("formTitle").textContent="Edit Coupon";
+  document.getElementById("saveBtn").textContent="Update Coupon";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function toggleCoupon(id){
+  const coupon=allCoupons.find(c=>String(c.id)===String(id));
+  if(!coupon)return;
+
+  const newStatus=!coupon.active;
+
+  try{
+    if(onlineMode){
+      const client=getClient();
+      const {data,error}=await client
+        .from("coupons")
+        .update({is_active:newStatus})
+        .eq("id",id)
+        .select()
+        .single();
+
+      if(error)throw error;
+
+      const index=allCoupons.findIndex(c=>String(c.id)===String(id));
+      allCoupons[index]=normalizeCoupon(data);
+    }else{
+      const coupons=localCoupons();
+      const index=coupons.findIndex(c=>String(c.id)===String(id));
+      if(index===-1)return;
+
+      coupons[index].active=newStatus;
+      saveLocalCoupons(coupons);
+      allCoupons=coupons;
+    }
+
+    renderCoupons();
+  }catch(error){
+    console.error("Coupon status error:",error);
+    alert("Coupon status update nahi hua. Supabase permissions check karo.");
+  }
+}
+
+async function deleteCoupon(id){
+  if(!confirm("Kya tum is coupon ko delete karna chahte ho?"))return;
+
+  try{
+    if(onlineMode){
+      const client=getClient();
+      const {error}=await client
+        .from("coupons")
+        .delete()
+        .eq("id",id);
+
+      if(error)throw error;
+    }else{
+      const coupons=localCoupons().filter(c=>String(c.id)!==String(id));
+      saveLocalCoupons(coupons);
+    }
+
+    allCoupons=allCoupons.filter(c=>String(c.id)!==String(id));
+
+    if(String(editingId)===String(id))resetForm();
+
+    renderCoupons();
+    alert("Coupon deleted.");
+  }catch(error){
+    console.error("Coupon delete error:",error);
+    alert("Coupon delete nahi hua. Supabase permissions check karo.");
+  }
+}
+
+function copyCode(code){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(code)
+      .then(()=>alert("Coupon code copied!"))
+      .catch(()=>alert("Copy nahi ho saka."));
+  }else{
+    const area=document.createElement("textarea");
+    area.value=code;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("Coupon code copied!");
+  }
+}
+
+async function loadCoupons(){
+  const message=document.getElementById("loadMessage");
+
+  allCoupons=localCoupons();
+  onlineMode=false;
+
+  const client=getClient();
+
+  if(client){
+    try{
+      const {data,error}=await client
+        .from("coupons")
+        .select("*")
+        .order("created_at",{ascending:false});
+
+      if(error)throw error;
+
+      allCoupons=(data || []).map(normalizeCoupon);
+      onlineMode=true;
+      message.textContent="Coupons successfully loaded from Supabase.";
+    }catch(error){
+      console.error("Coupon loading error:",error);
+      message.textContent="Supabase coupons load nahi huay. Local coupons show ho rahe hain.";
+    }
+  }else{
+    message.textContent="Supabase client not available. Showing local coupons.";
+  }
+
+  renderCoupons();
+}
+
+loadCoupons();
+</script>
+
+</body>
+</html>

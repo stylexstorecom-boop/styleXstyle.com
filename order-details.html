@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Order | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+    --bg:#050b08;
+    --panel:#0c1911;
+    --panel2:#102319;
+    --green:#52ff91;
+    --darkgreen:#163d27;
+    --text:#fff;
+    --muted:#a9b8ad;
+    --border:#263b2d;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+.topbar{
+    background:var(--green);
+    color:#061109;
+    text-align:center;
+    padding:10px;
+    font-weight:bold;
+}
+
+header{
+    background:#08120c;
+    padding:20px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span,.green{color:var(--green)}
+
+header>a:last-child{
+    color:var(--green);
+    font-weight:bold;
+}
+
+nav{
+    background:#0a150e;
+    padding:15px 5%;
+    display:flex;
+    gap:23px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+}
+
+nav a{
+    color:#ddd;
+    font-size:14px;
+}
+
+nav a:hover{color:var(--green)}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    padding:40px 5%;
+}
+
+h1,h2{color:var(--green)}
+
+h1{
+    margin-bottom:25px;
+    font-size:30px;
+}
+
+h2{
+    font-size:21px;
+    margin-bottom:18px;
+}
+
+.panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.order-number{
+    font-size:23px;
+    font-weight:bold;
+    color:white;
+    overflow-wrap:anywhere;
+    margin:10px 0;
+}
+
+.status{
+    display:inline-block;
+    background:#163d27;
+    color:var(--green);
+    padding:9px 15px;
+    border-radius:6px;
+    margin:8px 0 15px;
+    font-weight:bold;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.item small{
+    display:block;
+    color:var(--muted);
+    margin-top:6px;
+    line-height:1.6;
+}
+
+.line{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+    color:#ccc;
+    gap:10px;
+}
+
+.total{
+    font-size:21px;
+    color:var(--green);
+    font-weight:bold;
+    border-top:1px solid #45604b;
+    padding-top:18px;
+}
+
+.btn{
+    display:inline-block;
+    background:var(--green);
+    color:#061109;
+    padding:13px 20px;
+    border:0;
+    border-radius:6px;
+    font-weight:bold;
+    margin-top:12px;
+    cursor:pointer;
+}
+
+.btn:hover{background:#8affb4}
+
+.btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.secondary-btn{
+    background:#193323;
+    color:white;
+    margin-left:8px;
+}
+
+.secondary-btn:hover{background:#285438}
+
+.empty{
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+}
+
+.info-row{
+    padding:11px 0;
+    border-bottom:1px solid #263b2d;
+    color:#ccc;
+    overflow-wrap:anywhere;
+    line-height:1.5;
+}
+
+.info-row strong{color:white}
+
+input{
+    width:100%;
+    padding:13px;
+    background:#07110b;
+    border:1px solid #36533e;
+    border-radius:6px;
+    color:white;
+    font-size:14px;
+    margin-top:10px;
+    outline:none;
+}
+
+input:focus{border-color:var(--green)}
+
+.note{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    margin-bottom:12px;
+}
+
+.loading{
+    text-align:center;
+    color:var(--green);
+    padding:35px;
+}
+
+footer{
+    background:#08120c;
+    text-align:center;
+    padding:25px;
+    color:#999;
+    margin-top:35px;
+    border-top:1px solid var(--border);
+}
+
+@media(max-width:550px){
+
+    .item{flex-direction:column}
+
+    .container{padding:25px 4%}
+
+    .panel{padding:18px}
+
+    .secondary-btn{
+        margin-left:0;
+    }
+
+    .btn{
+        margin-right:4px;
+    }
+
+    h1{font-size:25px}
+}
+
+@media print{
+
+    body{
+        background:white;
+        color:black;
+    }
+
+    header,nav,.topbar,footer,.btn,
+    #transactionForm{
+        display:none!important;
+    }
+
+    .container{padding:0}
+
+    .panel{
+        background:white;
+        color:black;
+        border:1px solid #ccc;
+        break-inside:avoid;
+    }
+
+    h1,h2,.green,.total,.order-number,
+    .info-row strong{
+        color:black;
+    }
+
+    .info-row,.line,.note,.item small{
+        color:#333;
+    }
+
+    .status{
+        background:#eee;
+        color:black;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">STYLE X STORE — ORDER DETAILS</div>
+
+<header>
+<a href="index.html" class="logo">STYLE <span>X</span> STORE</a>
+<a href="index.html">Continue Shopping</a>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="men.html">Men</a>
+<a href="women.html">Women</a>
+<a href="boys.html">Boys</a>
+<a href="girls.html">Girls</a>
+<a href="men-shoes.html">Men Shoes</a>
+<a href="women-shoes.html">Women Shoes</a>
+</nav>
+
+<main class="container">
+
+<h1>YOUR <span class="green">ORDER</span></h1>
+
+<div id="orderContent">
+    <div class="loading">Loading your order details...</div>
+</div>
+
+</main>
+
+<footer>© 2026 STYLE X STORE. All Rights Reserved.</footer>
+
+<!-- REQUIRED SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/checkout.js"></script>
+
+<script>
+
+// GET ORDER ID FROM URL
+const params = new URLSearchParams(window.location.search);
+const requestedId = params.get("id");
+
+const container = document.getElementById("orderContent");
+
+
+// FORMAT PRICE
+function orderMoney(value){
+
+    if(typeof formatPrice === "function"){
+        return formatPrice(Number(value || 0));
+    }
+
+    return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+}
+
+
+// ESCAPE HTML
+function escapeOrderHTML(value){
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
+}
+
+
+// GET CUSTOMER EMAIL
+function getOrderEmail(order){
+
+    return String(
+        order.customerEmail ||
+        order.email ||
+        (order.customer && order.customer.email) ||
+        ""
+    ).toLowerCase();
+}
+
+
+// FIND LOCAL ORDER
+function findLocalOrder(orderId){
+
+    if(typeof getLocalOrders !== "function"){
+        console.error("getLocalOrders() is missing in checkout.js");
+        return null;
+    }
+
+    const orders = getLocalOrders();
+
+    return orders.find(order =>
+        String(order.id || order.orderId || order.orderNumber) === String(orderId)
+    ) || null;
+}
+
+
+// LOAD ORDER FROM SUPABASE
+async function loadOnlineOrder(orderId){
+
+    if(typeof getCheckoutSupabaseClient !== "function"){
+        console.error("getCheckoutSupabaseClient() is missing.");
+        return null;
+    }
+
+    const client = getCheckoutSupabaseClient();
+
+    if(!client) return null;
+
+    const {data,error} = await client
+        .from("orders")
+        .select("*")
+        .eq("id",String(orderId))
+        .maybeSingle();
+
+    if(error){
+        console.error("Online order loading error:",error.message);
+        return null;
+    }
+
+    if(!data) return null;
+
+    if(typeof normalizeCheckoutOrder !== "function"){
+        console.error("normalizeCheckoutOrder() is missing.");
+        return null;
+    }
+
+    const order = normalizeCheckoutOrder(data);
+
+    order.customer = order.customer || {};
+    order.customer.notes = data.notes || order.customer.notes || "";
+    order.transactionId = data.transaction_id || "";
+
+    if(typeof getLocalOrders === "function" &&
+       typeof saveLocalOrders === "function"){
+
+        const localOrders = getLocalOrders();
+
+        const existingIndex = localOrders.findIndex(item =>
+            String(item.id || item.orderId) === String(order.id)
+        );
+
+        if(existingIndex >= 0){
+            localOrders[existingIndex] = order;
+        }else{
+            localOrders.unshift(order);
+        }
+
+        saveLocalOrders(localOrders);
+    }
+
+    return order;
+}
+
+
+// LOAD ORDER
+async function getOrderDetails(orderId){
+
+    if(!orderId) return null;
+
+    let order = findLocalOrder(orderId);
+
+    if(!order){
+        order = await loadOnlineOrder(orderId);
+    }
+
+    return order;
+}
+
+
+// DISPLAY ORDER DETAILS
+function displayOrder(order){
+
+    if(!order){
+
+        container.innerHTML = `
+            <div class="panel empty">
+                <h2>Order Not Found</h2>
+                <p>We could not find this order in your account or online records.</p>
+                <a class="btn" href="index.html">GO SHOPPING</a>
+            </div>
+        `;
+
+        return;
+    }
+
+    const customer = order.customer || {};
+
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    const orderId = order.id || order.orderId || order.orderNumber || "";
+
+    const paymentMethod =
+        order.paymentMethod ||
+        order.payment ||
+        "COD";
+
+    const paymentStatus = order.paymentStatus || "Pending";
+
+    const orderStatus =
+        order.orderStatus ||
+        order.status ||
+        "Pending";
+
+    const createdAt =
+        order.createdAt ||
+        order.orderDate ||
+        order.date ||
+        "";
+
+    let dateText = "-";
+
+    if(createdAt){
+
+        const date = new Date(createdAt);
+
+        if(!isNaN(date.getTime())){
+            dateText = date.toLocaleString("en-PK");
+        }
+    }
+
+    let itemsHTML = "";
+
+    items.forEach(item => {
+
+        const quantity = Number(item.quantity || 1);
+        const price = Number(item.price || 0);
+
+        itemsHTML += `
+            <div class="item">
+                <div>
+                    <strong>${escapeOrderHTML(item.name || "Product")}</strong>
+
+                    <small>
+                        Size: ${escapeOrderHTML(item.size || "-")}
+                        |
+                        Color: ${escapeOrderHTML(item.color || "-")}
+                        |
+                        Quantity: ${quantity}
+                    </small>
+                </div>
+
+                <strong>${orderMoney(price * quantity)}</strong>
+            </div>
+        `;
+    });
+
+    const subtotal = Number(
+        order.subtotal ??
+        items.reduce((sum,item) =>
+            sum + Number(item.price || 0) * Number(item.quantity || 1),0
+        )
+    );
+
+    const delivery = Number(order.deliveryCharges || 0);
+
+    const total = Number(order.total ?? subtotal + delivery);
+
+    const notes = customer.notes || order.notes || "";
+
+    container.innerHTML = `
+
+        <section class="panel">
+
+            <h2>Order Details</h2>
+
+            <p>Your order number:</p>
+
+            <div class="order-number">
+                ${escapeOrderHTML(orderId)}
+            </div>
+
+            <p class="status">
+                ${escapeOrderHTML(orderStatus)}
+            </p>
+
+            <div class="info-row">
+                Order Date: <strong>${escapeOrderHTML(dateText)}</strong>
+            </div>
+
+            <div class="info-row">
+                Payment Method: <strong>${escapeOrderHTML(paymentMethod)}</strong>
+            </div>
+
+            <div class="info-row">
+                Payment Status: <strong>${escapeOrderHTML(paymentStatus)}</strong>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Delivery Information</h2>
+
+            <div class="info-row">
+                Name: <strong>${escapeOrderHTML(customer.name || "-")}</strong>
+            </div>
+
+            <div class="info-row">
+                Phone: <strong>${escapeOrderHTML(customer.phone || "-")}</strong>
+            </div>
+
+            <div class="info-row">
+                Email: <strong>${escapeOrderHTML(customer.email || getOrderEmail(order) || "-")}</strong>
+            </div>
+
+            <div class="info-row">
+                City: <strong>${escapeOrderHTML(customer.city || "-")}</strong>
+            </div>
+
+            <div class="info-row">
+                Address: <strong>${escapeOrderHTML(customer.address || "-")}</strong>
+            </div>
+
+            <div class="info-row">
+                Order Notes: <strong>${escapeOrderHTML(notes || "-")}</strong>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Ordered Products</h2>
+
+            ${itemsHTML || "<p>No product details available.</p>"}
+
+            <div class="line">
+                <span>Subtotal</span>
+                <strong>${orderMoney(subtotal)}</strong>
+            </div>
+
+            <div class="line">
+                <span>Delivery Charges</span>
+                <strong>${delivery === 0 ? "FREE" : orderMoney(delivery)}</strong>
+            </div>
+
+            <div class="line total">
+                <span>Order Total</span>
+                <strong>${orderMoney(total)}</strong>
+            </div>
+
+        </section>
+
+        ${
+            paymentMethod === "JazzCash" && paymentStatus !== "Paid"
+            ? `
+                <section class="panel">
+
+                    <h2>Submit JazzCash Transaction ID</h2>
+
+                    <p class="note">
+                        Enter your JazzCash transaction ID after making your payment.
+                        Your payment will remain under review until the admin verifies it.
+                    </p>
+
+                    <form id="transactionForm">
+
+                        <label for="transactionId">Transaction ID</label>
+
+                        <input
+                            id="transactionId"
+                            type="text"
+                            placeholder="Enter your JazzCash transaction ID"
+                            value="${escapeOrderHTML(order.transactionId || "")}"
+                            required
+                        >
+
+                        <button class="btn" type="submit">
+                            SUBMIT TRANSACTION ID
+                        </button>
+
+                    </form>
+
+                </section>
+            `
+            : ""
+        }
+
+        <section class="panel">
+
+            <h2>Thank You!</h2>
+
+            <p class="note">
+                Thank you for shopping with STYLE X STORE.
+                You can check your order status from your profile.
+            </p>
+
+            <a class="btn" href="my-orders.html">MY ORDERS</a>
+
+            <a class="btn secondary-btn" href="index.html">CONTINUE SHOPPING</a>
+
+            <button class="btn secondary-btn" onclick="window.print()">
+                PRINT ORDER
+            </button>
+
+        </section>
+    `;
+
+
+    // TRANSACTION FORM
+    const transactionForm = document.getElementById("transactionForm");
+
+    if(transactionForm){
+
+        transactionForm.addEventListener("submit",async function(event){
+
+            event.preventDefault();
+
+            const transactionId =
+                document.getElementById("transactionId").value.trim();
+
+            if(!transactionId){
+                alert("Please enter your transaction ID.");
+                return;
+            }
+
+            if(typeof submitTransactionId !== "function"){
+                alert("Transaction submission function is missing in checkout.js.");
+                return;
+            }
+
+            const button = transactionForm.querySelector("button");
+
+            button.disabled = true;
+            button.textContent = "SUBMITTING...";
+
+            try{
+
+                const result = await submitTransactionId(
+                    orderId,
+                    transactionId
+                );
+
+                if(result){
+                    alert("Transaction ID submitted successfully.");
+                    window.location.reload();
+                }else{
+                    button.disabled = false;
+                    button.textContent = "SUBMIT TRANSACTION ID";
+                }
+
+            }catch(error){
+
+                console.error("Transaction submission error:",error);
+
+                alert("Could not submit transaction ID. Please try again.");
+
+                button.disabled = false;
+                button.textContent = "SUBMIT TRANSACTION ID";
+            }
+
+        });
+    }
+}
+
+
+// INITIALIZE ORDER PAGE
+async function initializeOrderDetails(){
+
+    if(!requestedId){
+
+        container.innerHTML = `
+            <div class="panel empty">
+                <h2>No Order Selected</h2>
+                <p>Please open an order from your order history.</p>
+                <a class="btn" href="my-orders.html">MY ORDERS</a>
+            </div>
+        `;
+
+        return;
+    }
+
+    try{
+
+        const order = await getOrderDetails(requestedId);
+
+        displayOrder(order);
+
+    }catch(error){
+
+        console.error("Order details error:",error);
+
+        container.innerHTML = `
+            <div class="panel empty">
+                <h2>Could Not Load Order</h2>
+                <p>Please refresh the page and try again.</p>
+                <a class="btn" href="my-orders.html">MY ORDERS</a>
+            </div>
+        `;
+    }
+}
+
+initializeOrderDetails();
+
+console.log("STYLE X STORE order details page connected.");
+
+</script>
+
+</body>
+</html>

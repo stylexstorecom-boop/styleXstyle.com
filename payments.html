@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050b08;color:#fff;font-family:Arial,sans-serif}
+header{
+  background:#08120c;border-bottom:1px solid #234332;
+  padding:18px 5%;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px
+}
+.logo{color:#52ff91;font-size:22px;font-weight:bold}
+header a{color:#52ff91;text-decoration:none}
+.container{width:92%;max-width:1200px;margin:30px auto}
+h1{color:#52ff91;margin-bottom:22px}
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;margin-bottom:25px
+}
+.stat,.payment-card{
+  background:#0c1911;border:1px solid #263b2d;
+  padding:20px;border-radius:10px
+}
+.stat h3{color:#a9b8ad;font-size:14px;margin-bottom:12px}
+.stat p{color:#52ff91;font-size:25px;font-weight:bold;overflow-wrap:anywhere}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select{
+  background:#102319;border:1px solid #34533e;color:white;
+  padding:12px;border-radius:6px;outline:none
+}
+input{flex:1;min-width:200px}
+select{min-width:160px}
+.payment-card{margin-bottom:18px}
+.card-top{
+  display:flex;justify-content:space-between;flex-wrap:wrap;
+  gap:12px;border-bottom:1px solid #263b2d;
+  padding-bottom:15px;margin-bottom:15px
+}
+.order-no{color:#52ff91;font-weight:bold}
+.date{color:#a9b8ad;margin-top:7px;font-size:13px}
+.details{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;margin-bottom:18px
+}
+.detail{
+  background:#08120c;padding:12px;border-radius:6px;
+  overflow-wrap:anywhere;border:1px solid #1b3022
+}
+.detail small{display:block;color:#8da394;margin-bottom:6px}
+.detail strong{font-size:14px}
+.amount{color:#52ff91;font-size:22px;font-weight:bold}
+.status{
+  display:inline-block;padding:7px 12px;border-radius:20px;
+  font-size:12px;background:#263b2d;color:white
+}
+.status.delivered,.status.paid,.status.completed,.status.success{
+  background:#174b2b;color:#8affaa
+}
+.status.pending,.status.under-review,.status.payment-verification-pending{
+  background:#594511;color:#ffe08a
+}
+.status.cancelled,.status.failed{
+  background:#5a1c1c;color:#ff9999
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button{
+  border:0;padding:10px 14px;border-radius:5px;
+  cursor:pointer;font-weight:bold
+}
+.green{background:#52ff91;color:#061009}
+.dark{background:#193323;color:white;border:1px solid #34533e}
+.qr-area{
+  display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;
+  padding-top:15px;border-top:1px solid #263b2d
+}
+.qr-box{
+  background:white;color:#000;padding:12px;border-radius:7px;
+  text-align:center
+}
+.qr-box p{font-size:12px;margin-bottom:8px;font-weight:bold}
+.qr-box div{min-height:128px;min-width:128px}
+.empty{
+  text-align:center;padding:40px;color:#a9b8ad;
+  background:#0c1911;border-radius:8px
+}
+.message{color:#a9b8ad;margin-bottom:15px;font-size:13px}
+@media(max-width:600px){
+  header{padding:15px}.container{width:94%;margin:22px auto}
+  .payment-card{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">STYLE X STORE</div>
+  <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+<h1>Payment Management</h1>
+<p class="message" id="loadMessage">Checking admin login...</p>
+
+<div class="stats">
+  <div class="stat">
+    <h3>Total Orders</h3>
+    <p id="totalOrders">0</p>
+  </div>
+
+  <div class="stat">
+    <h3>Total Order Amount</h3>
+    <p id="totalAmount">Rs. 0</p>
+  </div>
+
+  <div class="stat">
+    <h3>Cash on Delivery</h3>
+    <p id="codOrders">0</p>
+  </div>
+
+  <div class="stat">
+    <h3>Delivered Orders</h3>
+    <p id="deliveredOrders">0</p>
+  </div>
+</div>
+
+<div class="toolbar">
+
+  <input type="text" id="search"
+    placeholder="Search order, customer, phone...">
+
+  <select id="statusFilter">
+    <option value="all">All Status</option>
+    <option value="pending">Pending</option>
+    <option value="delivered">Delivered</option>
+    <option value="cancelled">Cancelled</option>
+    <option value="paid">Paid</option>
+    <option value="under review">Under Review</option>
+    <option value="failed">Failed</option>
+  </select>
+
+  <button class="green" id="refreshButton" type="button">
+    Refresh
+  </button>
+
+</div>
+
+<div id="paymentsList"></div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/checkout.js"></script>
+
+<script>
+
+const ADMIN_EMAIL = "admin@stylexstore.com";
+
+let allOrders = [];
+
+function getClient(){
+
+  if(typeof getCheckoutSupabaseClient === "function"){
+
+    const client = getCheckoutSupabaseClient();
+
+    if(client) return client;
+
+  }
+
+  if(typeof getProductsSupabaseClient === "function"){
+
+    const client = getProductsSupabaseClient();
+
+    if(client) return client;
+
+  }
+
+  if(typeof supabaseClient !== "undefined" && supabaseClient){
+
+    return supabaseClient;
+
+  }
+
+  if(window.supabaseClient){
+
+    return window.supabaseClient;
+
+  }
+
+  return null;
+
+}
+
+function money(value){
+
+  return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+
+}
+
+function safe(value){
+
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+
+  })[char]);
+
+}
+
+function localOrders(){
+
+  try{
+
+    if(typeof getLocalOrders === "function"){
+
+      const orders = getLocalOrders();
+
+      return Array.isArray(orders) ? orders : [];
+
+    }
+
+    const orders = JSON.parse(
+      localStorage.getItem("styleOrders") || "[]"
+    );
+
+    return Array.isArray(orders) ? orders : [];
+
+  }catch(error){
+
+    console.error("Local orders error:",error);
+
+    return [];
+
+  }
+
+}
+
+function normalizeOrder(order){
+
+  if(typeof normalizeCheckoutOrder === "function"){
+
+    return normalizeCheckoutOrder(order);
+
+  }
+
+  return order;
+
+}
+
+function getCustomer(order){
+
+  const c = order.customer || {};
+
+  return {
+
+    name:c.name || order.customer_name || order.name || "Not provided",
+
+    phone:c.phone || order.customer_phone || order.phone || "Not provided",
+
+    email:c.email || order.customer_email || order.email || "Not provided",
+
+    city:c.city || order.city || "Not provided",
+
+    address:c.address || order.delivery_address || order.address || "Not provided"
+
+  };
+
+}
+
+function orderStatus(order){
+
+  return String(
+    order.order_status || order.status || "Pending"
+  ).toLowerCase();
+
+}
+
+function paymentStatus(order){
+
+  return String(
+    order.payment_status || order.paymentStatus || "Not provided"
+  ).toLowerCase();
+
+}
+
+function paymentMethod(order){
+
+  return String(
+    order.payment_method || order.payment || "Not provided"
+  );
+
+}
+
+function orderTotal(order){
+
+  return Number(order.total || 0);
+
+}
+
+function updateStats(){
+
+  const total = allOrders.reduce(
+    (sum,order)=>sum+orderTotal(order),0
+  );
+
+  document.getElementById("totalOrders").textContent =
+    allOrders.length;
+
+  document.getElementById("totalAmount").textContent =
+    money(total);
+
+  document.getElementById("codOrders").textContent =
+    allOrders.filter(order=>{
+
+      const method = paymentMethod(order).toLowerCase();
+
+      return method.includes("cod") || method.includes("cash");
+
+    }).length;
+
+  document.getElementById("deliveredOrders").textContent =
+    allOrders.filter(order=>orderStatus(order)==="delivered").length;
+
+}
+
+function paymentDetails(order){
+
+  const c = getCustomer(order);
+
+  const items = (Array.isArray(order.items) ? order.items : [])
+    .map(item=>[
+
+      item.name || item.title || "Product",
+
+      "Size: "+(item.size || "N/A"),
+
+      "Color: "+(item.color || "N/A"),
+
+      "Qty: "+(item.quantity || 1),
+
+      "Price: "+money(item.price)
+
+    ].join(" | ")).join("\n");
+
+  return [
+
+    "STYLE X STORE PAYMENT DETAILS",
+
+    "Order: "+(order.orderNumber || order.order_number || order.id || "N/A"),
+
+    "Customer: "+c.name,
+
+    "Phone: "+c.phone,
+
+    "Email: "+c.email,
+
+    "City: "+c.city,
+
+    "Address: "+c.address,
+
+    "Payment Method: "+paymentMethod(order),
+
+    "Payment Status: "+paymentStatus(order),
+
+    "Order Status: "+orderStatus(order),
+
+    "Total: "+money(order.total),
+
+    "Date: "+(order.createdAt || order.created_at || order.date || "N/A"),
+
+    "Transaction ID: "+(order.transaction_id || "Not provided"),
+
+    "Products:",
+
+    items || "No product details"
+
+  ].join("\n");
+
+}
+
+function renderPayments(){
+
+  updateStats();
+
+  const search = document.getElementById("search").value
+    .trim().toLowerCase();
+
+  const filter = document.getElementById("statusFilter").value;
+
+  const filtered = allOrders.filter(order=>{
+
+    const c = getCustomer(order);
+
+    const text = [
+
+      order.orderNumber,
+      order.order_number,
+      order.id,
+
+      c.name,
+      c.phone,
+      c.email,
+      c.city,
+
+      paymentMethod(order),
+      order.payment_status,
+      order.order_status
+
+    ].join(" ").toLowerCase();
+
+    const os = orderStatus(order);
+    const ps = paymentStatus(order);
+
+    const matchesStatus =
+      filter === "all" ||
+      os === filter ||
+      ps === filter;
+
+    return text.includes(search) && matchesStatus;
+
+  });
+
+  const list = document.getElementById("paymentsList");
+
+  if(!filtered.length){
+
+    list.innerHTML =
+      '<div class="empty">No payment records found.</div>';
+
+    return;
+
+  }
+
+  list.innerHTML = filtered.map(order=>{
+
+    const c = getCustomer(order);
+
+    const id = allOrders.indexOf(order);
+
+    const status = orderStatus(order);
+
+    const payStatus = paymentStatus(order);
+
+    const orderId =
+      order.orderNumber || order.order_number || order.id || "N/A";
+
+    const statusClass = status.replace(/\s+/g,"-");
+
+    const paymentClass = payStatus.replace(/\s+/g,"-");
+
+    return `
+
+      <div class="payment-card">
+
+        <div class="card-top">
+
+          <div>
+
+            <div class="order-no">
+              Order: ${safe(orderId)}
+            </div>
+
+            <p class="date">
+              ${safe(order.createdAt || order.created_at || order.date || "Date not available")}
+            </p>
+
+          </div>
+
+          <div>
+
+            <span class="status ${safe(statusClass)}">
+              ${safe(order.order_status || order.status || "Pending")}
+            </span>
+
+            <br><br>
+
+            <span class="status ${safe(paymentClass)}">
+              Payment: ${safe(order.payment_status || order.paymentStatus || "Not provided")}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="details">
+
+          <div class="detail">
+            <small>Customer Name</small>
+            <strong>${safe(c.name)}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Phone Number</small>
+            <strong>${safe(c.phone)}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Email</small>
+            <strong>${safe(c.email)}</strong>
+          </div>
+
+          <div class="detail">
+            <small>City</small>
+            <strong>${safe(c.city)}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Payment Method</small>
+            <strong>${safe(paymentMethod(order))}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Payment Status</small>
+            <strong>${safe(order.payment_status || order.paymentStatus || "Not provided")}</strong>
+          </div>
+
+          <div class="detail">
+            <small>Order Amount</small>
+            <div class="amount">${money(orderTotal(order))}</div>
+          </div>
+
+          <div class="detail">
+            <small>Transaction ID</small>
+            <strong>${safe(order.transaction_id || "Not provided")}</strong>
+          </div>
+
+          <div class="detail" style="grid-column:1/-1">
+            <small>Delivery Address</small>
+            <strong>${safe(c.address)}</strong>
+          </div>
+
+        </div>
+
+        <div class="actions">
+
+          <button class="green" onclick="copyPayment(${id})">
+            Copy Details
+          </button>
+
+          <button class="dark" onclick="printPayment(${id})">
+            Print Payment
+          </button>
+
+          <button class="dark" onclick="showQR(${id})">
+            Show QR
+          </button>
+
+        </div>
+
+        <div class="qr-area" id="qr-${id}" style="display:none">
+
+          <div class="qr-box">
+            <p>Complete Payment Details</p>
+            <div id="fullqr-${id}"></div>
+          </div>
+
+          <div class="qr-box">
+            <p>Customer Phone</p>
+            <div id="phoneqr-${id}"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
+
+function copyPayment(index){
+
+  const order = allOrders[index];
+
+  if(!order) return;
+
+  const details = paymentDetails(order);
+
+  if(navigator.clipboard && window.isSecureContext){
+
+    navigator.clipboard.writeText(details)
+
+      .then(()=>alert("Payment details copied!"))
+
+      .catch(()=>fallbackCopy(details));
+
+  }else{
+
+    fallbackCopy(details);
+
+  }
+
+}
+
+function fallbackCopy(value){
+
+  const area = document.createElement("textarea");
+
+  area.value = value;
+
+  document.body.appendChild(area);
+
+  area.select();
+
+  try{
+
+    document.execCommand("copy");
+
+    alert("Details copied!");
+
+  }catch(error){
+
+    alert("Copy failed.");
+
+  }
+
+  area.remove();
+
+}
+
+function showQR(index){
+
+  const order = allOrders[index];
+
+  if(!order) return;
+
+  const area = document.getElementById("qr-"+index);
+
+  area.style.display = "flex";
+
+  const full = document.getElementById("fullqr-"+index);
+
+  const phone = document.getElementById("phoneqr-"+index);
+
+  full.innerHTML = "";
+
+  phone.innerHTML = "";
+
+  if(typeof QRCode === "undefined"){
+
+    full.textContent = "QR library needs internet.";
+
+    return;
+
+  }
+
+  new QRCode(full,{
+
+    text:paymentDetails(order),
+
+    width:128,
+
+    height:128
+
+  });
+
+  new QRCode(phone,{
+
+    text:getCustomer(order).phone,
+
+    width:128,
+
+    height:128
+
+  });
+
+}
+
+function printPayment(index){
+
+  const order = allOrders[index];
+
+  if(!order) return;
+
+  const win = window.open("","_blank");
+
+  if(!win){
+
+    alert("Please allow popups to print.");
+
+    return;
+
+  }
+
+  win.document.write(`
+
+    <!DOCTYPE html>
+
+    <html>
+
+    <head>
+
+      <title>Payment Details</title>
+
+      <style>
+
+        body{
+          font-family:Arial;
+          padding:30px;
+          color:#111
+        }
+
+        h1{color:#168b48}
+
+        pre{
+          white-space:pre-wrap;
+          font-family:Arial;
+          line-height:1.7
+        }
+
+      </style>
+
+    </head>
+
+    <body>
+
+      <h1>STYLE X STORE</h1>
+
+      <h2>Payment Details</h2>
+
+      <pre>${safe(paymentDetails(order))}</pre>
+
+      <script>
+        window.onload=function(){
+          window.print();
+        }
+      <\/script>
+
+    </body>
+
+    </html>
+
+  `);
+
+  win.document.close();
+
+}
+
+async function loadPayments(){
+
+  const message = document.getElementById("loadMessage");
+
+  const client = getClient();
+
+  if(!client){
+
+    message.textContent = "Supabase client not found. Check config.js.";
+
+    allOrders = localOrders().map(normalizeOrder);
+
+    renderPayments();
+
+    return;
+
+  }
+
+  message.textContent = "Verifying admin login...";
+
+  try{
+
+    const {data:authData,error:authError} =
+      await client.auth.getSession();
+
+    if(authError) throw authError;
+
+    const user = authData.session?.user;
+
+    if(!user ||
+       user.email?.toLowerCase() !== ADMIN_EMAIL){
+
+      message.textContent = "Admin login required. Redirecting...";
+
+      setTimeout(()=>{
+        window.location.replace("admin.html");
+      },1200);
+
+      return;
+
+    }
+
+    message.textContent = "Loading payment records...";
+
+    const {data,error} = await client
+
+      .from("orders")
+
+      .select("*")
+
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    allOrders = Array.isArray(data) ? data : [];
+
+    // Use online database records as the main source.
+    // Do not mix local and online records to avoid duplicate orders.
+
+    message.textContent =
+      "Payment records loaded successfully from Supabase.";
+
+  }catch(error){
+
+    console.error("Payments loading error:",error);
+
+    allOrders = localOrders().map(normalizeOrder);
+
+    message.textContent =
+      "Supabase error: " + error.message +
+      " | Showing locally saved orders.";
+
+  }
+
+  renderPayments();
+
+}
+
+document.getElementById("search").addEventListener(
+  "input",
+  renderPayments
+);
+
+document.getElementById("statusFilter").addEventListener(
+  "change",
+  renderPayments
+);
+
+document.getElementById("refreshButton").addEventListener(
+  "click",
+  loadPayments
+);
+
+loadPayments();
+
+</script>
+
+</body>
+</html>

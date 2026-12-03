@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Men Shoes | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+--green:#52ff91;
+--bg:#050b08;
+--panel:#0c1911;
+--header:#14251a;
+--border:#263b2d;
+--muted:#a7b6aa;
+}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+
+.topbar{background:var(--green);color:#041008;text-align:center;padding:10px;font-weight:bold;font-size:13px}
+
+header{background:var(--panel);padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span,.green{color:var(--green)}
+
+.search{display:flex;gap:7px}
+.search input{padding:11px;background:#101e15;border:1px solid #35533e;color:white;border-radius:5px;width:220px;outline:none}
+.search input:focus{border-color:var(--green)}
+
+button,.sort{padding:11px;background:var(--green);color:#06110a;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+button:hover,.sort:hover{background:#a0ffbf}
+
+nav{background:#0a130d;padding:15px 5%;display:flex;gap:23px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+nav a{color:#ddd;font-size:14px}
+nav a:hover,nav .active{color:var(--green)}
+
+.hero{
+min-height:300px;
+background:linear-gradient(90deg,rgba(3,12,6,.94),rgba(3,12,6,.25)),
+url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400') center/cover;
+display:flex;align-items:center;padding:45px 7%;
+border-bottom:1px solid var(--border)
+}
+.hero h1{font-size:45px;margin:0 0 12px}
+.hero p{color:#ddd;line-height:1.6}
+
+.section{padding:40px 5%}
+.head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.head h2{margin:0}
+
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+
+.card{background:var(--panel);border:1px solid var(--border);border-radius:9px;overflow:hidden;transition:.3s;min-width:0}
+.card:hover{transform:translateY(-5px);border-color:var(--green);box-shadow:0 8px 25px #52ff9112}
+
+.photo{height:240px;background:#101b13;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.card:hover .photo img{transform:scale(1.04)}
+
+.photo-count{
+position:absolute;right:10px;bottom:10px;
+background:rgba(0,0,0,.85);color:var(--green);
+padding:6px 10px;border-radius:20px;font-size:12px;
+border:1px solid #31533b
+}
+
+.info{padding:15px}
+.info h3{font-size:16px;margin:5px 0 10px;line-height:1.4}
+.price{color:var(--green);font-size:19px;font-weight:bold}
+.old{color:#888;text-decoration:line-through;font-size:13px;margin-left:7px}
+.tag{color:var(--muted);font-size:12px;line-height:1.5}
+
+.buy{display:block;text-align:center;background:var(--green);color:#06110a;padding:11px;border-radius:5px;font-weight:bold;margin-top:13px}
+.buy:hover{background:#a0ffbf}
+
+.loading,.empty,.error{
+grid-column:1/-1;padding:30px;
+background:var(--panel);border:1px solid var(--border);
+text-align:center;color:var(--muted);border-radius:8px
+}
+.error{color:#ff9999}
+
+footer{background:var(--panel);text-align:center;padding:25px;color:#91a395;margin-top:30px;border-top:1px solid var(--border)}
+
+@media(max-width:1000px){
+.products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.photo{height:220px}
+.section{padding:30px 4%}
+.hero h1{font-size:36px}
+}
+@media(max-width:500px){
+header{padding:17px 4%}
+.logo{font-size:21px}
+.search{width:100%}
+.search input{width:100%;min-width:0}
+nav{gap:15px;padding:13px 4%}
+nav a{font-size:12px}
+.hero{min-height:240px;padding:30px 5%}
+.hero h1{font-size:30px}
+.photo{height:190px}
+.info{padding:11px}
+.info h3{font-size:14px}
+.price{font-size:16px}
+}
+@media(max-width:360px){
+.products{grid-template-columns:1fr}
+.photo{height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">STYLE X STORE — PREMIUM FOOTWEAR COLLECTION</div>
+
+<header>
+<a href="index.html" class="logo">STYLE <span>X</span> STORE</a>
+
+<div class="search">
+<input id="searchInput" type="search" placeholder="Search men's shoes...">
+<button type="button" onclick="searchProducts()">Search</button>
+</div>
+
+<a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="men.html">Men</a>
+<a href="women.html">Women</a>
+<a href="boys.html">Boys</a>
+<a href="girls.html">Girls</a>
+<a href="men-shoes.html" class="active">Men Shoes</a>
+<a href="women-shoes.html">Women Shoes</a>
+</nav>
+
+<section class="hero">
+<div>
+<h1>MEN'S <span class="green">SHOES</span></h1>
+<p>Step into confidence with premium footwear.</p>
+</div>
+</section>
+
+<section class="section">
+
+<div class="head">
+<h2>Men's <span class="green">Footwear</span></h2>
+
+<select class="sort" id="sortSelect" onchange="sortProducts()">
+<option value="default">Sort Products</option>
+<option value="low">Lowest Price</option>
+<option value="high">Highest Price</option>
+<option value="discount">Biggest Discount</option>
+<option value="popular">Most Wanted</option>
+</select>
+</div>
+
+<div class="products" id="productGrid">
+<div class="loading">Loading Men's Shoes...</div>
+</div>
+
+</section>
+
+<footer>© 2026 STYLE X STORE. All Rights Reserved.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+
+<script>
+
+// =====================================
+// STYLE X STORE - MEN SHOES
+// SUPABASE + MULTIPLE IMAGES
+// =====================================
+
+let allMenShoes=[];
+
+
+// SAFE TEXT
+
+function safeText(value){
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+}
+
+
+// GET PRODUCT IMAGES
+
+function getProductImages(product){
+
+let images=[];
+
+if(Array.isArray(product.images)){
+images=product.images;
+}
+else if(typeof product.images==="string" && product.images.trim()){
+
+try{
+const parsed=JSON.parse(product.images);
+images=Array.isArray(parsed)?parsed:[product.images];
+}catch(error){
+images=[product.images];
+}
+
+}
+
+if(product.image)images.unshift(product.image);
+
+images=images.map(item=>{
+
+if(typeof item==="string")return item;
+
+if(item && typeof item==="object"){
+return item.url||item.image||item.src||item.path||"";
+}
+
+return "";
+
+}).filter(Boolean);
+
+return [...new Set(images)];
+
+}
+
+
+// CHECK MEN SHOES CATEGORY
+
+function isMenShoes(product){
+
+const category=String(product.category||"")
+.trim()
+.toLowerCase()
+.replace(/[_-]/g," ");
+
+return [
+"men shoes",
+"mens shoes",
+"men footwear",
+"mens footwear",
+"men shoe"
+].includes(category);
+
+}
+
+
+// PRICE
+
+function getPrice(product){
+return Number(product.price||product.salePrice||0);
+}
+
+
+// OLD PRICE
+
+function getOldPrice(product){
+return Number(
+product.originalPrice||
+product.oldPrice||
+product.comparePrice||
+product.regularPrice||
+0
+);
+}
+
+
+// DISCOUNT
+
+function getDiscount(product){
+
+const discount=Number(product.discount||0);
+
+if(discount>0)return discount;
+
+const price=getPrice(product);
+const old=getOldPrice(product);
+
+return old>price&&old>0
+?Math.round((old-price)/old*100)
+:0;
+
+}
+
+
+// POPULARITY
+
+function getPopularity(product){
+return Number(product.sales||product.sold||product.views||0);
+}
+
+
+// CREATE PRODUCT CARD
+
+function createProductCard(product){
+
+const name=product.name||product.title||"Men Shoes";
+const description=product.description||"Men's Footwear";
+const price=getPrice(product);
+const oldPrice=getOldPrice(product);
+const discount=getDiscount(product);
+const images=getProductImages(product);
+const id=product.id||product.product_id||"";
+
+const card=document.createElement("div");
+card.className="card";
+
+card.dataset.name=(name+" "+description+" "+(product.category||"")).toLowerCase();
+card.dataset.price=price;
+card.dataset.discount=discount;
+card.dataset.sales=getPopularity(product);
+
+const image=images[0]||"";
+
+const imageHTML=image
+?`<img src="${safeText(image)}" alt="${safeText(name)}" loading="lazy">`
+:`<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#a7b6aa">No Image Available</div>`;
+
+const oldHTML=oldPrice>price
+?`<span class="old">Rs. ${oldPrice.toLocaleString("en-PK")}</span>`
+:"";
+
+const discountHTML=discount>0
+?`<p class="tag">${discount}% OFF</p>`
+:"";
+
+const countHTML=images.length>1
+?`<span class="photo-count">📷 ${images.length} Photos</span>`
+:"";
+
+const link=id
+?"product.html?id="+encodeURIComponent(id)
+:"product.html";
+
+card.innerHTML=`
+
+<a href="${safeText(link)}">
+
+<div class="photo">
+${imageHTML}
+${countHTML}
+</div>
+
+<div class="info">
+
+<h3>${safeText(name)}</h3>
+
+<div class="price">
+Rs. ${price.toLocaleString("en-PK")}
+${oldHTML}
+</div>
+
+<p class="tag">${safeText(description)}</p>
+
+${discountHTML}
+
+<span class="buy">VIEW PRODUCT</span>
+
+</div>
+
+</a>
+
+`;
+
+return card;
+
+}
+
+
+// DISPLAY PRODUCTS
+
+function displayProducts(products){
+
+const grid=document.getElementById("productGrid");
+grid.innerHTML="";
+
+if(!products.length){
+
+grid.innerHTML=`
+<div class="empty">
+<h3>No Men's Shoes Available</h3>
+<p>Admin panel se category <b>Men Shoes</b> select karke product add karein.</p>
+</div>
+`;
+
+return;
+
+}
+
+products.forEach(product=>{
+grid.appendChild(createProductCard(product));
+});
+
+sortProducts();
+searchProducts();
+
+}
+
+
+// LOAD FROM SUPABASE
+
+async function loadMenShoes(){
+
+const grid=document.getElementById("productGrid");
+
+grid.innerHTML='<div class="loading">Loading Men's Shoes...</div>';
+
+try{
+
+let products=[];
+
+if(typeof getSupabaseProducts==="function"){
+
+const result=await getSupabaseProducts();
+
+if(Array.isArray(result)){
+products=result;
+}
+else if(result&&Array.isArray(result.data)){
+products=result.data;
+}
+
+}
+
+
+// LOCAL STORAGE FALLBACK
+
+if(!products.length){
+
+try{
+
+const local=JSON.parse(
+localStorage.getItem("styleProducts")||"[]"
+);
+
+if(Array.isArray(local)){
+products=local;
+}
+
+}catch(error){
+console.error("Local products error:",error);
+}
+
+}
+
+
+// FILTER MEN SHOES
+
+allMenShoes=products.filter(isMenShoes);
+
+displayProducts(allMenShoes);
+
+}catch(error){
+
+console.error("Men shoes loading error:",error);
+
+grid.innerHTML=`
+<div class="error">
+Products load nahi ho sake. Internet aur Supabase settings check karein.
+</div>
+`;
+
+}
+
+}
+
+
+// SEARCH
+
+function searchProducts(){
+
+const query=document.getElementById("searchInput")
+.value.toLowerCase().trim();
+
+document.querySelectorAll("#productGrid .card").forEach(card=>{
+
+card.style.display=
+(card.dataset.name||"").includes(query)?"":"none";
+
+});
+
+}
+
+
+// SORT
+
+function sortProducts(){
+
+const grid=document.getElementById("productGrid");
+const type=document.getElementById("sortSelect").value;
+
+const cards=[...grid.querySelectorAll(".card")];
+
+cards.sort((a,b)=>{
+
+if(type==="low"){
+return Number(a.dataset.price)-Number(b.dataset.price);
+}
+
+if(type==="high"){
+return Number(b.dataset.price)-Number(a.dataset.price);
+}
+
+if(type==="discount"){
+return Number(b.dataset.discount)-Number(a.dataset.discount);
+}
+
+if(type==="popular"){
+return Number(b.dataset.sales)-Number(a.dataset.sales);
+}
+
+return 0;
+
+});
+
+cards.forEach(card=>grid.appendChild(card));
+
+}
+
+
+// CART COUNT
+
+function updateCartCount(){
+
+try{
+
+const cart=JSON.parse(
+localStorage.getItem("styleCart")||"[]"
+);
+
+const count=Array.isArray(cart)
+?cart.reduce((total,item)=>total+Number(item.quantity||1),0)
+:0;
+
+document.getElementById("cartCount").textContent=count;
+
+}catch(error){
+
+document.getElementById("cartCount").textContent="0";
+
+}
+
+}
+
+
+// START
+
+document.getElementById("searchInput")
+.addEventListener("input",searchProducts);
+
+updateCartCount();
+loadMenShoes();
+
+</script>
+
+</body>
+</html>

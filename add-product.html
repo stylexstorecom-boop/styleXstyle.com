@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Product | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#03130e;color:white;font-family:Arial,sans-serif}
+header{
+    background:#071e16;padding:18px 25px;
+    border-bottom:1px solid #00e58a;
+    display:flex;justify-content:space-between;align-items:center
+}
+.logo{color:#00e58a;font-size:22px;font-weight:bold}
+header a{
+    color:#00e58a;text-decoration:none;
+    border:1px solid #126b49;padding:10px 14px;border-radius:6px
+}
+.container{max-width:750px;margin:30px auto;padding:25px}
+h1{color:#00e58a;margin-bottom:10px}
+.subtitle{color:#aaa;margin-bottom:25px}
+form{
+    background:#09251b;border:1px solid #126b49;
+    border-radius:12px;padding:25px
+}
+label{display:block;margin:17px 0 8px;color:#ddd;font-size:14px}
+input,select,textarea{
+    width:100%;padding:13px;background:#03130e;
+    border:1px solid #28634b;border-radius:6px;color:white;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:#00e58a}
+textarea{min-height:100px;resize:vertical}
+.image-upload{
+    border:2px dashed #00e58a;background:#03130e;
+    padding:25px;border-radius:10px;text-align:center;
+    cursor:pointer;color:#00e58a
+}
+.image-upload strong{font-size:35px;display:block}
+#imageInput{display:none}
+.image-help{color:#aaa;font-size:12px;margin-top:9px;line-height:1.6}
+.preview-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));
+    gap:12px;margin-top:18px
+}
+.preview-item{
+    position:relative;background:#03130e;border:1px solid #28634b;
+    border-radius:8px;padding:6px
+}
+.preview-item img{
+    width:100%;height:105px;object-fit:cover;border-radius:5px
+}
+.preview-item small{display:block;color:#00e58a;margin-top:5px;text-align:center}
+.remove-image{
+    position:absolute;right:4px;top:4px;background:#b52b37;
+    color:white;border:0;border-radius:50%;width:25px;height:25px;
+    cursor:pointer;font-weight:bold
+}
+button.save{
+    width:100%;padding:14px;margin-top:24px;
+    background:#00e58a;color:#03130e;border:0;border-radius:6px;
+    font-size:16px;font-weight:bold;cursor:pointer
+}
+button.save:disabled{opacity:.5;cursor:not-allowed}
+.message{margin-top:15px;text-align:center;color:#00e58a;line-height:1.5}
+.message.error{color:#ff7777}
+@media(max-width:500px){
+    header{gap:10px;flex-wrap:wrap}
+    .container{padding:15px}
+    form{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STYLE X STORE</div>
+    <a href="products.html">← Products</a>
+</header>
+
+<div class="container">
+
+<h1>Add New Product</h1>
+<p class="subtitle">Add product details and multiple color pictures.</p>
+
+<form id="productForm">
+
+    <label>Product Pictures *</label>
+
+    <label for="imageInput" class="image-upload">
+        <strong>+</strong>
+        Click here to select multiple pictures
+    </label>
+
+    <input type="file" id="imageInput" accept="image/*" multiple>
+
+    <p class="image-help">
+        Select 4–5 or more pictures together. Each image can show a different color.
+        Maximum 5 MB per original image.
+    </p>
+
+    <div class="preview-grid" id="previewGrid"></div>
+
+    <label>Product Name *</label>
+    <input type="text" id="name" placeholder="Enter product name" required>
+
+    <label>Category *</label>
+    <select id="category" required>
+        <option value="">Select Category</option>
+        <option>Men</option>
+        <option>Women</option>
+        <option>Boys</option>
+        <option>Girls</option>
+        <option>Men Shoes</option>
+        <option>Women Shoes</option>
+    </select>
+
+    <label>Product Price (Rs.) *</label>
+    <input type="number" id="price" min="1" step="0.01" required>
+
+    <label>Product Description</label>
+    <textarea id="description" placeholder="Write product details..."></textarea>
+
+    <label>Available Sizes</label>
+    <input type="text" id="sizes" placeholder="S, M, L, XL, XXL">
+
+    <label>Available Colors</label>
+    <input type="text" id="colors" placeholder="Black, White, Red, Blue">
+
+    <p class="image-help">
+        Enter colors in the same order as their pictures.
+        Example: First picture = Black, second = White, third = Red.
+    </p>
+
+    <label>Available Stock *</label>
+    <input type="number" id="stock" min="0" value="1" required>
+
+    <button type="submit" class="save" id="saveButton">
+        SAVE PRODUCT
+    </button>
+
+    <div class="message" id="message"></div>
+
+</form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+
+<script>
+let selectedFiles = [];
+
+const imageInput = document.getElementById("imageInput");
+const previewGrid = document.getElementById("previewGrid");
+const form = document.getElementById("productForm");
+const message = document.getElementById("message");
+const saveButton = document.getElementById("saveButton");
+
+const ADMIN_EMAIL = "admin@stylexstore.com";
+
+function getClient(){
+
+    if(typeof supabaseClient !== "undefined" && supabaseClient){
+        return supabaseClient;
+    }
+
+    if(window.supabaseClient){
+        return window.supabaseClient;
+    }
+
+    return null;
+}
+
+function showMessage(text,isError=false){
+
+    message.textContent = text;
+    message.className = isError ? "message error" : "message";
+
+}
+
+async function checkAdminSession(){
+
+    const client = getClient();
+
+    if(!client){
+        showMessage("Supabase connection nahi mili. config.js check karo.",true);
+        saveButton.disabled = true;
+        return false;
+    }
+
+    try{
+
+        const {data,error} = await client.auth.getSession();
+
+        if(error) throw error;
+
+        const user = data.session?.user;
+
+        if(!user || user.email?.toLowerCase() !== ADMIN_EMAIL){
+
+            showMessage("Admin login session nahi mili. Dobara login karo.",true);
+
+            setTimeout(()=>{
+                window.location.replace("admin.html");
+            },1800);
+
+            return false;
+        }
+
+        return true;
+
+    }catch(error){
+
+        console.error("Admin session error:",error);
+        showMessage("Login verification failed: " + error.message,true);
+        return false;
+
+    }
+}
+
+function renderPreviews(){
+
+    previewGrid.innerHTML = "";
+
+    selectedFiles.forEach((file,index)=>{
+
+        const item = document.createElement("div");
+        item.className = "preview-item";
+
+        const img = document.createElement("img");
+        const imageURL = URL.createObjectURL(file);
+
+        img.src = imageURL;
+        img.onload = ()=>URL.revokeObjectURL(imageURL);
+
+        const number = document.createElement("small");
+        number.textContent = "Picture " + (index+1);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-image";
+        remove.textContent = "×";
+
+        remove.onclick = ()=>{
+            selectedFiles.splice(index,1);
+            renderPreviews();
+        };
+
+        item.appendChild(img);
+        item.appendChild(number);
+        item.appendChild(remove);
+
+        previewGrid.appendChild(item);
+
+    });
+}
+
+imageInput.addEventListener("change",function(){
+
+    const files = Array.from(this.files || []);
+
+    for(const file of files){
+
+        if(!file.type.startsWith("image/")){
+            alert("Only image files are allowed.");
+            continue;
+        }
+
+        if(file.size > 5*1024*1024){
+            alert(file.name + " is larger than 5 MB.");
+            continue;
+        }
+
+        if(selectedFiles.length >= 10){
+            alert("Maximum 10 pictures allowed.");
+            break;
+        }
+
+        selectedFiles.push(file);
+
+    }
+
+    renderPreviews();
+    this.value = "";
+
+});
+
+function splitValues(value){
+
+    return value.split(",").map(v=>v.trim()).filter(Boolean);
+
+}
+
+function compressImage(file){
+
+    return new Promise((resolve,reject)=>{
+
+        const reader = new FileReader();
+
+        reader.onerror = ()=>reject(new Error("Could not read image."));
+
+        reader.onload = ()=>{
+
+            const image = new Image();
+
+            image.onerror = ()=>reject(new Error("Invalid image."));
+
+            image.onload = ()=>{
+
+                const maxSize = 1200;
+
+                let width = image.width;
+                let height = image.height;
+
+                if(width > height && width > maxSize){
+
+                    height = Math.round(height*maxSize/width);
+                    width = maxSize;
+
+                }else if(height > maxSize){
+
+                    width = Math.round(width*maxSize/height);
+                    height = maxSize;
+
+                }
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const context = canvas.getContext("2d");
+
+                context.drawImage(image,0,0,width,height);
+
+                canvas.toBlob(blob=>{
+
+                    if(blob){
+                        resolve(blob);
+                    }else{
+                        reject(new Error("Image compression failed."));
+                    }
+
+                },"image/jpeg",0.82);
+
+            };
+
+            image.src = reader.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+async function cleanupUploadedImages(client,paths){
+
+    if(!paths.length) return;
+
+    try{
+
+        const {error} = await client.storage
+            .from("product-images")
+            .remove(paths);
+
+        if(error){
+            console.warn("Image cleanup failed:",error.message);
+        }
+
+    }catch(error){
+
+        console.warn("Image cleanup error:",error);
+
+    }
+
+}
+
+form.addEventListener("submit",async function(e){
+
+    e.preventDefault();
+
+    const client = getClient();
+
+    if(!client){
+        showMessage("Supabase connected nahi hai. config.js check karo.",true);
+        return;
+    }
+
+    if(selectedFiles.length === 0){
+        showMessage("Please select at least one product picture.",true);
+        return;
+    }
+
+    if(!form.reportValidity()){
+        return;
+    }
+
+    saveButton.disabled = true;
+
+    const uploadedPaths = [];
+    const imageUrls = [];
+
+    try{
+
+        showMessage("Checking admin login...");
+
+        const {data:authData,error:authError} =
+            await client.auth.getSession();
+
+        if(authError) throw authError;
+
+        const adminUser = authData.session?.user;
+
+        if(!adminUser ||
+           adminUser.email?.toLowerCase() !== ADMIN_EMAIL){
+
+            throw new Error("Admin Supabase login session nahi mili. Dobara admin login karo.");
+
+        }
+
+        const productId = "SX" + Date.now();
+
+        const product = {
+
+            id: productId,
+
+            name: document.getElementById("name").value.trim(),
+
+            category: document.getElementById("category").value,
+
+            price: Number(document.getElementById("price").value),
+
+            description: document.getElementById("description").value.trim(),
+
+            sizes: splitValues(document.getElementById("sizes").value),
+
+            colors: splitValues(document.getElementById("colors").value),
+
+            stock: Number(document.getElementById("stock").value)
+
+        };
+
+        if(!product.name || !product.category || product.price <= 0){
+            throw new Error("Please enter valid product details.");
+        }
+
+        for(let i=0;i<selectedFiles.length;i++){
+
+            showMessage(
+                "Preparing picture " + (i+1) + " of " + selectedFiles.length + "..."
+            );
+
+            const blob = await compressImage(selectedFiles[i]);
+
+            const path = productId + "/picture-" + (i+1) + ".jpg";
+
+            showMessage(
+                "Uploading picture " + (i+1) + " of " + selectedFiles.length + "..."
+            );
+
+            const {error:uploadError} = await client.storage
+                .from("product-images")
+                .upload(path,blob,{
+                    contentType:"image/jpeg",
+                    upsert:false
+                });
+
+            if(uploadError){
+                throw new Error("Image upload failed: " + uploadError.message);
+            }
+
+            uploadedPaths.push(path);
+
+            const {data:publicData} = client.storage
+                .from("product-images")
+                .getPublicUrl(path);
+
+            imageUrls.push(publicData.publicUrl);
+
+        }
+
+        product.images = imageUrls;
+        product.image = imageUrls[0];
+
+        showMessage("Saving product details to database...");
+
+        // INSERT without SELECT.
+        // This avoids needing a SELECT permission just to confirm the insert.
+
+        const {error:insertError} = await client
+            .from("products")
+            .insert([product]);
+
+        if(insertError){
+
+            throw new Error(
+                "Product database save failed: " + insertError.message
+            );
+
+        }
+
+        // Save local copy after successful database insert
+
+        let existing = [];
+
+        try{
+
+            existing = JSON.parse(
+                localStorage.getItem("styleProducts") || "[]"
+            );
+
+            if(!Array.isArray(existing)){
+                existing = [];
+            }
+
+        }catch(error){
+
+            existing = [];
+
+        }
+
+        existing.unshift(product);
+
+        localStorage.setItem(
+            "styleProducts",
+            JSON.stringify(existing)
+        );
+
+        showMessage(
+            "Product saved successfully with " + imageUrls.length + " pictures!"
+        );
+
+        form.reset();
+        selectedFiles = [];
+        renderPreviews();
+
+    }catch(error){
+
+        console.error("Product upload error:",error);
+
+        await cleanupUploadedImages(client,uploadedPaths);
+
+        showMessage(
+            "Error: " + (error.message || "Product could not be saved."),
+            true
+        );
+
+    }finally{
+
+        saveButton.disabled = false;
+
+    }
+
+});
+
+// Verify admin login when page opens
+checkAdminSession();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Shoes | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+    --bg:#050b08;
+    --panel:#0c1911;
+    --header:#14251a;
+    --green:#52ff91;
+    --border:#263b2d;
+    --muted:#a5b5a9;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+.topbar{
+    background:var(--green);
+    color:#061109;
+    text-align:center;
+    padding:10px;
+    font-weight:bold;
+}
+
+header{
+    background:var(--header);
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span,.green{color:var(--green)}
+
+.search{
+    display:flex;
+    gap:7px;
+    flex:1;
+    max-width:420px;
+}
+
+.search input{
+    width:100%;
+    min-width:0;
+    padding:12px;
+    background:#08120b;
+    border:1px solid var(--border);
+    color:white;
+    border-radius:5px;
+    outline:none;
+}
+
+.search input:focus{
+    border-color:var(--green);
+}
+
+button,.sort{
+    padding:11px 15px;
+    background:var(--green);
+    color:#061109;
+    border:0;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+nav{
+    background:#0a130d;
+    padding:15px 5%;
+    display:flex;
+    gap:23px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+}
+
+nav a{
+    color:#ddd;
+    font-size:14px;
+}
+
+nav a:hover,nav a.active{
+    color:var(--green);
+}
+
+.hero{
+    min-height:280px;
+    background:
+    linear-gradient(90deg,#000e,#0005),
+    url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=1400')
+    center/cover;
+    display:flex;
+    align-items:center;
+    padding:45px 7%;
+}
+
+.hero h1{
+    font-size:45px;
+    margin:0;
+}
+
+.hero p{
+    color:#ddd;
+    font-size:16px;
+}
+
+.section{
+    padding:40px 5%;
+}
+
+.head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.head h2{
+    margin:0;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;
+}
+
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:9px;
+    overflow:hidden;
+    transition:.3s;
+    min-width:0;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:var(--green);
+}
+
+.photo{
+    height:240px;
+    background:#14251a;
+    position:relative;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.photo-count{
+    position:absolute;
+    right:9px;
+    bottom:9px;
+    background:#000c;
+    color:var(--green);
+    padding:6px 9px;
+    border-radius:5px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.info{
+    padding:15px;
+}
+
+.info h3{
+    font-size:16px;
+    margin:0 0 10px;
+}
+
+.price{
+    color:var(--green);
+    font-size:19px;
+    font-weight:bold;
+}
+
+.old{
+    color:#888;
+    text-decoration:line-through;
+    font-size:13px;
+    margin-left:7px;
+}
+
+.tag{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.5;
+}
+
+.empty{
+    display:none;
+    text-align:center;
+    padding:40px 15px;
+    color:var(--muted);
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+footer{
+    background:var(--header);
+    text-align:center;
+    padding:25px;
+    color:#999;
+    margin-top:30px;
+    border-top:1px solid var(--border);
+}
+
+@media(max-width:1000px){
+    .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:750px){
+    .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .photo{height:210px}
+}
+
+@media(max-width:500px){
+    header{padding:15px 4%}
+    .logo{font-size:21px}
+    .search{order:3;max-width:none;flex-basis:100%}
+    nav{gap:15px}
+    .hero{min-height:220px;padding:30px 5%}
+    .hero h1{font-size:32px}
+    .section{padding:30px 4%}
+    .products{gap:12px}
+    .photo{height:165px}
+    .info{padding:11px}
+    .info h3{font-size:14px}
+    .price{font-size:16px}
+    .old{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    STYLE X STORE — PREMIUM FOOTWEAR COLLECTION
+</div>
+
+<header>
+
+<a href="index.html" class="logo">
+    STYLE <span>X</span> STORE
+</a>
+
+<div class="search">
+    <input id="searchInput" placeholder="Search women's shoes..." oninput="searchProducts()">
+    <button onclick="searchProducts()">Search</button>
+</div>
+
+<a href="cart.html">🛒 Cart <span id="cartCount">0</span></a>
+
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="men.html">Men</a>
+    <a href="women.html">Women</a>
+    <a href="boys.html">Boys</a>
+    <a href="girls.html">Girls</a>
+    <a href="men-shoes.html">Men Shoes</a>
+    <a href="women-shoes.html" class="active">Women Shoes</a>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>WOMEN'S <span class="green">SHOES</span></h1>
+        <p>Elegant footwear for every moment and every style.</p>
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="head">
+        <h2>Women's <span class="green">Footwear</span></h2>
+
+        <select class="sort" id="sortSelect" onchange="sortProducts()">
+            <option value="default">Sort Products</option>
+            <option value="low">Lowest Price</option>
+            <option value="high">Highest Price</option>
+            <option value="popular">Most Wanted</option>
+        </select>
+    </div>
+
+    <div class="products" id="productGrid"></div>
+
+    <div class="empty" id="emptyMessage">
+        <h3>No Women's Shoes Found</h3>
+        <p>Abhi is category mein koi product available nahi hai.</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 STYLE X STORE. All Rights Reserved.
+</footer>
+
+
+<!-- SUPABASE + STORE SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+
+<script>
+
+// PRODUCT DATA
+let allWomenShoes = [];
+
+
+// SAFE TEXT
+function safeText(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+
+// GET PRODUCT IMAGES
+function getProductImages(product){
+
+    let images = product.images || [];
+
+    if(typeof images === "string"){
+        try{
+            images = JSON.parse(images);
+        }catch(error){
+            images = [images];
+        }
+    }
+
+    if(!Array.isArray(images)){
+        images = [images];
+    }
+
+    images = images.map(item => {
+
+        if(typeof item === "string") return item;
+
+        if(item && typeof item === "object"){
+            return item.url || item.image || item.src || item.path || "";
+        }
+
+        return "";
+    }).filter(Boolean);
+
+    if(images.length === 0 && product.image){
+        images.push(product.image);
+    }
+
+    return images;
+}
+
+
+// CATEGORY MATCHING
+function isWomenShoes(product){
+
+    const category = String(product.category || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[-_]/g," ");
+
+    const acceptedCategories = [
+        "women shoes",
+        "womens shoes",
+        "women shoe",
+        "womens shoe",
+        "women footwear",
+        "womens footwear"
+    ];
+
+    return acceptedCategories.includes(category);
+}
+
+
+// LOAD PRODUCTS FROM SUPABASE
+async function loadWomenShoes(){
+
+    const grid = document.getElementById("productGrid");
+
+    grid.innerHTML = `
+        <p style="color:#52ff91;grid-column:1/-1;text-align:center">
+            Loading Women's Shoes...
+        </p>
+    `;
+
+    let products = [];
+
+    try{
+
+        if(typeof getSupabaseProducts === "function"){
+
+            const result = await getSupabaseProducts();
+
+            if(Array.isArray(result)){
+                products = result;
+            }
+            else if(result && Array.isArray(result.data)){
+                products = result.data;
+            }
+        }
+
+    }catch(error){
+
+        console.error("Supabase product loading error:",error);
+
+    }
+
+
+    // LOCAL STORAGE FALLBACK
+    if(products.length === 0){
+
+        try{
+            products = JSON.parse(
+                localStorage.getItem("styleProducts") || "[]"
+            );
+        }catch(error){
+            products = [];
+        }
+
+    }
+
+
+    allWomenShoes = products.filter(isWomenShoes);
+
+    renderProducts();
+
+    updateCartCount();
+
+}
+
+
+// DISPLAY PRODUCTS
+function renderProducts(){
+
+    const grid = document.getElementById("productGrid");
+
+    grid.innerHTML = "";
+
+    allWomenShoes.forEach(product => {
+
+        const price = Number(product.price) || 0;
+
+        const images = getProductImages(product);
+
+        const firstImage = images[0] || "";
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        card.dataset.name = (
+            String(product.name || "") + " " +
+            String(product.description || "")
+        ).toLowerCase();
+
+        card.dataset.price = price;
+
+        card.dataset.sales = Number(product.sales) || 0;
+
+        const link = document.createElement("a");
+
+        link.href = "product.html?id=" +
+            encodeURIComponent(product.id);
+
+        const photo = document.createElement("div");
+
+        photo.className = "photo";
+
+        const img = document.createElement("img");
+
+        img.src = firstImage;
+        img.alt = product.name || "Women's Shoes";
+        img.loading = "lazy";
+
+        photo.appendChild(img);
+
+        if(images.length > 1){
+
+            const count = document.createElement("span");
+
+            count.className = "photo-count";
+
+            count.textContent = images.length + " Photos";
+
+            photo.appendChild(count);
+
+        }
+
+        const info = document.createElement("div");
+
+        info.className = "info";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = product.name || "Women's Shoes";
+
+        const priceDiv = document.createElement("div");
+
+        priceDiv.className = "price";
+
+        priceDiv.textContent =
+            "Rs. " + price.toLocaleString("en-PK");
+
+        const description = document.createElement("p");
+
+        description.className = "tag";
+
+        description.textContent =
+            product.description || "Women's Shoes Collection";
+
+        info.appendChild(heading);
+        info.appendChild(priceDiv);
+        info.appendChild(description);
+
+        link.appendChild(photo);
+        link.appendChild(info);
+
+        card.appendChild(link);
+
+        grid.appendChild(card);
+
+    });
+
+    searchProducts();
+
+    sortProducts();
+
+}
+
+
+// SEARCH PRODUCTS
+function searchProducts(){
+
+    const q = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const cards = document.querySelectorAll(".card");
+
+    let visible = 0;
+
+    cards.forEach(card => {
+
+        const name = card.dataset.name || "";
+
+        const matched = name.includes(q);
+
+        card.style.display = matched ? "" : "none";
+
+        if(matched) visible++;
+
+    });
+
+    document.getElementById("emptyMessage").style.display =
+        visible === 0 ? "block" : "none";
+
+}
+
+
+// SORT PRODUCTS
+function sortProducts(){
+
+    const grid = document.getElementById("productGrid");
+
+    const cards = [...grid.querySelectorAll(".card")];
+
+    const type = document.getElementById("sortSelect").value;
+
+    cards.sort((a,b)=>{
+
+        if(type === "low"){
+            return Number(a.dataset.price) - Number(b.dataset.price);
+        }
+
+        if(type === "high"){
+            return Number(b.dataset.price) - Number(a.dataset.price);
+        }
+
+        if(type === "popular"){
+            return Number(b.dataset.sales) - Number(a.dataset.sales);
+        }
+
+        return 0;
+
+    });
+
+    cards.forEach(card => grid.appendChild(card));
+
+}
+
+
+// CART COUNT
+function updateCartCount(){
+
+    try{
+
+        const cart = JSON.parse(
+            localStorage.getItem("styleCart") || "[]"
+        );
+
+        let count = 0;
+
+        if(Array.isArray(cart)){
+            count = cart.reduce((total,item)=>{
+                return total + (Number(item.quantity) || 1);
+            },0);
+        }
+
+        document.getElementById("cartCount").textContent = count;
+
+    }catch(error){
+
+        document.getElementById("cartCount").textContent = "0";
+
+    }
+
+}
+
+
+// RUN
+loadWomenShoes();
+
+</script>
+
+</body>
+</html>

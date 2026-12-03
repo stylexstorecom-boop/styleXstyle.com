@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | STYLE X STORE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#050b08;
+  --panel:#0c1911;
+  --green:#52ff91;
+  --border:#263b2d;
+  --muted:#a9b8ad;
+}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.login-box{
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:35px 28px;
+  box-shadow:0 10px 45px #000;
+}
+
+.logo{
+  text-align:center;
+  font-size:27px;
+  font-weight:bold;
+  color:var(--green);
+  margin-bottom:12px;
+}
+
+.admin-label{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:28px;
+}
+
+h2{text-align:center;margin-bottom:25px}
+
+label{
+  display:block;
+  margin:15px 0 8px;
+  color:#ddd;
+  font-size:14px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  background:#050b08;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+  font-size:15px;
+}
+
+input:focus{border-color:var(--green)}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:25px;
+  background:var(--green);
+  color:#06100a;
+  border:0;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.message{
+  text-align:center;
+  margin-top:15px;
+  color:#ff7777;
+  font-size:14px;
+  min-height:20px;
+  overflow-wrap:anywhere;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:24px;
+  color:var(--green);
+  text-decoration:none;
+}
+
+@media(max-width:480px){
+  .login-box{padding:30px 22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <div class="logo">STYLE X STORE</div>
+  <div class="admin-label">ADMINISTRATION PANEL</div>
+
+  <h2>Admin Login</h2>
+
+  <form id="adminLoginForm">
+
+    <label for="adminEmail">Admin Email</label>
+    <input
+      type="email"
+      id="adminEmail"
+      placeholder="Enter admin email"
+      autocomplete="username"
+      required
+    >
+
+    <label for="adminPassword">Password</label>
+    <input
+      type="password"
+      id="adminPassword"
+      placeholder="Enter password"
+      autocomplete="current-password"
+      required
+    >
+
+    <button type="submit" id="loginButton">
+      LOGIN TO ADMIN
+    </button>
+
+  </form>
+
+  <div class="message" id="message"></div>
+
+  <a href="index.html" class="back">← Back to Store</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+
+<script>
+const ADMIN_EMAIL = "admin@stylexstore.com";
+
+function getSupabaseClient(){
+
+  if(typeof supabaseClient !== "undefined"){
+    return supabaseClient;
+  }
+
+  if(window.supabaseClient){
+    return window.supabaseClient;
+  }
+
+  return null;
+}
+
+const form = document.getElementById("adminLoginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+
+form.addEventListener("submit", async function(e){
+
+  e.preventDefault();
+
+  const email = document.getElementById("adminEmail")
+    .value.trim().toLowerCase();
+
+  const password = document.getElementById("adminPassword").value;
+
+  message.style.color = "#ff7777";
+
+  if(email !== ADMIN_EMAIL){
+    message.textContent = "This email is not authorized as admin.";
+    return;
+  }
+
+  const client = getSupabaseClient();
+
+  if(!client){
+    message.textContent =
+      "Supabase client not found. Check js/config.js.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+  message.textContent = "Verifying admin account...";
+
+  try{
+
+    const {data,error} = await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if(error){
+      throw error;
+    }
+
+    if(!data.user ||
+       data.user.email.toLowerCase() !== ADMIN_EMAIL){
+
+      await client.auth.signOut();
+
+      throw new Error("Unauthorized admin account.");
+    }
+
+    sessionStorage.setItem("styleAdminLoggedIn","true");
+
+    message.style.color = "#52ff91";
+    message.textContent = "Login successful! Opening dashboard...";
+
+    window.location.replace("dashboard.html");
+
+  }catch(error){
+
+    console.error("Admin login error:",error);
+
+    message.style.color = "#ff7777";
+    message.textContent = error.message ||
+      "Login failed. Please try again.";
+
+    button.disabled = false;
+    button.textContent = "LOGIN TO ADMIN";
+
+  }
+
+});
+</script>
+
+</body>
+</html>

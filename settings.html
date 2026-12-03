@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050b08;
+  --panel:#0c1911;
+  --panel2:#102319;
+  --green:#52ff91;
+  --darkgreen:#163d27;
+  --border:#263b2d;
+  --muted:#a9b8ad;
+}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{
+  background:#08120c;border-bottom:1px solid var(--green);
+  padding:18px 5%;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px
+}
+.logo{color:var(--green);font-size:22px;font-weight:bold}
+header a{color:var(--green);text-decoration:none}
+.container{width:92%;max-width:1000px;margin:30px auto}
+h1{color:var(--green);margin-bottom:22px}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;padding:23px;margin-bottom:22px
+}
+.panel h2{color:var(--green);margin-bottom:20px;font-size:20px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px
+}
+.field label{display:block;color:var(--muted);margin-bottom:8px;font-size:13px}
+input,textarea,select{
+  width:100%;padding:12px;background:#07100a;
+  border:1px solid var(--border);color:white;border-radius:6px;
+  outline:none;font-family:Arial,sans-serif
+}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+textarea{resize:vertical;min-height:90px}
+button{
+  border:0;padding:12px 17px;border-radius:5px;
+  cursor:pointer;font-weight:bold
+}
+.green{background:var(--green);color:#061109}
+.dark{background:#263b2d;color:white}
+.danger{background:#9b2929;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{color:#91a397;font-size:13px;line-height:1.6;margin-top:12px}
+.message{color:var(--green);margin-top:14px;display:none;line-height:1.6}
+.warning{
+  background:#332710;border:1px solid #755a1d;
+  color:#ffe09a;padding:14px;border-radius:7px;
+  line-height:1.6;font-size:13px
+}
+.payment-card{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:8px;padding:17px;margin-bottom:15px
+}
+.payment-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:15px
+}
+.payment-heading strong{color:var(--green);font-size:15px}
+.toggle{
+  display:flex;align-items:center;gap:8px;
+  color:#ddd;font-size:13px;cursor:pointer
+}
+.toggle input{
+  width:18px;height:18px;accent-color:var(--green);cursor:pointer
+}
+.payment-fields{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px
+}
+.status{
+  display:inline-block;padding:7px 11px;border-radius:5px;
+  background:#102319;color:var(--green);font-size:12px
+}
+@media(max-width:600px){
+  .container{width:94%;margin:20px auto}
+  .panel{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">STYLE X STORE</div>
+  <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+<h1>Store Settings</h1>
+<p class="note" style="margin-top:-12px;margin-bottom:20px">
+  Database status: <span class="status" id="databaseStatus">Checking...</span>
+</p>
+
+<form id="settingsForm">
+
+  <div class="panel">
+    <h2>Store Information</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Store Name</label>
+        <input type="text" id="storeName" required>
+      </div>
+      <div class="field">
+        <label>Store Email</label>
+        <input type="email" id="storeEmail">
+      </div>
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="storePhone">
+      </div>
+      <div class="field">
+        <label>Currency</label>
+        <select id="currency">
+          <option value="PKR">PKR - Pakistani Rupee</option>
+          <option value="USD">USD - US Dollar</option>
+          <option value="GBP">GBP - British Pound</option>
+          <option value="AED">AED - UAE Dirham</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Delivery Charges</label>
+        <input type="number" id="deliveryCharges" min="0">
+      </div>
+      <div class="field">
+        <label>Free Delivery Above</label>
+        <input type="number" id="freeDelivery" min="0">
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label>Store Address</label>
+      <textarea id="storeAddress"></textarea>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Social Media Links</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Facebook URL</label>
+        <input type="url" id="facebook">
+      </div>
+      <div class="field">
+        <label>Instagram URL</label>
+        <input type="url" id="instagram">
+      </div>
+      <div class="field">
+        <label>WhatsApp Number</label>
+        <input type="tel" id="whatsapp">
+      </div>
+      <div class="field">
+        <label>TikTok URL</label>
+        <input type="url" id="tiktok">
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Payment Methods</h2>
+    <p class="note">Payment methods ko ON/OFF karo aur account details enter karo.</p>
+
+    <div class="payment-card">
+      <div class="payment-heading">
+        <strong>Cash on Delivery</strong>
+        <label class="toggle"><input type="checkbox" id="payCOD"> Enable</label>
+      </div>
+      <p class="note">Customer parcel receive karte waqt cash pay karega.</p>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-heading">
+        <strong>JazzCash</strong>
+        <label class="toggle"><input type="checkbox" id="payJazzCash"> Enable</label>
+      </div>
+      <div class="payment-fields">
+        <div class="field"><label>Account Title</label><input id="jazzTitle"></div>
+        <div class="field"><label>JazzCash Number</label><input id="jazzNumber" placeholder="03XXXXXXXXX"></div>
+      </div>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-heading">
+        <strong>Easypaisa</strong>
+        <label class="toggle"><input type="checkbox" id="payEasypaisa"> Enable</label>
+      </div>
+      <div class="payment-fields">
+        <div class="field"><label>Account Title</label><input id="easyTitle"></div>
+        <div class="field"><label>Easypaisa Number</label><input id="easyNumber" placeholder="03XXXXXXXXX"></div>
+      </div>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-heading">
+        <strong>Bank Transfer</strong>
+        <label class="toggle"><input type="checkbox" id="payBank"> Enable</label>
+      </div>
+      <div class="payment-fields">
+        <div class="field"><label>Bank Name</label><input id="bankName"></div>
+        <div class="field"><label>Account Title</label><input id="bankTitle"></div>
+        <div class="field"><label>IBAN / Account Number</label><input id="bankIBAN"></div>
+      </div>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-heading">
+        <strong>Debit / Credit Card</strong>
+        <label class="toggle"><input type="checkbox" id="payCard"> Enable</label>
+      </div>
+      <p class="note">Card payments ke liye official payment gateway zaroori hai.</p>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-heading">
+        <strong>SadaPay</strong>
+        <label class="toggle"><input type="checkbox" id="paySadaPay"> Enable</label>
+      </div>
+      <div class="payment-fields">
+        <div class="field"><label>Account Title</label><input id="sadaTitle"></div>
+        <div class="field"><label>SadaPay Number</label><input id="sadaNumber"></div>
+      </div>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-heading">
+        <strong>NayaPay</strong>
+        <label class="toggle"><input type="checkbox" id="payNayaPay"> Enable</label>
+      </div>
+      <div class="payment-fields">
+        <div class="field"><label>Account Title</label><input id="nayaTitle"></div>
+        <div class="field"><label>NayaPay Number</label><input id="nayaNumber"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Default Payment Method</label>
+      <select id="paymentMethod">
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="JazzCash">JazzCash</option>
+        <option value="Easypaisa">Easypaisa</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Debit/Credit Card">Debit/Credit Card</option>
+        <option value="SadaPay">SadaPay</option>
+        <option value="NayaPay">NayaPay</option>
+      </select>
+    </div>
+
+    <div class="warning" style="margin-top:18px">
+      Important: Payment method ON karne se automatic payment receive nahi hogi.
+      Online payment ke liye official merchant/gateway integration aur verification zaroori hai.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Store Preferences</h2>
+    <div class="field">
+      <label>Store Status</label>
+      <select id="storeStatus">
+        <option value="open">Open</option>
+        <option value="closed">Temporarily Closed</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Save Settings</h2>
+    <button type="submit" class="green" id="saveButton">Save All Settings</button>
+    <button type="button" class="dark" onclick="loadSettings()">Reset Form</button>
+    <p class="message" id="successMessage"></p>
+  </div>
+
+</form>
+
+<div class="panel">
+  <h2>Data Management</h2>
+  <div class="warning">
+    Warning: Data clear karne se browser mein saved products, orders,
+    customers, coupons aur reviews delete ho sakte hain. Ye action undo nahi ho sakta.
+    Ye option Supabase database ko delete nahi karta.
+  </div>
+  <div class="actions">
+    <button type="button" class="danger" onclick="clearStoreData()">Clear Local Store Data</button>
+  </div>
+  <p class="note">Admin login session clear nahi hoga.</p>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+
+<script>
+/* ADMIN PAGE CHECK */
+if(sessionStorage.getItem("styleAdminLoggedIn") !== "true"){
+  window.location.replace("admin.html");
+}
+
+const defaults = {
+  storeName:"STYLE X STORE",
+  storeEmail:"",
+  storePhone:"",
+  currency:"PKR",
+  deliveryCharges:200,
+  freeDelivery:3000,
+  storeAddress:"",
+  facebook:"",
+  instagram:"",
+  whatsapp:"",
+  tiktok:"",
+  storeStatus:"open",
+  paymentMethod:"Cash on Delivery",
+  defaultPayment:"COD",
+  paymentMethods:{
+    COD:true,
+    JazzCash:false,
+    Easypaisa:false,
+    BankTransfer:false,
+    Card:false,
+    SadaPay:false,
+    NayaPay:false
+  },
+  paymentDetails:{}
+};
+
+const methodFields = {
+  COD:"payCOD",
+  JazzCash:"payJazzCash",
+  Easypaisa:"payEasypaisa",
+  BankTransfer:"payBank",
+  Card:"payCard",
+  SadaPay:"paySadaPay",
+  NayaPay:"payNayaPay"
+};
+
+const paymentLabels = {
+  COD:"Cash on Delivery",
+  JazzCash:"JazzCash",
+  Easypaisa:"Easypaisa",
+  BankTransfer:"Bank Transfer",
+  Card:"Debit/Credit Card",
+  SadaPay:"SadaPay",
+  NayaPay:"NayaPay"
+};
+
+const detailIds = [
+  "jazzTitle","jazzNumber",
+  "easyTitle","easyNumber",
+  "bankName","bankTitle","bankIBAN",
+  "sadaTitle","sadaNumber",
+  "nayaTitle","nayaNumber"
+];
+
+function localSettings(){
+  try{
+    return JSON.parse(localStorage.getItem("styleSettings")) || {};
+  }catch(error){
+    return {};
+  }
+}
+
+function getClient(){
+  return window.supabaseClient || null;
+}
+
+function showMessage(message,success){
+  const box=document.getElementById("successMessage");
+  box.textContent=message;
+  box.style.color=success ? "#52ff91" : "#ff8b8b";
+  box.style.display="block";
+}
+
+function setDatabaseStatus(message){
+  document.getElementById("databaseStatus").textContent=message;
+}
+
+function mergeSettings(saved){
+  return {
+    ...defaults,
+    ...(saved || {}),
+    paymentMethods:{
+      ...defaults.paymentMethods,
+      ...((saved || {}).paymentMethods || {})
+    },
+    paymentDetails:{
+      ...((saved || {}).paymentDetails || {})
+    }
+  };
+}
+
+function fillForm(settings){
+  const data=mergeSettings(settings);
+
+  [
+    "storeName","storeEmail","storePhone","currency",
+    "deliveryCharges","freeDelivery","storeAddress",
+    "facebook","instagram","whatsapp","tiktok",
+    "storeStatus","paymentMethod"
+  ].forEach(id=>{
+    const field=document.getElementById(id);
+    if(field) field.value=data[id] ?? "";
+  });
+
+  Object.entries(methodFields).forEach(([key,id])=>{
+    document.getElementById(id).checked=!!data.paymentMethods[key];
+  });
+
+  detailIds.forEach(id=>{
+    document.getElementById(id).value=data.paymentDetails[id] || "";
+  });
+}
+
+async function loadSettings(){
+  document.getElementById("successMessage").style.display="none";
+
+  const local=localSettings();
+  fillForm(local);
+
+  const client=getClient();
+
+  if(!client){
+    setDatabaseStatus("Offline - Local Backup");
+    return;
+  }
+
+  try{
+    const {data,error}=await client
+      .from("store_settings")
+      .select("settings")
+      .eq("id","main")
+      .maybeSingle();
+
+    if(error) throw error;
+
+    if(data && data.settings){
+      const combined=mergeSettings(data.settings);
+      localStorage.setItem("styleSettings",JSON.stringify(combined));
+      fillForm(combined);
+      setDatabaseStatus("Connected - Settings Loaded");
+    }else{
+      setDatabaseStatus("Connected - No Saved Settings");
+    }
+
+  }catch(error){
+    console.error("Settings loading error:",error);
+    setDatabaseStatus("Database Read Error");
+    showMessage("Supabase se settings load nahi hui: "+error.message,false);
+  }
+}
+
+function collectSettings(){
+  const old=mergeSettings(localSettings());
+
+  const paymentMethods={};
+
+  Object.entries(methodFields).forEach(([key,id])=>{
+    paymentMethods[key]=document.getElementById(id).checked;
+  });
+
+  const paymentDetails={};
+
+  detailIds.forEach(id=>{
+    paymentDetails[id]=document.getElementById(id).value.trim();
+  });
+
+  const paymentMethod=document.getElementById("paymentMethod").value;
+
+  const defaultPayment=Object.keys(paymentLabels).find(
+    key=>paymentLabels[key]===paymentMethod
+  ) || "COD";
+
+  return {
+    ...old,
+    storeName:document.getElementById("storeName").value.trim(),
+    storeEmail:document.getElementById("storeEmail").value.trim(),
+    storePhone:document.getElementById("storePhone").value.trim(),
+    currency:document.getElementById("currency").value,
+    deliveryCharges:Number(document.getElementById("deliveryCharges").value || 0),
+    freeDelivery:Number(document.getElementById("freeDelivery").value || 0),
+    storeAddress:document.getElementById("storeAddress").value.trim(),
+    facebook:document.getElementById("facebook").value.trim(),
+    instagram:document.getElementById("instagram").value.trim(),
+    whatsapp:document.getElementById("whatsapp").value.trim(),
+    tiktok:document.getElementById("tiktok").value.trim(),
+    storeStatus:document.getElementById("storeStatus").value,
+    paymentMethod,
+    defaultPayment,
+    paymentMethods,
+    paymentDetails
+  };
+}
+
+async function saveSettings(event){
+  event.preventDefault();
+
+  const settings=collectSettings();
+
+  if(settings.deliveryCharges<0 || settings.freeDelivery<0){
+    showMessage("Delivery charges aur free delivery amount valid enter karo.",false);
+    return;
+  }
+
+  const enabled=Object.keys(settings.paymentMethods).filter(
+    key=>settings.paymentMethods[key]
+  );
+
+  if(enabled.length===0){
+    showMessage("Kam az kam aik payment method ON karo.",false);
+    return;
+  }
+
+  if(!settings.paymentMethods[settings.defaultPayment]){
+    showMessage("Default payment method ko pehle ON karo.",false);
+    return;
+  }
+
+  // Local backup
+  localStorage.setItem("styleSettings",JSON.stringify(settings));
+
+  const client=getClient();
+
+  if(!client){
+    setDatabaseStatus("Offline - Local Backup Saved");
+    showMessage("Settings browser mein save ho gayi hain. Supabase connection available nahi.",false);
+    return;
+  }
+
+  const button=document.getElementById("saveButton");
+  button.disabled=true;
+  button.textContent="Saving...";
+
+  try{
+    const {data:sessionData,error:sessionError}=await client.auth.getSession();
+
+    if(sessionError) throw sessionError;
+
+    const user=sessionData.session?.user;
+
+    if(!user){
+      throw new Error(
+        "Supabase Auth login required. Current sessionStorage admin login database save ke liye enough nahi hai."
+      );
+    }
+
+    const adminEmail=(STORE_CONFIG.adminEmail || "").toLowerCase();
+
+    if((user.email || "").toLowerCase()!==adminEmail){
+      throw new Error("Sirf configured admin email settings save kar sakta hai.");
+    }
+
+    const {error}=await client
+      .from("store_settings")
+      .upsert({
+        id:"main",
+        settings:settings,
+        updated_at:new Date().toISOString()
+      },{onConflict:"id"});
+
+    if(error) throw error;
+
+    setDatabaseStatus("Connected - Settings Saved");
+    showMessage("Settings successfully Supabase aur browser dono mein save ho gayi hain!",true);
+
+  }catch(error){
+    console.error("Settings saving error:",error);
+    setDatabaseStatus("Save Failed");
+    showMessage(
+      "Local backup save ho gaya, lekin Supabase save nahi hua: "+error.message,
+      false
+    );
+  }finally{
+    button.disabled=false;
+    button.textContent="Save All Settings";
+  }
+}
+
+document.getElementById("settingsForm").addEventListener("submit",saveSettings);
+
+function clearStoreData(){
+  const confirmed=confirm(
+    "Kya tum browser ka local store data clear karna chahte ho? Supabase data delete nahi hoga."
+  );
+
+  if(!confirmed)return;
+
+  [
+    "styleProducts",
+    "styleOrders",
+    "styleUsers",
+    "styleCart",
+    "styleWishlist",
+    "styleCoupons",
+    "styleReviews",
+    "styleSettings",
+    "styleLoggedIn"
+  ].forEach(key=>localStorage.removeItem(key));
+
+  alert("Browser ka local store data clear ho gaya. Supabase database safe hai.");
+  fillForm(defaults);
+}
+
+loadSettings();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+
+/* =================================
+   STYLE X STORE - RESPONSIVE CSS
+================================= */
+
+/* TABLETS */
+@media (max-width: 1024px) {
+
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .section {
+    width: 94%;
+  }
+
+  header {
+    padding: 15px 3%;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  .hero {
+    min-height: 340px;
+  }
+
+}
+
+/* SMALL TABLETS */
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cartoon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    width: 94%;
+    min-height: 300px;
+    padding: 25px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* MOBILE PHONES */
+@media (max-width: 480px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  .topbar {
+    font-size: 11px;
+    padding: 8px 5px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .header-actions a {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 260px;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .section {
+    width: 94%;
+    margin: 35px auto;
+  }
+
+  .section-head h2,
+  .section-title h2 {
+    font-size: 23px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-card img {
+    height: 155px;
+  }
+
+  .product-info {
+    padding: 10px;
+  }
+
+  .product-info h3 {
+    font-size: 13px;
+  }
+
+  .product-price {
+    font-size: 16px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .category {
+    height: 140px;
+  }
+
+  .cartoon-card {
+    min-height: 230px;
+    padding: 13px;
+  }
+
+  .cartoon-img {
+    height: 170px;
+  }
+
+  .cartoon-info h3 {
+    font-size: 19px;
+  }
+
+  .cartoon-info p {
+    font-size: 11px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  footer {
+    padding: 30px 5%;
+  }
+
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 350px) {
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 220px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  nav {
+    gap: 8px;
+  }
+
+}

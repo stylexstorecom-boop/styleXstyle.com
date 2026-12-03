@@ -1,0 +1,896 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders | STYLE X STORE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+    --bg:#050b08;
+    --panel:#0c1911;
+    --panel2:#102319;
+    --green:#52ff91;
+    --darkgreen:#163d27;
+    --text:#fff;
+    --muted:#a9b8ad;
+    --border:#263b2d;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+    background:#08120c;
+    padding:20px 7%;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:var(--green);
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+header a:last-child{
+    color:var(--green);
+    font-weight:bold;
+}
+
+header a:hover{opacity:.8}
+
+.topbar{
+    background:var(--green);
+    color:#061109;
+    text-align:center;
+    padding:10px;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.container{
+    max-width:1050px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.page-heading{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.page-heading h1{
+    font-size:32px;
+    margin-bottom:9px;
+}
+
+.page-heading h1 span{color:var(--green)}
+
+.page-heading p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.summary-box{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+}
+
+.summary-box p{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:9px;
+}
+
+.summary-box strong{
+    color:var(--green);
+    font-size:25px;
+}
+
+.order-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:22px;
+    margin-bottom:18px;
+    transition:.2s;
+}
+
+.order-card:hover{
+    border-color:var(--green);
+    transform:translateY(-2px);
+}
+
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+    padding-bottom:16px;
+}
+
+.order-label{
+    color:var(--muted);
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.order-number{
+    color:var(--green);
+    font-weight:bold;
+    margin-top:7px;
+    overflow-wrap:anywhere;
+}
+
+.status{
+    display:inline-block;
+    color:var(--green);
+    background:#163d27;
+    border:1px solid #285b3a;
+    padding:7px 13px;
+    border-radius:20px;
+    font-size:12px;
+    height:max-content;
+    font-weight:bold;
+}
+
+.details{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+    margin-top:20px;
+}
+
+.detail-box p{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.detail-box strong{
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+.amount{color:var(--green)}
+
+.payment-info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 25px;
+    padding:15px 0;
+    margin-top:16px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+    color:var(--muted);
+}
+
+.payment-info strong{color:white}
+
+.items-preview{
+    margin-top:18px;
+}
+
+.items-preview h3{
+    font-size:14px;
+    color:var(--green);
+    margin-bottom:13px;
+}
+
+.product-line{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid #203428;
+}
+
+.product-image{
+    width:55px;
+    height:60px;
+    border-radius:7px;
+    object-fit:cover;
+    background:var(--panel2);
+    border:1px solid var(--border);
+}
+
+.product-info{
+    flex:1;
+    min-width:0;
+}
+
+.product-name{
+    font-size:13px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.product-meta{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:6px;
+    line-height:1.5;
+}
+
+.product-price{
+    color:var(--green);
+    font-size:13px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:18px;
+}
+
+.total-text{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.total-text strong{
+    color:var(--green);
+    font-size:19px;
+    margin-left:5px;
+}
+
+.view-btn{
+    display:inline-block;
+    background:var(--green);
+    color:#061109;
+    padding:12px 18px;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:13px;
+    transition:.2s;
+}
+
+.view-btn:hover{background:#8affb4}
+
+.empty{
+    text-align:center;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:45px 20px;
+}
+
+.empty h2{color:var(--green)}
+
+.empty p{
+    color:var(--muted);
+    margin:12px 0 20px;
+    line-height:1.6;
+}
+
+.loading{
+    text-align:center;
+    color:var(--green);
+    padding:35px;
+}
+
+.error-text{
+    color:#ff7777;
+    text-align:center;
+    padding:20px;
+}
+
+footer{
+    background:#08120c;
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:25px;
+    color:#89978d;
+    margin-top:40px;
+    font-size:13px;
+}
+
+@media(max-width:650px){
+    .details{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:500px){
+    header{padding:17px 5%}
+    .container{padding:15px;margin:25px auto}
+    .order-card{padding:16px}
+    .page-heading h1{font-size:26px}
+    .details{gap:16px 10px}
+    .summary-box{padding:15px}
+    .summary-box strong{font-size:21px}
+    .product-image{width:48px;height:55px}
+    .product-price{font-size:12px}
+    .card-bottom{align-items:stretch}
+    .view-btn{text-align:center;width:100%}
+}
+
+@media print{
+    body{background:white;color:black}
+    header,.topbar,footer,.view-btn{display:none!important}
+    .container{margin:0;padding:10px}
+    .order-card,.summary-box{
+        background:white;
+        color:black;
+        border:1px solid #ccc;
+        break-inside:avoid;
+    }
+    .order-number,.amount,.total-text strong,
+    .status,.summary-box strong{color:black}
+    .details p,.payment-info,.total-text,
+    .product-meta{color:#444}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">STYLE X STORE — YOUR ORDER HISTORY</div>
+
+<header>
+    <a href="index.html" class="logo">STYLE X STORE</a>
+    <a href="profile.html">← My Profile</a>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>MY <span>ORDERS</span></h1>
+        <p>Track your purchases and view your complete order history.</p>
+    </div>
+
+    <div id="orderSummary" class="summary" style="display:none">
+        <div class="summary-box">
+            <p>Total Orders</p>
+            <strong id="totalOrders">0</strong>
+        </div>
+
+        <div class="summary-box">
+            <p>Total Order Value</p>
+            <strong id="totalValue">Rs. 0</strong>
+        </div>
+    </div>
+
+    <div id="ordersList">
+        <div class="loading">Loading your orders...</div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 STYLE X STORE. All Rights Reserved.
+</footer>
+
+
+<!-- REQUIRED SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/checkout.js"></script>
+
+<script>
+
+const ordersList = document.getElementById("ordersList");
+
+
+// ESCAPE HTML
+function escapeHTML(value){
+
+    return String(value ?? "").replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[char];
+    });
+}
+
+
+// FORMAT MONEY
+function money(value){
+
+    if(typeof formatPrice === "function"){
+        return formatPrice(Number(value || 0));
+    }
+
+    return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+}
+
+
+// READ LOCAL STORAGE
+function readJSON(key,fallback){
+
+    try{
+        const value = JSON.parse(localStorage.getItem(key) || "null");
+        return value === null ? fallback : value;
+    }catch(error){
+        return fallback;
+    }
+}
+
+
+// GET LOGGED-IN CUSTOMER
+function getLoggedInCustomer(){
+
+    let loggedIn = null;
+
+    if(
+        typeof getStoreData === "function" &&
+        typeof STORAGE_KEYS !== "undefined"
+    ){
+        loggedIn = getStoreData(STORAGE_KEYS.loggedIn,null);
+    }
+
+    if(!loggedIn){
+        loggedIn = readJSON("styleLoggedIn",null);
+    }
+
+    if(typeof loggedIn === "string"){
+        return {email:loggedIn};
+    }
+
+    return loggedIn && typeof loggedIn === "object"
+        ? loggedIn
+        : null;
+}
+
+
+// NORMALIZE ORDER
+function normalizeOrder(order){
+
+    if(typeof normalizeCheckoutOrder === "function"){
+        return normalizeCheckoutOrder(order);
+    }
+
+    return order;
+}
+
+
+// GET ORDER EMAIL
+function getOrderEmail(order){
+
+    return String(
+        order.customerEmail ||
+        order.email ||
+        (order.customer && order.customer.email) ||
+        ""
+    ).trim().toLowerCase();
+}
+
+
+// GET ORDER ID
+function getOrderId(order){
+
+    return String(
+        order.id ||
+        order.orderId ||
+        order.orderNumber ||
+        ""
+    );
+}
+
+
+// GET ORDER DATE
+function formatDate(order){
+
+    const rawDate =
+        order.createdAt ||
+        order.orderDate ||
+        order.date;
+
+    if(!rawDate) return "Not available";
+
+    const date = new Date(rawDate);
+
+    if(Number.isNaN(date.getTime())){
+        return "Not available";
+    }
+
+    return date.toLocaleString("en-PK",{
+        day:"2-digit",
+        month:"short",
+        year:"numeric",
+        hour:"2-digit",
+        minute:"2-digit"
+    });
+}
+
+
+// GET ORDER STATUS
+function getOrderStatus(order){
+
+    return order.orderStatus || order.status || "Pending";
+}
+
+
+// EMPTY MESSAGE
+function renderEmpty(title,message,buttonText,buttonLink){
+
+    document.getElementById("orderSummary").style.display = "none";
+
+    ordersList.innerHTML = `
+        <div class="empty">
+            <h2>${escapeHTML(title)}</h2>
+            <p>${escapeHTML(message)}</p>
+            <a href="${buttonLink}" class="view-btn">
+                ${escapeHTML(buttonText)}
+            </a>
+        </div>
+    `;
+}
+
+
+// GET PRODUCT IMAGE
+function getProductImage(item){
+
+    return item.image ||
+        item.imageUrl ||
+        (Array.isArray(item.images) ? item.images[0] : "") ||
+        "";
+}
+
+
+// RENDER ORDERS
+function renderOrders(myOrders){
+
+    if(!myOrders.length){
+
+        renderEmpty(
+            "No Orders Found",
+            "You have not placed any orders with this email address yet.",
+            "START SHOPPING",
+            "index.html"
+        );
+
+        return;
+    }
+
+
+    document.getElementById("orderSummary").style.display = "grid";
+
+    document.getElementById("totalOrders").textContent =
+        myOrders.length;
+
+    const totalValue = myOrders.reduce((sum,order)=>{
+
+        return sum + Number(
+            order.total ??
+            order.subtotal ??
+            0
+        );
+
+    },0);
+
+    document.getElementById("totalValue").textContent =
+        money(totalValue);
+
+
+    ordersList.innerHTML = "";
+
+
+    myOrders.forEach(originalOrder=>{
+
+        const order = normalizeOrder(originalOrder) || originalOrder;
+
+        const items = Array.isArray(order.items)
+            ? order.items
+            : [];
+
+        const itemCount = items.reduce((sum,item)=>{
+
+            return sum + (Number(item.quantity) || 1);
+
+        },0);
+
+
+        const orderId = getOrderId(order);
+
+        const status = getOrderStatus(order);
+
+        const paymentMethod =
+            order.paymentMethod ||
+            order.payment ||
+            "COD";
+
+        const paymentStatus =
+            order.paymentStatus ||
+            "Pending";
+
+        const customer = order.customer || {};
+
+        const city = customer.city || "-";
+
+
+        let itemSummary = items.map(item=>{
+
+            const image = getProductImage(item);
+
+            const imageHTML = image
+                ? `<img class="product-image" src="${escapeHTML(image)}" alt="Product" loading="lazy">`
+                : `<div class="product-image"></div>`;
+
+            const name = escapeHTML(item.name || item.title || "Product");
+
+            const size = escapeHTML(item.size || "-");
+
+            const color = escapeHTML(item.color || "-");
+
+            const quantity = Number(item.quantity) || 1;
+
+            const price = Number(item.price || 0);
+
+            return `
+                <div class="product-line">
+
+                    ${imageHTML}
+
+                    <div class="product-info">
+                        <div class="product-name">${name}</div>
+
+                        <div class="product-meta">
+                            Size: ${size} |
+                            Color: ${color} |
+                            Qty: ${quantity}
+                        </div>
+                    </div>
+
+                    <div class="product-price">
+                        ${money(price * quantity)}
+                    </div>
+
+                </div>
+            `;
+
+        }).join("");
+
+
+        const card = document.createElement("div");
+
+        card.className = "order-card";
+
+        card.innerHTML = `
+
+            <div class="order-top">
+
+                <div>
+                    <p class="order-label">ORDER NUMBER</p>
+
+                    <p class="order-number">
+                        ${escapeHTML(orderId || "Order")}
+                    </p>
+                </div>
+
+                <span class="status">
+                    ${escapeHTML(status)}
+                </span>
+
+            </div>
+
+
+            <div class="details">
+
+                <div class="detail-box">
+                    <p>Order Date</p>
+                    <strong>${escapeHTML(formatDate(order))}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <p>Total Items</p>
+                    <strong>${itemCount}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <p>Delivery City</p>
+                    <strong>${escapeHTML(city)}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="payment-info">
+
+                <span>
+                    Payment: <strong>${escapeHTML(paymentMethod)}</strong>
+                </span>
+
+                <span>
+                    Payment Status: <strong>${escapeHTML(paymentStatus)}</strong>
+                </span>
+
+            </div>
+
+
+            <div class="items-preview">
+
+                <h3>ORDER PRODUCTS</h3>
+
+                ${itemSummary || '<p class="product-meta">Product details unavailable.</p>'}
+
+            </div>
+
+
+            <div class="card-bottom">
+
+                <div class="total-text">
+                    ORDER TOTAL:
+                    <strong>${money(order.total)}</strong>
+                </div>
+
+                <a class="view-btn"
+                   href="order-details.html?id=${encodeURIComponent(orderId)}">
+                   VIEW ORDER DETAILS
+                </a>
+
+            </div>
+
+        `;
+
+
+        ordersList.appendChild(card);
+
+    });
+
+}
+
+
+// LOAD CUSTOMER ORDERS
+async function showOrders(){
+
+    const loggedIn = getLoggedInCustomer();
+
+    if(!loggedIn || !loggedIn.email){
+
+        renderEmpty(
+            "Please Login First",
+            "Login to see your orders.",
+            "LOGIN",
+            "login.html"
+        );
+
+        return;
+    }
+
+
+    const customerEmail = String(loggedIn.email)
+        .trim()
+        .toLowerCase();
+
+
+    try{
+
+        let myOrders = [];
+
+
+        // FIRST: LOAD CUSTOMER ORDERS FROM SUPABASE
+        if(typeof getCustomerOrdersOnline === "function"){
+
+            try{
+
+                const onlineOrders =
+                    await getCustomerOrdersOnline(customerEmail);
+
+                if(Array.isArray(onlineOrders)){
+                    myOrders = onlineOrders;
+                }
+
+            }catch(error){
+
+                console.error("Online order loading error:",error);
+
+            }
+        }
+
+
+        // SECOND: LOCAL ORDER HISTORY
+        if(!myOrders.length){
+
+            if(typeof getCustomerOrders === "function"){
+
+                myOrders = getCustomerOrders(customerEmail);
+
+            }else if(typeof getLocalOrders === "function"){
+
+                const localOrders = getLocalOrders();
+
+                myOrders = localOrders.filter(order=>
+                    getOrderEmail(order) === customerEmail
+                );
+
+            }else{
+
+                const localOrders = readJSON("styleOrders",[]);
+
+                myOrders = Array.isArray(localOrders)
+                    ? localOrders.filter(order=>
+                        getOrderEmail(order) === customerEmail
+                    )
+                    : [];
+            }
+        }
+
+
+        // SECURITY: SHOW ONLY THIS CUSTOMER'S ORDERS
+        myOrders = myOrders.filter(order=>{
+
+            const normalized = normalizeOrder(order) || order;
+
+            return getOrderEmail(normalized) === customerEmail;
+
+        });
+
+
+        // NEWEST ORDERS FIRST
+        myOrders.sort((a,b)=>{
+
+            const orderA = normalizeOrder(a) || a;
+            const orderB = normalizeOrder(b) || b;
+
+            const dateA = new Date(
+                orderA.createdAt || orderA.orderDate || orderA.date || 0
+            ).getTime();
+
+            const dateB = new Date(
+                orderB.createdAt || orderB.orderDate || orderB.date || 0
+            ).getTime();
+
+            return dateB - dateA;
+
+        });
+
+
+        renderOrders(myOrders);
+
+    }catch(error){
+
+        console.error("My Orders Error:",error);
+
+        renderEmpty(
+            "Orders Could Not Load",
+            "Please refresh the page and try again.",
+            "REFRESH PAGE",
+            "my-orders.html"
+        );
+
+    }
+}
+
+
+// START
+showOrders();
+
+console.log("STYLE X STORE My Orders page connected.");
+
+</script>
+
+</body>
+</html>

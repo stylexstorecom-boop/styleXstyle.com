@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+.topbar{background:#d6ad60;color:#111;text-align:center;padding:10px;font-weight:bold}
+header{background:#151515;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span,.gold{color:#d6ad60}
+nav{background:#101010;padding:15px 5%;display:flex;gap:23px;flex-wrap:wrap}
+nav a{color:#ddd;font-size:14px}
+nav a:hover{color:#d6ad60}
+.container{max-width:1150px;margin:auto;padding:40px 5%}
+h1{font-size:32px;margin-bottom:30px}
+.cart-layout{display:grid;grid-template-columns:1fr 330px;gap:25px}
+.cart-items{display:flex;flex-direction:column;gap:15px}
+.cart-item{background:#171717;border:1px solid #333;border-radius:8px;padding:15px;display:flex;gap:18px;align-items:center}
+.cart-item img{width:115px;height:115px;object-fit:cover;border-radius:6px}
+.item-info{flex:1}
+.item-info h3{margin:0 0 10px}
+.item-info p{color:#aaa;font-size:13px;margin:5px 0}
+.price{color:#d6ad60;font-weight:bold;font-size:19px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:12px}
+.qty button{background:#292929;color:white;border:1px solid #555;padding:7px 12px;cursor:pointer}
+.remove{background:transparent;color:#ff7777;border:0;cursor:pointer;margin-top:10px}
+.summary{background:#171717;border:1px solid #333;border-radius:8px;padding:22px;height:max-content}
+.summary h2{margin-top:0;color:#d6ad60}
+.line{display:flex;justify-content:space-between;margin:18px 0;color:#ccc}
+.total{border-top:1px solid #555;padding-top:18px;font-size:20px;font-weight:bold;color:#d6ad60}
+.checkout{display:block;width:100%;text-align:center;background:#d6ad60;color:#111;padding:15px;border:0;border-radius:5px;font-weight:bold;margin-top:20px;cursor:pointer}
+.continue{display:inline-block;color:#d6ad60;margin-top:25px}
+.empty{text-align:center;background:#171717;padding:45px;border-radius:8px;color:#aaa}
+.empty h2{color:white}
+footer{background:#151515;text-align:center;padding:25px;color:#999;margin-top:40px}
+@media(max-width:750px){
+.cart-layout{grid-template-columns:1fr}
+.cart-item{align-items:flex-start;flex-wrap:wrap}
+.cart-item img{width:95px;height:95px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">STYLE X STORE — YOUR SHOPPING CART</div>
+
+<header>
+<a href="index.html" class="logo">STYLE <span>X</span> STORE</a>
+<a href="index.html">← Continue Shopping</a>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="men.html">Men</a>
+<a href="women.html">Women</a>
+<a href="boys.html">Boys</a>
+<a href="girls.html">Girls</a>
+<a href="men-shoes.html">Men Shoes</a>
+<a href="women-shoes.html">Women Shoes</a>
+</nav>
+
+<main class="container">
+
+<h1>MY <span class="gold">SHOPPING CART</span></h1>
+
+<div class="cart-layout">
+
+<section>
+<div id="cartItems" class="cart-items"></div>
+<a href="index.html" class="continue">← Continue Shopping</a>
+</section>
+
+<aside class="summary">
+<h2>Order Summary</h2>
+
+<div class="line">
+<span>Products</span>
+<strong id="itemCount">0</strong>
+</div>
+
+<div class="line">
+<span>Subtotal</span>
+<strong id="subtotal">Rs. 0</strong>
+</div>
+
+<div class="line">
+<span>Delivery</span>
+<strong>At Checkout</strong>
+</div>
+
+<div class="line total">
+<span>Total</span>
+<strong id="total">Rs. 0</strong>
+</div>
+
+<button class="checkout" onclick="goCheckout()">PROCEED TO CHECKOUT</button>
+</aside>
+
+</div>
+</main>
+
+<footer>
+© 2026 STYLE X STORE. All Rights Reserved.
+</footer>
+
+<script>
+function getCart(){
+ try{
+  return JSON.parse(localStorage.getItem("styleCart")||"[]");
+ }catch(error){
+  return [];
+ }
+}
+
+function saveCart(cart){
+ localStorage.setItem("styleCart",JSON.stringify(cart));
+}
+
+function formatPrice(price){
+ return "Rs. "+Number(price).toLocaleString("en-PK");
+}
+
+function renderCart(){
+ const cart=getCart();
+ const container=document.getElementById("cartItems");
+
+ container.innerHTML="";
+
+ if(cart.length===0){
+  container.innerHTML=`
+   <div class="empty">
+    <h2>Your Cart Is Empty!</h2>
+    <p>You haven't added any products yet.</p>
+    <a href="index.html" class="checkout">START SHOPPING</a>
+   </div>
+  `;
+ }
+
+ let subtotal=0;
+ let count=0;
+
+ cart.forEach((item,index)=>{
+  const price=Number(item.price)||0;
+  const qty=Math.max(1,Number(item.quantity)||1);
+
+  subtotal+=price*qty;
+  count+=qty;
+
+  const div=document.createElement("div");
+  div.className="cart-item";
+
+  const img=document.createElement("img");
+  img.src=item.image||"";
+  img.alt=item.name||"Product";
+
+  const info=document.createElement("div");
+  info.className="item-info";
+
+  const name=document.createElement("h3");
+  name.textContent=item.name||"Product";
+
+  const size=document.createElement("p");
+  size.textContent="Size: "+(item.size||"Not selected");
+
+  const color=document.createElement("p");
+  color.textContent="Color: "+(item.color||"Not selected");
+
+  const priceText=document.createElement("div");
+  priceText.className="price";
+  priceText.textContent=formatPrice(price);
+
+  const qtyBox=document.createElement("div");
+  qtyBox.className="qty";
+
+  const minus=document.createElement("button");
+  minus.textContent="−";
+  minus.onclick=()=>changeQty(index,-1);
+
+  const qtyText=document.createElement("span");
+  qtyText.textContent=qty;
+
+  const plus=document.createElement("button");
+  plus.textContent="+";
+  plus.onclick=()=>changeQty(index,1);
+
+  const remove=document.createElement("button");
+  remove.className="remove";
+  remove.textContent="Remove Product";
+  remove.onclick=()=>removeProduct(index);
+
+  qtyBox.append(minus,qtyText,plus);
+  info.append(name,size,color,priceText,qtyBox,remove);
+  div.append(img,info);
+  container.appendChild(div);
+ });
+
+ document.getElementById("itemCount").textContent=count;
+ document.getElementById("subtotal").textContent=formatPrice(subtotal);
+ document.getElementById("total").textContent=formatPrice(subtotal);
+}
+
+function changeQty(index,amount){
+ const cart=getCart();
+
+ if(!cart[index])return;
+
+ cart[index].quantity=Math.max(
+  1,(Number(cart[index].quantity)||1)+amount
+ );
+
+ saveCart(cart);
+ renderCart();
+}
+
+function removeProduct(index){
+ const cart=getCart();
+ cart.splice(index,1);
+ saveCart(cart);
+ renderCart();
+}
+
+function goCheckout(){
+ const cart=getCart();
+
+ if(cart.length===0){
+  alert("Your cart is empty!");
+  return;
+ }
+
+ window.location.href="checkout.html";
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

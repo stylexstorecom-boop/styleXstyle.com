@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#050b08;
+  --panel:#0c1911;
+  --panel2:#102319;
+  --green:#52ff91;
+  --darkgreen:#163d27;
+  --border:#263b2d;
+  --muted:#a9b8ad;
+}
+
+body{background:var(--bg);color:white;font-family:Arial,sans-serif}
+
+header{
+  background:#08120c;
+  border-bottom:1px solid var(--border);
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{color:var(--green);font-size:22px;font-weight:bold}
+
+.logout{
+  background:var(--green);
+  color:#06100a;
+  border:0;
+  padding:11px 18px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.container{padding:25px;max-width:1200px;margin:auto}
+h1{margin-bottom:10px;color:var(--green)}
+.subtitle{color:var(--muted);margin-bottom:25px}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  transition:.3s;
+}
+
+.card:hover{border-color:var(--green);transform:translateY(-3px)}
+.card h3{color:var(--muted);font-size:14px;margin-bottom:15px}
+
+.number{
+  font-size:30px;
+  color:var(--green);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.section{
+  margin-top:30px;
+  background:var(--panel);
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.section h2{color:var(--green);margin-bottom:18px}
+
+.links{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+
+.links a{
+  display:block;
+  padding:17px;
+  background:var(--panel2);
+  color:white;
+  text-decoration:none;
+  border:1px solid var(--border);
+  border-radius:8px;
+  transition:.3s;
+}
+
+.links a:hover{border-color:var(--green);color:var(--green)}
+
+.notice,.status{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:20px;
+  line-height:1.6;
+}
+
+@media(max-width:500px){
+  header{flex-direction:column;align-items:flex-start}
+  .container{padding:18px}
+  .number{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">STYLE X STORE</div>
+  <button class="logout" id="logoutButton">LOGOUT</button>
+</header>
+
+<div class="container">
+
+  <h1>Admin Dashboard</h1>
+
+  <p class="subtitle">Welcome to your store administration panel.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>TOTAL PRODUCTS</h3>
+      <div class="number" id="products">0</div>
+    </div>
+
+    <div class="card">
+      <h3>TOTAL ORDERS</h3>
+      <div class="number" id="orders">0</div>
+    </div>
+
+    <div class="card">
+      <h3>TOTAL CUSTOMERS</h3>
+      <div class="number" id="customers">0</div>
+    </div>
+
+    <div class="card">
+      <h3>TOTAL SALES</h3>
+      <div class="number" id="sales">Rs. 0</div>
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <h2>Store Management</h2>
+
+    <div class="links">
+      <a href="products.html">📦 Manage Products</a>
+      <a href="add-product.html">➕ Add New Product</a>
+      <a href="orders.html">🛒 Manage Orders</a>
+      <a href="customers.html">👥 Customers</a>
+      <a href="payments.html">💳 Payments</a>
+      <a href="reviews.html">⭐ Reviews</a>
+      <a href="coupons.html">🎟️ Coupons</a>
+      <a href="settings.html">⚙️ Store Settings</a>
+    </div>
+
+    <p class="notice">
+      Dashboard statistics are loaded from Supabase.
+    </p>
+
+    <div class="status" id="dataStatus">
+      Verifying administrator...
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/checkout.js"></script>
+
+<script>
+const ADMIN_EMAIL = "admin@stylexstore.com";
+
+function getClient(){
+  if(typeof supabaseClient !== "undefined") return supabaseClient;
+  return window.supabaseClient || null;
+}
+
+function money(value){
+  return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+}
+
+function updateDashboard(products,orders,customers){
+
+  document.getElementById("products").textContent = products.length;
+  document.getElementById("orders").textContent = orders.length;
+  document.getElementById("customers").textContent = customers;
+
+  const sales = orders.reduce((sum,order)=>{
+
+    const paymentStatus = String(
+      order.paymentStatus || order.payment_status || ""
+    ).toLowerCase();
+
+    const unpaid = [
+      "pending",
+      "under review",
+      "failed",
+      "payment verification pending"
+    ];
+
+    if(unpaid.includes(paymentStatus)) return sum;
+
+    return sum + Number(order.total || order.totalAmount || 0);
+
+  },0);
+
+  document.getElementById("sales").textContent = money(sales);
+}
+
+async function verifyAdmin(){
+
+  const client = getClient();
+
+  if(!client){
+    throw new Error("Supabase client not found. Check js/config.js.");
+  }
+
+  const {data,error} = await client.auth.getSession();
+
+  if(error) throw error;
+
+  const user = data.session?.user;
+
+  if(!user || user.email?.toLowerCase() !== ADMIN_EMAIL){
+    sessionStorage.removeItem("styleAdminLoggedIn");
+    window.location.replace("admin.html");
+    return null;
+  }
+
+  sessionStorage.setItem("styleAdminLoggedIn","true");
+
+  return client;
+}
+
+async function loadDashboard(client){
+
+  document.getElementById("dataStatus").textContent =
+    "Loading Supabase data...";
+
+  let products = [];
+  let orders = [];
+
+  const [productResult,orderResult] = await Promise.all([
+
+    client.from("products").select("*"),
+
+    client.from("orders")
+      .select("*")
+      .order("created_at",{ascending:false})
+
+  ]);
+
+  if(productResult.error){
+    console.error("Products error:",productResult.error);
+  }else{
+    products = productResult.data || [];
+  }
+
+  if(orderResult.error){
+    console.error("Orders error:",orderResult.error);
+  }else{
+    orders = orderResult.data || [];
+  }
+
+  const customerEmails = new Set();
+
+  orders.forEach(order=>{
+
+    const email = String(
+      order.customer_email ||
+      order.customerEmail ||
+      order.customer?.email ||
+      ""
+    ).trim().toLowerCase();
+
+    if(email && email !== ADMIN_EMAIL){
+      customerEmails.add(email);
+    }
+
+  });
+
+  updateDashboard(products,orders,customerEmails.size);
+
+  document.getElementById("dataStatus").textContent =
+    "Connected: Dashboard data loaded from Supabase.";
+}
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+
+  const client = getClient();
+
+  const button = document.getElementById("logoutButton");
+  button.disabled = true;
+  button.textContent = "LOGGING OUT...";
+
+  try{
+
+    if(client){
+      const {error} = await client.auth.signOut();
+      if(error) throw error;
+    }
+
+    sessionStorage.removeItem("styleAdminLoggedIn");
+    window.location.replace("admin.html");
+
+  }catch(error){
+
+    console.error("Logout error:",error);
+
+    button.disabled = false;
+    button.textContent = "LOGOUT";
+
+    alert("Logout failed: " + error.message);
+  }
+
+});
+
+(async function startDashboard(){
+
+  try{
+
+    const client = await verifyAdmin();
+
+    if(!client) return;
+
+    await loadDashboard(client);
+
+  }catch(error){
+
+    console.error("Dashboard error:",error);
+
+    document.getElementById("dataStatus").textContent =
+      "Error: " + error.message;
+
+  }
+
+})();
+</script>
+
+</body>
+</html>

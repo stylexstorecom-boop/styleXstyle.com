@@ -1,0 +1,1023 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Men's Collection | STYLE X STORE</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<style>
+:root{
+--bg:#050b08;
+--panel:#0c1911;
+--panel2:#102419;
+--green:#52ff91;
+--light:#baffd0;
+--muted:#9ab5a2;
+--line:rgba(82,255,145,.23);
+--glow:0 0 15px rgba(82,255,145,.25),0 0 35px rgba(82,255,145,.09);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+background:radial-gradient(ellipse at 50% -15%,#17452b 0%,#09150d 42%,#050b08 78%);
+color:#f3fff6;
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+
+/* TOP BAR */
+
+.topbar{
+background:linear-gradient(90deg,#087332,#65ff9c,#087332);
+color:#031109;
+text-align:center;
+padding:10px;
+font-size:11px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+/* HEADER */
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(4,13,8,.96);
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line);
+box-shadow:0 8px 28px rgba(0,0,0,.4);
+}
+
+.header-main{
+max-width:1400px;
+margin:auto;
+padding:17px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+letter-spacing:2px;
+text-shadow:0 0 18px rgba(82,255,145,.3);
+}
+
+.logo span{color:var(--green)}
+
+.actions{
+display:flex;
+gap:20px;
+align-items:center;
+font-size:13px;
+}
+
+.actions a{color:#d9f7e2}
+.actions a:hover{color:var(--green)}
+
+nav{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:14px 15px;
+border-top:1px solid rgba(82,255,145,.1);
+overflow-x:auto;
+}
+
+nav a{
+font-size:11px;
+font-weight:bold;
+letter-spacing:1.2px;
+white-space:nowrap;
+color:#c8dfd0;
+}
+
+nav a:hover,nav a.active{color:var(--green)}
+
+/* HERO */
+
+.hero{
+min-height:390px;
+padding:65px 8%;
+display:flex;
+align-items:center;
+position:relative;
+isolation:isolate;
+overflow:hidden;
+background:
+linear-gradient(90deg,rgba(2,10,5,.96),rgba(3,16,8,.72),rgba(3,12,6,.18)),
+url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600')
+center 35%/cover;
+}
+
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+z-index:-1;
+background:linear-gradient(130deg,rgba(52,255,125,.18),transparent 45%,rgba(52,255,125,.08));
+}
+
+.hero-content{position:relative;z-index:2}
+
+.hero-label{
+display:inline-block;
+color:var(--green);
+border:1px solid var(--line);
+padding:8px 13px;
+font-size:10px;
+letter-spacing:3px;
+font-weight:bold;
+background:rgba(5,20,10,.7);
+margin-bottom:17px;
+}
+
+.hero h1{
+font-size:clamp(40px,6vw,72px);
+line-height:1.03;
+margin-bottom:15px;
+}
+
+.hero h1 span{color:var(--green)}
+
+.hero p{
+color:#d5e8db;
+line-height:1.8;
+max-width:440px;
+font-size:14px;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:14px 28px;
+background:linear-gradient(110deg,#37e879,#baffd0);
+color:#04130a;
+font-size:12px;
+font-weight:900;
+letter-spacing:1px;
+border-radius:4px;
+box-shadow:var(--glow);
+transition:.3s;
+}
+
+.btn:hover{transform:translateY(-4px)}
+
+/* FEATURES */
+
+.feature-strip{
+max-width:1300px;
+margin:-25px auto 0;
+position:relative;
+z-index:3;
+padding:0 20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+}
+
+.feature{
+background:linear-gradient(140deg,#11271a,#09140d);
+border:1px solid var(--line);
+border-radius:7px;
+padding:19px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,.3);
+transition:.3s;
+}
+
+.feature:hover{
+border-color:var(--green);
+box-shadow:var(--glow);
+transform:translateY(-4px);
+}
+
+.feature-icon{font-size:23px;margin-bottom:8px}
+.feature h3{font-size:12px;color:var(--light);letter-spacing:1px}
+.feature p{font-size:10px;color:var(--muted);margin-top:6px}
+
+/* MAIN */
+
+.container{
+max-width:1400px;
+margin:auto;
+padding:65px 5%;
+}
+
+.heading{text-align:center;margin-bottom:30px}
+
+.heading small{
+color:var(--green);
+font-size:10px;
+font-weight:bold;
+letter-spacing:4px;
+}
+
+.heading h2{font-size:32px;margin:10px 0}
+.heading h2 span{color:var(--green)}
+.heading p{color:var(--muted);font-size:13px}
+
+/* FILTERS */
+
+.filters{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:17px;
+padding:14px;
+background:rgba(11,25,16,.85);
+border:1px solid var(--line);
+border-radius:8px;
+}
+
+.filters input,.filters select{
+background:#07130b;
+color:white;
+border:1px solid #315b3e;
+padding:13px 14px;
+border-radius:5px;
+outline:none;
+}
+
+.filters input{flex:1;min-width:190px}
+.filters input::placeholder{color:#819b89}
+.filters select{cursor:pointer}
+
+.filters input:focus,.filters select:focus{
+border-color:var(--green);
+box-shadow:0 0 0 3px rgba(82,255,145,.1);
+}
+
+.clear-btn{
+border:1px solid var(--green);
+background:transparent;
+color:var(--green);
+padding:11px 17px;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.clear-btn:hover{
+background:var(--green);
+color:#04130a;
+}
+
+.quick-filters{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin-bottom:22px;
+}
+
+.quick-btn{
+border:1px solid #315b3e;
+background:#0b1910;
+color:#b9d6c2;
+padding:9px 15px;
+font-size:10px;
+font-weight:bold;
+border-radius:30px;
+cursor:pointer;
+}
+
+.quick-btn:hover,.quick-btn.active{
+background:var(--green);
+color:#04130a;
+border-color:var(--green);
+}
+
+.result-line{
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+color:var(--muted);
+font-size:12px;
+margin-bottom:18px;
+}
+
+.result-line strong{color:var(--green)}
+
+/* PRODUCT GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:20px;
+}
+
+.card{
+background:linear-gradient(160deg,#102319,#08130c 80%);
+border:1px solid rgba(82,255,145,.16);
+border-radius:9px;
+overflow:hidden;
+transition:.3s;
+position:relative;
+box-shadow:0 8px 24px rgba(0,0,0,.23);
+}
+
+.card:hover{
+border-color:var(--green);
+transform:translateY(-5px);
+box-shadow:var(--glow);
+}
+
+.photo{
+height:280px;
+position:relative;
+background:linear-gradient(135deg,#183321,#07100a);
+overflow:hidden;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .5s;
+display:block;
+}
+
+.card:hover .photo img{transform:scale(1.06)}
+
+.tag{
+position:absolute;
+top:12px;
+left:12px;
+z-index:2;
+background:linear-gradient(110deg,#42ed7d,#baffd0);
+color:#04130a;
+padding:7px 10px;
+border-radius:3px;
+font-size:9px;
+letter-spacing:1px;
+font-weight:900;
+}
+
+.product-thumbs{
+display:flex;
+gap:8px;
+padding:10px;
+background:#08150c;
+overflow-x:auto;
+scrollbar-width:thin;
+}
+
+.product-thumbs img{
+flex:0 0 48px;
+width:48px;
+height:48px;
+object-fit:cover;
+border:1px solid #315b3e;
+border-radius:5px;
+cursor:pointer;
+transition:.2s;
+}
+
+.product-thumbs img:hover,
+.product-thumbs img.active{
+border:2px solid var(--green);
+box-shadow:0 0 10px rgba(82,255,145,.4);
+}
+
+.info{padding:16px}
+.info h3{font-size:15px;margin-bottom:8px;color:#f1fff5}
+.info p{font-size:12px;color:#91aa99;line-height:1.5;margin-bottom:12px}
+
+.price{
+color:var(--green);
+font-size:19px;
+font-weight:900;
+}
+
+.view{
+display:block;
+text-align:center;
+border:1px solid #43d978;
+color:var(--light);
+padding:11px;
+margin-top:14px;
+border-radius:4px;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+transition:.25s;
+}
+
+.view:hover{
+background:linear-gradient(110deg,#3ee77b,#b4ffd0);
+color:#04130a;
+}
+
+.empty{
+grid-column:1/-1;
+text-align:center;
+padding:45px 15px;
+color:#b6d4c0;
+background:#0b1710;
+border:1px dashed #3c8b58;
+border-radius:8px;
+}
+
+.empty span{display:block;font-size:35px;margin-bottom:12px}
+
+/* FOOTER */
+
+footer{
+background:#050c07;
+border-top:1px solid var(--line);
+text-align:center;
+padding:35px 15px;
+color:#8da997;
+font-size:12px;
+margin-top:35px;
+}
+
+.footer-logo{
+font-size:19px;
+font-weight:900;
+color:white;
+margin-bottom:10px;
+}
+
+.footer-logo span{color:var(--green)}
+footer p{line-height:1.8}
+
+/* BACK TO TOP */
+
+#topBtn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:43px;
+height:43px;
+border:1px solid var(--green);
+border-radius:50%;
+background:#0c2415;
+color:var(--green);
+font-size:19px;
+cursor:pointer;
+display:none;
+z-index:99;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+
+@media(max-width:760px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.photo{height:225px}
+.hero{min-height:310px}
+.container{padding:50px 4%}
+}
+
+@media(max-width:600px){
+.header-main{flex-wrap:wrap;padding:14px}
+.logo{font-size:20px}
+.actions{gap:13px;font-size:12px}
+nav{justify-content:flex-start;gap:22px;padding:13px 15px}
+.hero{min-height:280px;padding:42px 20px;background-position:58% center}
+.hero h1{font-size:clamp(35px,10vw,48px)}
+.hero p{font-size:13px;max-width:290px}
+.feature-strip{padding:0 12px;gap:7px}
+.feature{padding:13px 5px}
+.feature-icon{font-size:19px}
+.feature h3{font-size:9px}
+.feature p{font-size:8px}
+.container{padding:42px 13px}
+.heading h2{font-size:25px}
+.filters{padding:10px}
+.filters input,.filters select{width:100%;min-width:0}
+.clear-btn{width:100%}
+.photo{height:190px}
+.info{padding:12px}
+.info h3{font-size:13px}
+.info p{font-size:11px}
+.price{font-size:16px}
+.view{font-size:10px;padding:10px}
+}
+
+@media(max-width:360px){
+.grid{gap:9px}
+.photo{height:165px}
+.info{padding:10px}
+.view{font-size:9px;padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+✦ MEN'S COLLECTION | PREMIUM FASHION | STYLE X STORE ✦
+</div>
+
+<header>
+<div class="header-main">
+
+<a href="index.html" class="logo">
+STYLE <span>X</span> STORE
+</a>
+
+<div class="actions">
+<a href="login.html" id="loginLink">Login</a>
+<a href="wishlist.html">♡ Wishlist</a>
+<a href="cart.html">🛒 Cart <span id="cartCount">0</span></a>
+</div>
+
+</div>
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="men.html" class="active">MEN</a>
+<a href="women.html">WOMEN</a>
+<a href="boys.html">BOYS</a>
+<a href="girls.html">GIRLS</a>
+<a href="men-shoes.html">MEN SHOES</a>
+<a href="women-shoes.html">WOMEN SHOES</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="hero-label">STYLE X STORE / NEW SEASON</div>
+<h1>MEN'S <span>COLLECTION</span></h1>
+<p>
+Discover premium men's fashion. Upgrade your everyday look
+with stylish outfits, modern designs and quality clothing.
+</p>
+<a href="#products" class="btn">EXPLORE COLLECTION ↗</a>
+</div>
+</section>
+
+<section class="feature-strip">
+<div class="feature">
+<div class="feature-icon">✦</div>
+<h3>PREMIUM STYLE</h3>
+<p>Fresh fashion collection</p>
+</div>
+<div class="feature">
+<div class="feature-icon">♛</div>
+<h3>MODERN LOOK</h3>
+<p>Upgrade your wardrobe</p>
+</div>
+<div class="feature">
+<div class="feature-icon">✓</div>
+<h3>SHOP WITH EASE</h3>
+<p>Explore products easily</p>
+</div>
+</section>
+
+<main class="container" id="products">
+
+<div class="heading">
+<small>DISCOVER YOUR STYLE</small>
+<h2>MEN'S <span>FASHION</span></h2>
+<p>Explore our latest men's collection</p>
+</div>
+
+<div class="filters">
+<input type="search" id="search" placeholder="⌕ Search men's products...">
+
+<select id="sort">
+<option value="default">Sort By: Featured</option>
+<option value="low">Lowest Price</option>
+<option value="high">Highest Price</option>
+<option value="discount">Biggest Discount</option>
+<option value="popular">Most Wanted</option>
+</select>
+
+<button type="button" class="clear-btn" id="clearBtn">✕ CLEAR FILTERS</button>
+</div>
+
+<div class="quick-filters">
+<button class="quick-btn active" data-filter="all">ALL PRODUCTS</button>
+<button class="quick-btn" data-filter="new">NEW ARRIVALS</button>
+<button class="quick-btn" data-filter="popular">POPULAR</button>
+<button class="quick-btn" data-filter="sale">SALE</button>
+</div>
+
+<div class="result-line">
+<span>Showing <strong id="resultCount">0</strong> products</span>
+<span>STYLE X STORE <strong>✦</strong></span>
+</div>
+
+<div class="grid" id="productGrid"></div>
+
+</main>
+
+<footer>
+<div class="footer-logo">STYLE <span>X</span> STORE</div>
+<p>Premium Fashion | Modern Style | Your Collection</p>
+<p>© 2026 STYLE X STORE | All Rights Reserved</p>
+</footer>
+
+<button id="topBtn" title="Back to top">↑</button>
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- CONFIG AND PRODUCTS -->
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+
+<script>
+"use strict";
+
+const search=document.getElementById("search");
+const sort=document.getElementById("sort");
+const grid=document.getElementById("productGrid");
+const resultCount=document.getElementById("resultCount");
+const clearBtn=document.getElementById("clearBtn");
+const topBtn=document.getElementById("topBtn");
+
+let activeFilter="all";
+
+function safeText(value){
+return String(value??"").replace(/[&<>"']/g,function(char){
+const chars={
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#039;"
+};
+return chars[char];
+});
+}
+
+function safeImageURL(value){
+try{
+const url=new URL(String(value),window.location.href);
+if(url.protocol==="http:"||url.protocol==="https:"){
+return url.href;
+}
+}catch(error){}
+return "";
+}
+
+/* GET PRODUCT IMAGES */
+
+function getProductImages(product){
+
+let images=[];
+
+if(Array.isArray(product.images)){
+images=product.images;
+
+}else if(typeof product.images==="string"){
+try{
+images=JSON.parse(product.images);
+}catch(error){
+images=[product.images];
+}
+}
+
+if(!Array.isArray(images)) images=[];
+
+images=images.map(item=>{
+
+if(typeof item==="string") return item;
+
+if(item && typeof item==="object"){
+return item.url || item.image || item.src || "";
+}
+
+return "";
+
+}).filter(Boolean);
+
+if(product.image && !images.includes(product.image)){
+images.unshift(product.image);
+}
+
+return [...new Set(images.map(safeImageURL).filter(Boolean))];
+}
+
+/* LOAD MEN PRODUCTS */
+
+async function loadMenProducts(){
+
+grid.innerHTML="";
+
+let products=[];
+
+try{
+
+if(typeof getSupabaseProducts==="function"){
+products=await getSupabaseProducts();
+}
+
+if(!Array.isArray(products)||products.length===0){
+products=JSON.parse(localStorage.getItem("styleProducts")||"[]");
+}
+
+if(!Array.isArray(products)) products=[];
+
+}catch(error){
+
+console.error("Products loading error:",error);
+
+try{
+products=JSON.parse(localStorage.getItem("styleProducts")||"[]");
+}catch(e){
+products=[];
+}
+
+}
+
+const menProducts=products.filter(product=>{
+return String(product.category||"").trim().toLowerCase()==="men";
+});
+
+if(menProducts.length===0){
+showEmptyMessage("No men's products available yet.");
+return;
+}
+
+menProducts.forEach(product=>{
+
+const name=safeText(product.name||product.title||"Men Product");
+const description=safeText(product.description||"Men's Clothing");
+const price=Number(product.price)||0;
+const productId=encodeURIComponent(String(product.id??""));
+const images=getProductImages(product);
+const mainImage=images[0]||"";
+
+const card=document.createElement("article");
+card.className="card";
+
+card.dataset.name=String(product.name||product.title||"").toLowerCase();
+card.dataset.price=price;
+card.dataset.sales=Number(product.sales)||0;
+card.dataset.discount=Number(product.discount)||0;
+card.dataset.type=Number(product.discount)>0?"sale":"new";
+
+let imageHTML=mainImage
+? `<img class="main-product-image" loading="lazy" src="${mainImage}" alt="${name}">`
+: `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#9ab5a2">NO IMAGE</div>`;
+
+let thumbsHTML="";
+
+if(images.length>1){
+thumbsHTML=`
+<div class="product-thumbs">
+${images.map((img,index)=>`
+<img src="${img}"
+class="${index===0?"active":""}"
+data-image-index="${index}"
+alt="Product image ${index+1}">
+`).join("")}
+</div>`;
+}
+
+card.innerHTML=`
+<a href="product.html?id=${productId}">
+<div class="photo">
+<span class="tag">${Number(product.discount)>0?"SALE":"NEW"}</span>
+${imageHTML}
+</div>
+</a>
+
+${thumbsHTML}
+
+<div class="info">
+<h3>${name}</h3>
+<p>${description}</p>
+<div class="price">Rs. ${price.toLocaleString("en-PK")}</div>
+<a href="product.html?id=${productId}" class="view">VIEW PRODUCT ↗</a>
+</div>
+`;
+
+const mainImg=card.querySelector(".main-product-image");
+
+card.querySelectorAll(".product-thumbs img").forEach(thumb=>{
+
+thumb.addEventListener("click",function(){
+
+if(!mainImg) return;
+
+const index=Number(this.dataset.imageIndex);
+
+if(images[index]){
+mainImg.src=images[index];
+}
+
+card.querySelectorAll(".product-thumbs img").forEach(item=>{
+item.classList.remove("active");
+});
+
+this.classList.add("active");
+
+});
+
+});
+
+grid.appendChild(card);
+
+});
+
+updateProducts();
+}
+
+/* EMPTY MESSAGE */
+
+function showEmptyMessage(message){
+
+const empty=document.createElement("div");
+empty.className="empty";
+empty.id="emptyMessage";
+empty.innerHTML="<span>🔎</span><strong>"+safeText(message)+"</strong>";
+grid.appendChild(empty);
+
+resultCount.textContent="0";
+}
+
+/* FILTER AND SORT */
+
+function updateProducts(){
+
+let cards=Array.from(grid.querySelectorAll(".card"));
+const query=search.value.toLowerCase().trim();
+let visibleCount=0;
+
+cards.sort((a,b)=>{
+
+if(sort.value==="low")
+return Number(a.dataset.price)-Number(b.dataset.price);
+
+if(sort.value==="high")
+return Number(b.dataset.price)-Number(a.dataset.price);
+
+if(sort.value==="discount")
+return Number(b.dataset.discount)-Number(a.dataset.discount);
+
+if(sort.value==="popular")
+return Number(b.dataset.sales)-Number(a.dataset.sales);
+
+return 0;
+
+});
+
+cards.forEach(card=>{
+
+const name=(card.dataset.name||"").toLowerCase();
+
+const description=(
+card.querySelector(".info p")?.textContent||""
+).toLowerCase();
+
+const type=card.dataset.type||"";
+
+const matchesSearch=name.includes(query)||description.includes(query);
+
+let matchesFilter=true;
+
+if(activeFilter==="new") matchesFilter=type==="new";
+if(activeFilter==="popular") matchesFilter=type==="popular";
+if(activeFilter==="sale") matchesFilter=type==="sale";
+
+const show=matchesSearch&&matchesFilter;
+
+card.style.display=show?"":"none";
+
+if(show) visibleCount++;
+
+grid.appendChild(card);
+
+});
+
+resultCount.textContent=visibleCount;
+
+const oldEmpty=document.getElementById("emptyMessage");
+if(oldEmpty) oldEmpty.remove();
+
+if(visibleCount===0){
+showEmptyMessage("No products found. Try another search.");
+}
+
+}
+
+/* EVENTS */
+
+search.addEventListener("input",updateProducts);
+sort.addEventListener("change",updateProducts);
+
+document.querySelectorAll(".quick-btn").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+activeFilter=button.dataset.filter;
+
+document.querySelectorAll(".quick-btn").forEach(item=>{
+item.classList.remove("active");
+});
+
+button.classList.add("active");
+
+updateProducts();
+
+});
+
+});
+
+clearBtn.addEventListener("click",()=>{
+
+search.value="";
+sort.value="default";
+activeFilter="all";
+
+document.querySelectorAll(".quick-btn").forEach(item=>{
+item.classList.toggle("active",item.dataset.filter==="all");
+});
+
+updateProducts();
+
+});
+
+/* CART COUNT */
+
+function updateCartCount(){
+
+try{
+
+const cart=JSON.parse(localStorage.getItem("styleCart")||"[]");
+
+const count=Array.isArray(cart)
+?cart.reduce((total,item)=>total+(Number(item.quantity)||1),0)
+:0;
+
+document.getElementById("cartCount").textContent=count;
+
+}catch(error){
+
+document.getElementById("cartCount").textContent="0";
+
+}
+
+}
+
+/* LOGIN LINK */
+
+function updateLoginLink(){
+
+try{
+
+const loggedIn=localStorage.getItem("styleLoggedIn");
+const loginLink=document.getElementById("loginLink");
+
+if(loggedIn==="true"||loggedIn==="1"){
+loginLink.textContent="My Profile";
+loginLink.href="profile.html";
+}
+
+}catch(error){}
+
+}
+
+/* BACK TO TOP */
+
+window.addEventListener("scroll",()=>{
+topBtn.style.display=window.scrollY>350?"block":"none";
+});
+
+topBtn.addEventListener("click",()=>{
+window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* STORAGE UPDATES */
+
+window.addEventListener("storage",event=>{
+
+if(event.key==="styleProducts"){
+loadMenProducts();
+}
+
+if(event.key==="styleCart"){
+updateCartCount();
+}
+
+});
+
+/* START */
+
+loadMenProducts();
+updateCartCount();
+updateLoginLink();
+
+</script>
+
+</body>
+</html>

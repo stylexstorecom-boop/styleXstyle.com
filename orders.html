@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Orders | STYLE X STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#03130e;color:white;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{
+    background:#071e16;padding:18px 25px;
+    border-bottom:1px solid #00e58a;
+    display:flex;justify-content:space-between;
+    align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{color:#00e58a;font-size:22px;font-weight:bold}
+.header-actions{display:flex;gap:10px;flex-wrap:wrap}
+.header-actions a,.header-actions button{
+    color:#00e58a;background:transparent;
+    border:1px solid #126b49;padding:10px 14px;
+    border-radius:6px;cursor:pointer;font-size:13px
+}
+.container{max-width:1450px;margin:auto;padding:30px 20px}
+h1{color:#00e58a;margin-bottom:8px}
+.subtitle{color:#aaa;font-size:14px;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.stat{background:#09251b;border:1px solid #126b49;border-radius:10px;padding:20px}
+.stat span{color:#aaa;font-size:13px}
+.stat strong{display:block;color:#00e58a;font-size:25px;margin-top:9px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input,.toolbar select{
+    background:#09251b;border:1px solid #28634b;
+    color:white;padding:12px;border-radius:6px;
+    min-width:190px;outline:none
+}
+.toolbar input{flex:1}
+.toolbar button{
+    background:#00e58a;color:#03130e;border:0;
+    padding:12px 18px;border-radius:6px;
+    font-weight:bold;cursor:pointer
+}
+.status-message{color:#00e58a;font-size:13px;margin-bottom:15px;min-height:18px}
+.table-wrap{width:100%;overflow-x:auto;background:#09251b;border:1px solid #126b49;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:1050px}
+th,td{padding:15px 12px;border-bottom:1px solid #194532;text-align:left;font-size:13px;vertical-align:middle}
+th{color:#00e58a;background:#071e16;white-space:nowrap}
+td{color:#ddd}
+.customer-name{font-weight:bold;color:white}
+.muted{color:#999;font-size:12px;margin-top:5px}
+.order-id{color:#00e58a;font-weight:bold}
+.status-badge{display:inline-block;padding:6px 9px;border-radius:20px;background:#173c2b;color:#00e58a;font-size:11px;white-space:nowrap}
+.action-btn{background:#00e58a;color:#03130e;border:0;border-radius:5px;padding:8px 11px;cursor:pointer;font-weight:bold;white-space:nowrap}
+.empty{text-align:center;padding:35px;color:#aaa}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;padding:20px;overflow-y:auto}
+.modal-content{max-width:750px;margin:35px auto;background:#09251b;border:1px solid #00e58a;border-radius:12px;padding:25px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.modal-head h2{color:#00e58a}
+.close-btn{background:#b52b37;color:white;border:0;border-radius:5px;padding:8px 12px;cursor:pointer}
+.detail-section{border-top:1px solid #28634b;padding:16px 0}
+.detail-section h3{color:#00e58a;margin-bottom:12px;font-size:16px}
+.detail-row{display:flex;justify-content:space-between;gap:15px;padding:7px 0;font-size:13px}
+.detail-row span:first-child{color:#aaa}
+.detail-row span:last-child{text-align:right;overflow-wrap:anywhere}
+.product-line{background:#03130e;padding:12px;border-radius:7px;margin:8px 0;font-size:13px}
+.status-control{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.status-control select{flex:1;min-width:170px;background:#03130e;color:white;border:1px solid #28634b;padding:11px;border-radius:6px}
+.status-control button{background:#00e58a;color:#03130e;border:0;border-radius:6px;padding:11px 17px;font-weight:bold;cursor:pointer}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.quick-actions button{background:#102f20;color:#00e58a;border:1px solid #126b49;border-radius:6px;padding:11px 8px;cursor:pointer;font-weight:bold}
+.quick-actions button:hover{background:#00e58a;color:#03130e}
+.quick-actions button:disabled,.status-control button:disabled{opacity:.5;cursor:not-allowed}
+.notification-note{background:#03130e;border:1px solid #28634b;border-radius:7px;padding:12px;color:#c6d8cb;font-size:12px;line-height:1.6;margin-top:14px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){
+.container{padding:20px 12px}.stats{gap:9px}
+.stat{padding:14px}.stat strong{font-size:21px}
+.modal-content{padding:17px;margin:10px auto}
+.quick-actions{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+body{background:white;color:black}
+header,.container,.modal-head .close-btn,.status-control,.quick-actions,.notification-note{display:none!important}
+.modal{display:block!important;position:static;background:white;padding:0;overflow:visible}
+.modal-content{margin:0;max-width:none;background:white;color:black;border:0}
+.modal-content h2,.detail-section h3{color:black}
+.detail-row span,.detail-row span:first-child,.detail-row span:last-child{color:black}
+.product-line{background:#eee;color:black}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STYLE X STORE — ORDERS</div>
+    <div class="header-actions">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <button onclick="refreshOrders()">↻ Refresh</button>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Manage Orders</h1>
+    <p class="subtitle">View customer orders, delivery information and update order status.</p>
+
+    <section class="stats">
+        <div class="stat"><span>Total Orders</span><strong id="totalOrders">0</strong></div>
+        <div class="stat"><span>Pending Orders</span><strong id="pendingOrders">0</strong></div>
+        <div class="stat"><span>Delivered Orders</span><strong id="deliveredOrders">0</strong></div>
+        <div class="stat"><span>Total Order Value</span><strong id="totalValue">Rs. 0</strong></div>
+    </section>
+
+    <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search order, customer, phone or email...">
+
+        <select id="statusFilter">
+            <option value="">All Orders</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Processing">Processing</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button onclick="refreshOrders()">Refresh Orders</button>
+    </div>
+
+    <div class="status-message" id="message">Loading orders...</div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order Number</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Date</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTable">
+                <tr><td colspan="8" class="empty">Loading orders...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <div class="modal-head">
+            <h2>Order Details</h2>
+            <button class="close-btn" onclick="closeOrder()">Close ×</button>
+        </div>
+
+        <div id="orderDetails"></div>
+
+        <div class="detail-section">
+            <h3>Quick Order Actions</h3>
+
+            <div class="quick-actions">
+                <button onclick="quickUpdateStatus('Confirmed')">✓ CONFIRM</button>
+                <button onclick="quickUpdateStatus('Processing')">⚙ PROCESSING</button>
+                <button onclick="quickUpdateStatus('Shipped')">📦 MARK SHIPPED</button>
+                <button onclick="quickUpdateStatus('Out for Delivery')">🚚 OUT FOR DELIVERY</button>
+                <button onclick="quickUpdateStatus('Delivered')">✓ DELIVERED</button>
+                <button onclick="quickUpdateStatus('Cancelled')">✕ CANCEL ORDER</button>
+            </div>
+
+            <h3 style="margin-top:22px">Or Select Order Status</h3>
+            <div class="status-control">
+                <select id="newStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Out for Delivery">Out for Delivery</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+                <button id="saveStatusButton" onclick="saveOrderStatus()">SAVE STATUS</button>
+                <button onclick="window.print()">PRINT ORDER</button>
+            </div>
+
+            <p class="muted" id="updateMessage"></p>
+
+            <div class="notification-note">
+                <strong>Customer update:</strong> Status Supabase mein save hone ke baad customer ke My Orders page par latest status show ho sakta hai. Customer ko email, WhatsApp ya mobile push notification automatically bhejne ke liye separate notification service connect karni hogi.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+
+<script>
+let allOrders = [];
+let currentOrder = null;
+let savingStatus = false;
+
+const statusOptions = [
+    "Pending",
+    "Confirmed",
+    "Processing",
+    "Shipped",
+    "Out for Delivery",
+    "Delivered",
+    "Cancelled"
+];
+
+function getClient(){
+    return window.supabaseClient ||
+        (typeof supabaseClient !== "undefined" ? supabaseClient : null);
+}
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function money(value){
+    return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+}
+
+function readLocalOrders(){
+    try{
+        const data = JSON.parse(localStorage.getItem("styleOrders") || "[]");
+        return Array.isArray(data) ? data : [];
+    }catch(error){
+        return [];
+    }
+}
+
+function normalizeOrder(order,source){
+    const customer = order.customer || {};
+    const id = order.id || order.orderNumber || order.orderId || "";
+    const total = Number(order.total ?? order.totalAmount ?? 0);
+
+    return {
+        raw:order,
+        source,
+        id:String(id),
+        name:order.customer_name || customer.name || order.customerName || order.name || "Customer",
+        email:order.customer_email || customer.email || order.customerEmail || order.email || "",
+        phone:order.customer_phone || customer.phone || order.customerPhone || order.phone || "",
+        city:order.city || customer.city || "",
+        address:order.delivery_address || order.deliveryAddress || customer.address || order.address || "",
+        notes:order.notes || customer.notes || "",
+        items:Array.isArray(order.items) ? order.items : [],
+        total,
+        subtotal:Number(order.subtotal ?? total),
+        delivery:Number(order.delivery_charges ?? order.deliveryCharges ?? 0),
+        date:order.created_at || order.createdAt || order.orderDate || "",
+        payment:order.payment_method || order.paymentMethod || order.payment || "Cash on Delivery",
+        status:order.order_status || order.orderStatus || order.status || "Pending",
+        paymentStatus:order.payment_status || order.paymentStatus || "Pending"
+    };
+}
+
+async function loadOrders(){
+    const message = document.getElementById("message");
+    message.textContent = "Loading orders...";
+
+    let remoteOrders = [];
+    let remoteAvailable = false;
+
+    const client = getClient();
+
+    if(client){
+        try{
+            const {data,error} = await client
+                .from("orders")
+                .select("*")
+                .order("created_at",{ascending:false});
+
+            if(error) throw error;
+
+            remoteOrders = Array.isArray(data) ? data : [];
+            remoteAvailable = true;
+
+        }catch(error){
+            console.error("Supabase orders error:",error);
+            message.textContent = "Supabase error: " + (error.message || "Could not load orders.");
+        }
+    }else{
+        message.textContent = "Supabase client not found. Check js/config.js.";
+    }
+
+    const combined = remoteOrders.map(order=>normalizeOrder(order,"supabase"));
+
+    readLocalOrders().forEach(order=>{
+        const normalized = normalizeOrder(order,"local");
+
+        if(!combined.some(remote=>remote.id === normalized.id)){
+            combined.push(normalized);
+        }
+    });
+
+    combined.sort((a,b)=>new Date(b.date || 0)-new Date(a.date || 0));
+    allOrders = combined;
+
+    if(remoteAvailable){
+        message.textContent = remoteOrders.length
+            ? "Supabase orders loaded successfully."
+            : "Supabase connected. No orders found in the orders table.";
+    }
+
+    renderOrders();
+    updateStats();
+}
+
+function updateStats(){
+    document.getElementById("totalOrders").textContent = allOrders.length;
+
+    document.getElementById("pendingOrders").textContent =
+        allOrders.filter(o=>o.status.toLowerCase()==="pending").length;
+
+    document.getElementById("deliveredOrders").textContent =
+        allOrders.filter(o=>o.status.toLowerCase()==="delivered").length;
+
+    document.getElementById("totalValue").textContent =
+        money(allOrders.reduce((sum,o)=>sum+o.total,0));
+}
+
+function formatDate(value){
+    if(!value) return "-";
+
+    const date = new Date(value);
+
+    if(Number.isNaN(date.getTime())) return escapeHTML(value);
+
+    return date.toLocaleString("en-PK",{
+        dateStyle:"medium",
+        timeStyle:"short"
+    });
+}
+
+function renderOrders(){
+    const tbody = document.getElementById("ordersTable");
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const filter = document.getElementById("statusFilter").value;
+
+    const filtered = allOrders.filter(order=>{
+        const text = [order.id,order.name,order.email,order.phone].join(" ").toLowerCase();
+
+        return text.includes(search) &&
+            (!filter || order.status.toLowerCase()===filter.toLowerCase());
+    });
+
+    tbody.innerHTML = "";
+
+    if(!filtered.length){
+        tbody.innerHTML = '<tr><td colspan="8" class="empty">No orders found.</td></tr>';
+        return;
+    }
+
+    filtered.forEach(order=>{
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td><span class="order-id">${escapeHTML(order.id || "No ID")}</span></td>
+            <td>
+                <div class="customer-name">${escapeHTML(order.name)}</div>
+                <div class="muted">${escapeHTML(order.email)}</div>
+            </td>
+            <td>${escapeHTML(order.phone || "-")}</td>
+            <td>${escapeHTML(formatDate(order.date))}</td>
+            <td>${escapeHTML(order.payment)}</td>
+            <td>${escapeHTML(money(order.total))}</td>
+            <td><span class="status-badge">${escapeHTML(order.status)}</span></td>
+            <td><button class="action-btn">VIEW</button></td>
+        `;
+
+        tr.querySelector("button").addEventListener("click",()=>openOrder(order.id));
+        tbody.appendChild(tr);
+    });
+}
+
+function openOrder(id){
+    currentOrder = allOrders.find(order=>order.id===String(id));
+
+    if(!currentOrder) return;
+
+    const order = currentOrder;
+
+    const itemsHTML = order.items.length ? order.items.map(item=>`
+        <div class="product-line">
+            <strong>${escapeHTML(item.name || item.product_name || "Product")}</strong>
+            <div class="muted">
+                Size: ${escapeHTML(item.size || "-")} |
+                Color: ${escapeHTML(item.color || "-")} |
+                Quantity: ${Number(item.quantity || 1)}
+            </div>
+            <div style="margin-top:7px">
+                ${escapeHTML(money(Number(item.price || 0)*Number(item.quantity || 1)))}
+            </div>
+        </div>
+    `).join("") : '<p class="muted">No product details available.</p>';
+
+    document.getElementById("orderDetails").innerHTML = `
+        <div class="detail-section">
+            <h3>Order Information</h3>
+            <div class="detail-row"><span>Order Number</span><span>${escapeHTML(order.id)}</span></div>
+            <div class="detail-row"><span>Order Date</span><span>${escapeHTML(formatDate(order.date))}</span></div>
+            <div class="detail-row"><span>Order Status</span><span id="modalCurrentStatus">${escapeHTML(order.status)}</span></div>
+            <div class="detail-row"><span>Payment Method</span><span>${escapeHTML(order.payment)}</span></div>
+            <div class="detail-row"><span>Payment Status</span><span>${escapeHTML(order.paymentStatus)}</span></div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Customer Information</h3>
+            <div class="detail-row"><span>Name</span><span>${escapeHTML(order.name)}</span></div>
+            <div class="detail-row"><span>Phone</span><span>${escapeHTML(order.phone || "-")}</span></div>
+            <div class="detail-row"><span>Email</span><span>${escapeHTML(order.email || "-")}</span></div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Delivery Address</h3>
+            <div class="detail-row"><span>City</span><span>${escapeHTML(order.city || "-")}</span></div>
+            <div class="detail-row"><span>Address</span><span>${escapeHTML(order.address || "-")}</span></div>
+            <div class="detail-row"><span>Notes</span><span>${escapeHTML(order.notes || "-")}</span></div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Ordered Products</h3>
+            ${itemsHTML}
+        </div>
+
+        <div class="detail-section">
+            <h3>Payment Summary</h3>
+            <div class="detail-row"><span>Subtotal</span><span>${escapeHTML(money(order.subtotal))}</span></div>
+            <div class="detail-row"><span>Delivery Charges</span><span>${escapeHTML(money(order.delivery))}</span></div>
+            <div class="detail-row"><strong>Total</strong><strong>${escapeHTML(money(order.total))}</strong></div>
+        </div>
+    `;
+
+    document.getElementById("newStatus").value =
+        statusOptions.includes(order.status) ? order.status : "Pending";
+
+    document.getElementById("updateMessage").textContent = "";
+    document.getElementById("orderModal").style.display = "block";
+}
+
+function closeOrder(){
+    document.getElementById("orderModal").style.display = "none";
+}
+
+function updateLocalOrderStatus(id,newStatus){
+    const orders = readLocalOrders();
+    let changed = false;
+
+    orders.forEach(order=>{
+        const orderId = String(order.id || order.orderNumber || order.orderId || "");
+
+        if(orderId===String(id)){
+            order.status = newStatus;
+            order.orderStatus = newStatus;
+            changed = true;
+        }
+    });
+
+    if(changed){
+        localStorage.setItem("styleOrders",JSON.stringify(orders));
+    }
+
+    return changed;
+}
+
+async function saveStatus(newStatus){
+    if(!currentOrder || savingStatus) return;
+
+    if(!statusOptions.includes(newStatus)) return;
+
+    savingStatus = true;
+
+    const updateMessage = document.getElementById("updateMessage");
+    const saveButton = document.getElementById("saveStatusButton");
+
+    updateMessage.textContent = "Updating order status...";
+
+    if(saveButton) saveButton.disabled = true;
+
+    try{
+        if(currentOrder.source==="supabase"){
+            const client = getClient();
+
+            if(!client){
+                throw new Error("Supabase is not connected.");
+            }
+
+            const {error} = await client
+                .from("orders")
+                .update({order_status:newStatus})
+                .eq("id",currentOrder.id);
+
+            if(error) throw error;
+
+            currentOrder.raw.order_status = newStatus;
+
+            updateLocalOrderStatus(currentOrder.id,newStatus);
+
+            updateMessage.textContent =
+                "Success! Order status updated in Supabase.";
+
+        }else{
+            const updated = updateLocalOrderStatus(currentOrder.id,newStatus);
+
+            if(!updated){
+                throw new Error("Local order could not be found.");
+            }
+
+            currentOrder.raw.status = newStatus;
+
+            updateMessage.textContent =
+                "Local order updated in this browser only.";
+        }
+
+        currentOrder.status = newStatus;
+
+        document.getElementById("newStatus").value = newStatus;
+
+        const modalStatus = document.getElementById("modalCurrentStatus");
+        if(modalStatus) modalStatus.textContent = newStatus;
+
+        updateStats();
+        renderOrders();
+
+        document.getElementById("message").textContent =
+            "Order " + currentOrder.id + " status: " + newStatus;
+
+    }catch(error){
+        console.error("Status update error:",error);
+
+        updateMessage.textContent =
+            "Update failed: " + (error.message || "Please check permissions.");
+    }finally{
+        savingStatus = false;
+
+        if(saveButton) saveButton.disabled = false;
+    }
+}
+
+async function quickUpdateStatus(newStatus){
+    await saveStatus(newStatus);
+}
+
+async function saveOrderStatus(){
+    const newStatus = document.getElementById("newStatus").value;
+    await saveStatus(newStatus);
+}
+
+async function refreshOrders(){
+    await loadOrders();
+}
+
+document.getElementById("searchInput").addEventListener("input",renderOrders);
+document.getElementById("statusFilter").addEventListener("change",renderOrders);
+
+document.getElementById("orderModal").addEventListener("click",function(event){
+    if(event.target===this) closeOrder();
+});
+
+loadOrders();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customers | STYLE X STORE</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050b08;
+  --panel:#0c1911;
+  --panel2:#102319;
+  --green:#52ff91;
+  --darkgreen:#163d27;
+  --border:#263b2d;
+  --muted:#a9b8ad;
+}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{
+  background:#08120c;padding:20px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px
+}
+.logo{color:var(--green);font-size:22px;font-weight:bold}
+header a{color:var(--green);text-decoration:none}
+.container{max-width:1200px;margin:30px auto;padding:15px}
+h1{color:var(--green);margin-bottom:10px}
+.subtitle{color:var(--muted);margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:25px}
+.stat{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:10px}
+.stat h3{color:var(--muted);font-size:14px;margin-bottom:10px}
+.stat p{color:var(--green);font-size:25px;font-weight:bold}
+.search{
+  width:100%;padding:14px;background:var(--panel);border:1px solid var(--border);
+  border-radius:7px;color:white;margin-bottom:20px;outline:none
+}
+.search:focus{border-color:var(--green)}
+.customer-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:25px;overflow:hidden}
+.customer-header{
+  background:var(--panel2);padding:18px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:10px
+}
+.customer-header h2{color:var(--green);font-size:18px}
+.customer-content{padding:20px}
+.section-title{color:var(--green);margin:20px 0 12px;font-size:16px}
+.details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.detail-box{background:#08120c;border:1px solid var(--border);border-radius:7px;padding:13px;overflow-wrap:anywhere}
+.detail-box b{display:block;color:var(--muted);font-size:12px;margin-bottom:7px;text-transform:uppercase}
+.detail-box span{color:white;font-size:14px;white-space:pre-wrap}
+.qr-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,230px));gap:15px}
+.qr-box{background:#08120c;border:1px solid var(--border);border-radius:9px;padding:15px;text-align:center}
+.qr-box h3{color:var(--green);font-size:14px;margin-bottom:12px}
+.qr-code{
+  width:155px;height:155px;margin:auto;background:white;padding:7px;
+  display:flex;align-items:center;justify-content:center;border-radius:5px
+}
+.qr-code img,.qr-code canvas{max-width:100%;max-height:100%}
+.qr-box small{display:block;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px;margin-top:10px}
+th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}
+th{color:var(--green);background:var(--panel2)}
+td{color:#ddd}
+.actions{border-top:1px solid var(--border);margin-top:20px;padding-top:15px;display:flex;flex-wrap:wrap;gap:7px}
+button{border:none;padding:11px 15px;border-radius:5px;cursor:pointer;font-weight:bold;margin:4px}
+.copy-btn{background:var(--darkgreen);color:white}
+.print-btn{background:var(--green);color:#06100a}
+.empty{text-align:center;padding:35px;color:var(--muted);background:var(--panel);border-radius:10px}
+.status{margin:0 0 18px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+footer{text-align:center;color:#777;padding:25px}
+@media(max-width:600px){
+  .container{padding:10px}
+  .customer-content{padding:13px}
+  .qr-code{width:130px;height:130px}
+  .qr-section{grid-template-columns:1fr 1fr}
+}
+@media print{
+  body{background:white;color:black}
+  header,.stats,.search,.subtitle,footer,.actions,.status{display:none!important}
+  .container{margin:0;padding:0}
+  h1{color:black}
+  .customer-card{background:white;color:black;border:1px solid #aaa;break-inside:avoid}
+  .customer-header{background:#eee}
+  .customer-header h2,.section-title{color:black}
+  .detail-box,.qr-box{background:white;border:1px solid #bbb}
+  .detail-box b,.detail-box span,.qr-box small{color:black}
+  th{background:#eee;color:black}
+  td{color:black}
+  .qr-code{border:1px solid #ddd}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">STYLE X STORE</div>
+  <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+  <h1>Customers Management</h1>
+  <p class="subtitle">Customer profiles, contact details, QR codes and order history.</p>
+
+  <div class="stats">
+    <div class="stat"><h3>Total Customers</h3><p id="totalCustomers">0</p></div>
+    <div class="stat"><h3>Total Orders</h3><p id="totalOrders">0</p></div>
+    <div class="stat"><h3>Total Sales</h3><p id="totalSales">Rs. 0</p></div>
+  </div>
+
+  <div class="status" id="dataStatus">Checking admin login...</div>
+
+  <input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="Search customer name, phone, email or city..."
+  >
+
+  <div id="customersList"></div>
+</div>
+
+<footer>STYLE X STORE | Admin Panel</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/checkout.js"></script>
+
+<script>
+/* =====================================
+   STYLE X STORE - CUSTOMER MANAGEMENT
+===================================== */
+
+const ADMIN_EMAIL = "admin@stylexstore.com";
+
+let allCustomers = [];
+let allOrders = [];
+let filteredCustomers = [];
+
+function getClient(){
+    return window.supabaseClient ||
+        (typeof supabaseClient !== "undefined" ? supabaseClient : null);
+}
+
+function readStorage(key){
+    try{
+        const data = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(data) ? data : [];
+    }catch(error){
+        return [];
+    }
+}
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function money(value){
+    return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+}
+
+function formatDate(value){
+    if(!value) return "Not available";
+
+    const date = new Date(value);
+
+    if(Number.isNaN(date.getTime())) return String(value);
+
+    return date.toLocaleString("en-PK",{
+        dateStyle:"medium",
+        timeStyle:"short"
+    });
+}
+
+/* CUSTOMER DETAILS FROM AN ORDER */
+
+function getOrderCustomer(order){
+    const customer = order.customer || {};
+
+    return {
+        name:
+            order.customer_name ||
+            customer.name ||
+            order.customerName ||
+            "",
+
+        email:
+            order.customer_email ||
+            customer.email ||
+            order.customerEmail ||
+            order.email ||
+            "",
+
+        phone:
+            order.customer_phone ||
+            customer.phone ||
+            order.customerPhone ||
+            order.phone ||
+            "",
+
+        city:
+            order.city ||
+            customer.city ||
+            "",
+
+        address:
+            order.delivery_address ||
+            order.deliveryAddress ||
+            customer.address ||
+            order.address ||
+            "",
+
+        notes:
+            order.notes ||
+            customer.notes ||
+            ""
+    };
+}
+
+/* UNIQUE CUSTOMER IDENTIFICATION */
+
+function customerKey(customer){
+    const email = String(customer.email || "").trim().toLowerCase();
+    const phone = String(customer.phone || "").replace(/\s+/g,"");
+
+    if(email) return "email:" + email;
+    if(phone) return "phone:" + phone;
+
+    return "name:" + String(customer.name || "unknown").trim().toLowerCase();
+}
+
+/* BUILD CUSTOMER LIST */
+
+function buildCustomers(users,orders){
+    const map = new Map();
+
+    users.forEach(user=>{
+        const customer = {
+            name:user.name || user.fullName || user.fullname || user.username || "",
+            email:user.email || "",
+            phone:user.phone || user.mobile || "",
+            city:user.city || "",
+            address:user.address || "",
+            notes:""
+        };
+
+        if(customer.email.toLowerCase() === ADMIN_EMAIL) return;
+
+        const key = customerKey(customer);
+
+        if(!map.has(key)){
+            map.set(key,{...customer,orders:[]});
+        }
+    });
+
+    orders.forEach(order=>{
+        const customer = getOrderCustomer(order);
+
+        if(customer.email.toLowerCase() === ADMIN_EMAIL) return;
+
+        const key = customerKey(customer);
+
+        if(!map.has(key)){
+            map.set(key,{...customer,orders:[]});
+        }
+
+        const saved = map.get(key);
+
+        Object.keys(customer).forEach(field=>{
+            if(customer[field] && !saved[field]){
+                saved[field] = customer[field];
+            }
+        });
+
+        saved.orders.push(order);
+    });
+
+    return Array.from(map.values()).map(customer=>{
+        customer.orders.sort((a,b)=>{
+            return new Date(b.created_at || b.createdAt || 0) -
+                   new Date(a.created_at || a.createdAt || 0);
+        });
+
+        return customer;
+    });
+}
+
+function getCustomerTotal(customer){
+    return customer.orders.reduce((sum,order)=>{
+        return sum + Number(order.total ?? order.totalAmount ?? 0);
+    },0);
+}
+
+/* QR INFORMATION */
+
+function getCustomerText(customer){
+    let text = `
+STYLE X STORE - CUSTOMER DETAILS
+
+CUSTOMER NAME: ${customer.name || "Not provided"}
+PHONE NUMBER: ${customer.phone || "Not provided"}
+EMAIL: ${customer.email || "Not provided"}
+CITY: ${customer.city || "Not provided"}
+ADDRESS: ${customer.address || "Not provided"}
+
+TOTAL ORDERS: ${customer.orders.length}
+TOTAL SHOPPING: ${money(getCustomerTotal(customer))}
+
+ORDER HISTORY:
+`;
+
+    customer.orders.forEach((order,index)=>{
+        text += `
+${index+1}. Order Number: ${order.id || order.orderNumber || "N/A"}
+Date: ${formatDate(order.created_at || order.createdAt)}
+Status: ${order.order_status || order.orderStatus || order.status || "Pending"}
+Amount: ${money(order.total || order.totalAmount)}
+`;
+    });
+
+    return text.trim();
+}
+
+/* STATISTICS */
+
+function updateStats(){
+    const sales = allOrders.reduce((sum,order)=>{
+        const paymentStatus = String(
+            order.payment_status || order.paymentStatus || ""
+        ).toLowerCase();
+
+        if(
+            paymentStatus === "failed" ||
+            paymentStatus === "under review" ||
+            paymentStatus === "payment verification pending"
+        ){
+            return sum;
+        }
+
+        return sum + Number(order.total || order.totalAmount || 0);
+    },0);
+
+    document.getElementById("totalCustomers").textContent = allCustomers.length;
+    document.getElementById("totalOrders").textContent = allOrders.length;
+    document.getElementById("totalSales").textContent = money(sales);
+}
+
+/* AUTHENTICATION CHECK */
+
+async function checkAdmin(){
+    const client = getClient();
+
+    if(!client){
+        document.getElementById("dataStatus").textContent =
+            "Supabase client missing. Check js/config.js.";
+        return false;
+    }
+
+    try{
+        const {data,error} = await client.auth.getSession();
+
+        if(error) throw error;
+
+        const user = data.session?.user;
+
+        if(!user || user.email?.toLowerCase() !== ADMIN_EMAIL){
+            window.location.replace("admin.html");
+            return false;
+        }
+
+        return true;
+
+    }catch(error){
+        console.error("Admin authentication error:",error);
+        document.getElementById("dataStatus").textContent =
+            "Admin login check failed: " + error.message;
+        return false;
+    }
+}
+
+/* LOAD CUSTOMERS AND ORDERS */
+
+async function loadCustomers(){
+    const status = document.getElementById("dataStatus");
+    status.textContent = "Checking admin login...";
+
+    const isAdmin = await checkAdmin();
+
+    if(!isAdmin) return;
+
+    const client = getClient();
+
+    let orders = readStorage("styleOrders");
+    let source = "Local browser data";
+
+    try{
+        const {data,error} = await client
+            .from("orders")
+            .select("*")
+            .order("created_at",{ascending:false});
+
+        if(error) throw error;
+
+        if(Array.isArray(data)){
+            orders = data;
+            source = "Supabase";
+        }
+
+    }catch(error){
+        console.error("Supabase customer query error:",error);
+
+        status.textContent =
+            "Supabase orders could not load: " + error.message +
+            ". Showing local records where available.";
+    }
+
+    const users = readStorage("styleUsers");
+
+    allOrders = orders.filter(order=>{
+        const customer = getOrderCustomer(order);
+        return customer.email.toLowerCase() !== ADMIN_EMAIL;
+    });
+
+    allCustomers = buildCustomers(users,allOrders);
+
+    updateStats();
+    showCustomers();
+
+    if(source === "Supabase"){
+        status.textContent =
+            "Connected: Customer order data loaded from Supabase.";
+    }
+}
+
+/* QR CODE */
+
+function makeQR(element,text){
+    element.innerHTML = "";
+
+    if(typeof QRCode === "undefined"){
+        element.textContent = "QR library unavailable";
+        return;
+    }
+
+    new QRCode(element,{
+        text:String(text || "Not available"),
+        width:140,
+        height:140,
+        correctLevel:QRCode.CorrectLevel.L
+    });
+}
+
+/* DISPLAY CUSTOMERS */
+
+function showCustomers(){
+    const search = document.getElementById("search").value.trim().toLowerCase();
+    const list = document.getElementById("customersList");
+
+    list.innerHTML = "";
+
+    filteredCustomers = allCustomers.filter(customer=>{
+        const searchable = [
+            customer.name,
+            customer.phone,
+            customer.email,
+            customer.city,
+            customer.address
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search);
+    });
+
+    if(filteredCustomers.length === 0){
+        list.innerHTML = '<div class="empty">No customers found.</div>';
+        return;
+    }
+
+    filteredCustomers.forEach((customer,index)=>{
+        const card = document.createElement("div");
+        card.className = "customer-card";
+        card.id = "customer-card-" + index;
+
+        const total = getCustomerTotal(customer);
+
+        const rows = customer.orders.length
+            ? customer.orders.map(order=>`
+                <tr>
+                    <td>${escapeHTML(order.id || order.orderNumber || "N/A")}</td>
+                    <td>${escapeHTML(formatDate(order.created_at || order.createdAt))}</td>
+                    <td>${escapeHTML(order.order_status || order.orderStatus || order.status || "Pending")}</td>
+                    <td>${escapeHTML(money(order.total || order.totalAmount))}</td>
+                </tr>
+            `).join("")
+            : '<tr><td colspan="4">No orders found.</td></tr>';
+
+        card.innerHTML = `
+            <div class="customer-header">
+                <h2>${escapeHTML(customer.name || "Customer")}</h2>
+                <span>${customer.orders.length} Order(s)</span>
+            </div>
+
+            <div class="customer-content">
+                <h3 class="section-title">Customer Information</h3>
+
+                <div class="details-grid">
+                    <div class="detail-box"><b>Customer Name</b><span>${escapeHTML(customer.name || "Not provided")}</span></div>
+                    <div class="detail-box"><b>Phone Number</b><span>${escapeHTML(customer.phone || "Not provided")}</span></div>
+                    <div class="detail-box"><b>Email Address</b><span>${escapeHTML(customer.email || "Not provided")}</span></div>
+                    <div class="detail-box"><b>City</b><span>${escapeHTML(customer.city || "Not provided")}</span></div>
+                    <div class="detail-box" style="grid-column:1/-1"><b>Complete Address</b><span>${escapeHTML(customer.address || "Not provided")}</span></div>
+                    <div class="detail-box"><b>Total Orders</b><span>${customer.orders.length}</span></div>
+                    <div class="detail-box"><b>Total Shopping</b><span>${escapeHTML(money(total))}</span></div>
+                </div>
+
+                <h3 class="section-title">Customer QR Codes</h3>
+
+                <div class="qr-section">
+                    <div class="qr-box">
+                        <h3>Customer Details QR</h3>
+                        <div class="qr-code" id="fullQR-${index}"></div>
+                        <small>Customer information and order history</small>
+                    </div>
+
+                    <div class="qr-box">
+                        <h3>Phone Number QR</h3>
+                        <div class="qr-code" id="phoneQR-${index}"></div>
+                        <small>${escapeHTML(customer.phone || "Phone not provided")}</small>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Order History</h3>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>
+
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyCustomer(${index})">Copy Customer Details</button>
+                    <button class="print-btn" onclick="printCustomer(${index})">Print Customer</button>
+                </div>
+            </div>
+        `;
+
+        list.appendChild(card);
+
+        makeQR(
+            document.getElementById("fullQR-" + index),
+            getCustomerText(customer)
+        );
+
+        makeQR(
+            document.getElementById("phoneQR-" + index),
+            customer.phone || "Phone number not provided"
+        );
+    });
+}
+
+/* COPY CUSTOMER DETAILS */
+
+async function copyCustomer(index){
+    const customer = filteredCustomers[index];
+    if(!customer) return;
+
+    try{
+        await navigator.clipboard.writeText(getCustomerText(customer));
+        alert("Customer details copied!");
+    }catch(error){
+        const textarea = document.createElement("textarea");
+        textarea.value = getCustomerText(customer);
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+        alert("Customer details copied!");
+    }
+}
+
+/* PRINT CUSTOMER */
+
+function printCustomer(index){
+    const card = document.getElementById("customer-card-" + index);
+    if(!card) return;
+
+    const printWindow = window.open("","_blank","width=900,height=700");
+
+    if(!printWindow){
+        alert("Please allow pop-ups to print.");
+        return;
+    }
+
+    const styles = [...document.querySelectorAll("style")]
+        .map(style=>style.innerHTML).join("\n");
+
+    printWindow.document.open();
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>STYLE X STORE - Customer Print</title>
+            <style>
+                ${styles}
+                body{background:white;color:black;padding:20px}
+                .customer-card{background:white;color:black;border:1px solid #aaa}
+                .customer-header{background:#eee}
+                .customer-header h2,.section-title{color:black}
+                .detail-box,.qr-box{background:white;border:1px solid #bbb}
+                .detail-box b,.detail-box span,.qr-box small{color:black}
+                th{background:#eee;color:black}
+                td{color:black}
+                .actions{display:none!important}
+            </style>
+        </head>
+        <body>${card.outerHTML}</body>
+        </html>
+    `);
+
+    printWindow.document.close();
+
+    setTimeout(()=>{
+        printWindow.focus();
+        printWindow.print();
+    },700);
+}
+
+/* SEARCH */
+
+document.getElementById("search").addEventListener("input",showCustomers);
+
+/* START */
+
+loadCustomers();
+
+</script>
+</body>
+</html>
